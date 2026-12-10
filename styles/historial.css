@@ -174,6 +174,79 @@ main section:nth-child(2) input:focus {
     white-space: nowrap;
 }
 
+sidebar,
+.topbar {
+    background: var(--bancolombia-blanco);
+}
+
+.sidebar {
+    padding: 16px !important;
+    border-right: 1px solid #E7E5E2;
+    font-size: 12px;
+}
+
+.portal-icon,
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+}
+
+.portal-icon {
+    border-radius: 9px;
+    background: var(--bancolombia-negro);
+    color: var(--bancolombia-amarillo);
+    font-size: 17px;
+}
+
+.avatar {
+    background: var(--bancolombia-amarillo);
+    font-weight: 800;
+}
+
+.profile {
+    border: 1px solid #E7E5E2;
+}
+
+.sidebar .nav-link {
+    width: 100%;
+    padding: 9px 10px;
+    color: var(--bancolombia-negro);
+    border: 0;
+    border-radius: 24px;
+    text-align: left;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 6px;
+}
+
+.sidebar .nav-link:hover {
+    background: #F7F6F4;
+}
+
+.sidebar .nav-link[aria-current="page"] {
+    background: var(--bancolombia-amarillo);
+    font-weight: 800;
+}
+
+.topbar {
+    min-height: 58px;
+    border-bottom: 1px solid #E9E7E4;
+}
+
+.greeting {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.workspace {
+    max-width: 1200px;
+    padding-top: 22px !important;
+}
+
 /* Adaptación a pantallas pequeñas */
 
 @media (max-width: 48rem) {
