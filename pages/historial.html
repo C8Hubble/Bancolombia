@@ -68,46 +68,67 @@
             </section>
 
             <section>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-12 col-md-6 col-lg-3">
-                                <h5><label for="filtro-cuenta">Cuenta</label></h5>
-                                <select id="filtro-cuenta" class="form-select">
-                                    <option value="">Todas las cuentas</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-3">
-                                <h5><label for="filtro-tipo">Tipo de movimiento</label></h5>
-                                <select id="filtro-tipo" class="form-select">
-                                    <option value="">Todos</option>
-                                    <option value="deposit">Depósito</option>
-                                    <option value="transfer">Transferencia</option>
-                                    <option value="withdrawal">Retiro</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-3">
-                                <h5>Tipo de movimiento</h5><select name="" id="">
-                                    <option value="">Todos</option>
-                                </select>
-                            </div>
-                        <div class="col-12 col-md-6 col-lg-3">
+                <div class="container">
+                    <div class="row g-3">
 
+                        <!-- Filtro por cuenta -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <h5>
+                                <label for="filtro-cuenta">Cuenta</label>
+                            </h5>
+
+                            <select id="filtro-cuenta" class="form-select">
+                                <option value="">Todas las cuentas</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro por tipo -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <h5>
+                                <label for="filtro-tipo">Tipo de movimiento</label>
+                            </h5>
+
+                            <select id="filtro-tipo" class="form-select">
+                                <option value="">Todos</option>
+                                <option value="deposit">Depósito</option>
+                                <option value="transfer">Transferencia</option>
+                                <option value="withdrawal">Retiro</option>
+                            </select>
+                        </div>
+
+                        <!-- Filtro por persona -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <h5>
+                                <label for="filtro-persona">Persona</label>
+                            </h5>
+
+                            <select id="filtro-persona" class="form-select">
+                                <option value="">Todas las personas</option>
+                            </select>
+                        </div>
+
+                        <!-- Fecha desde -->
+                        <div class="col-12 col-md-6 col-lg-3">
                             <h5>
                                 <label for="fecha-desde-filtro">Fecha desde</label>
                             </h5>
-                            <input id="fecha-desde-filtro" type="date">
 
+                            <input id="fecha-desde-filtro" type="date" class="form-control">
                         </div>
+
+                        <!-- Fecha hasta -->
                         <div class="col-12 col-md-6 col-lg-3">
                             <h5>
                                 <label for="fecha-hasta-filtro">Fecha hasta</label>
                             </h5>
-                            <input id="fecha-hasta-filtro" type="date">
 
+                            <input id="fecha-hasta-filtro" type="date" class="form-control">
                         </div>
+
                     </div>
                 </div>
             </section>
+
 
 
             <section class="mt-5">
@@ -133,7 +154,8 @@
     </div>
 
 
-    <script src="../js/historial.js"></script>
+    <script type="module" src="../js/historial.js"></script>
+
 </body>
 
 </html>
