@@ -669,3 +669,8 @@ h1 {
     font-size: 8px;
   }
 }
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+}
