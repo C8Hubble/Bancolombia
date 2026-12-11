@@ -531,12 +531,20 @@ h1 {
     grid-template-columns: 1fr;
   }
 
+  .account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .security {
     min-height: 320px;
   }
 }
 
 @media (max-width: 520px) {
+  body {
+    overflow-x: hidden;
+  }
+
   .app {
     display: flex;
     flex-direction: column;
@@ -544,9 +552,13 @@ h1 {
 
   .sidebar {
     order: 2;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     padding: 6px;
     border-top: 1px solid #e8e6e4;
     border-right: 0;
+    background: #fff;
   }
 
   .brand,
@@ -575,10 +587,18 @@ h1 {
 
   .topbar {
     min-height: 50px;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .greeting {
+    font-size: 15px;
   }
 
   .secure {
+    padding: 6px 8px;
     font-size: 8px;
+    white-space: nowrap;
   }
 
   main {
@@ -586,7 +606,9 @@ h1 {
   }
 
   .page-heading {
+    flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
   }
 
   .page-heading p {
@@ -595,11 +617,9 @@ h1 {
   }
 
   .page-heading .button {
-    width: 38px;
-    min-width: 38px;
-    overflow: hidden;
-    padding: 0;
-    font-size: 0;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 12px;
   }
 
   .page-heading .button span {
@@ -607,10 +627,10 @@ h1 {
   }
 
   .account-list {
-    grid-template-columns: repeat(3, 155px);
-    gap: 9px;
-    overflow-x: auto;
-    padding: 2px 2px 8px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    overflow: visible;
+    padding: 2px 0;
   }
 
   .account-card {
@@ -618,16 +638,34 @@ h1 {
   }
 
   .account-labels {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
   }
 
   .account-number {
-    margin-top: 8px;
+    margin-top: 14px;
   }
 
   .panel {
     padding: 17px 15px;
+  }
+
+  .actions .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .secure {
+    max-width: 142px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .account-info {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-list a {
+    font-size: 8px;
   }
 }
