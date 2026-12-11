@@ -9,7 +9,6 @@ const tabla = document.getElementById("tabla-historial");
 
 const filtroCuenta = document.getElementById("filtro-cuenta");
 const filtroTipo = document.getElementById("filtro-tipo");
-const filtroPersona = document.getElementById("filtro-persona");
 
 const fechaDesde = document.getElementById("fecha-desde-filtro");
 const fechaHasta = document.getElementById("fecha-hasta-filtro");
@@ -22,21 +21,21 @@ const btnLimpiarFiltros = document.getElementById("btn-limpiar-filtros");
 
 btnLimpiarFiltros.addEventListener("click", () => {
 
-    // Restablecer los filtros
+    // Limpiar filtros
     filtroCuenta.value = "";
     filtroTipo.value = "";
-    filtroPersona.value = "";
 
     fechaDesde.value = "";
     fechaHasta.value = "";
 
-    // Recuperar todos los movimientos
+    // Restaurar todos los movimientos
     movimientosFiltrados = [...movimientos];
 
-    // Actualizar la tabla
+    // Actualizar tabla
     mostrarMovimientos();
 
 });
+
 
 async function cargarDatos() {
 
@@ -55,7 +54,6 @@ async function cargarDatos() {
 
         // Cargar las opciones de los filtros
         cargarFiltroCuentas(cuentas);
-        cargarFiltroPersonas(usuarios);
 
         // Mostrar todos los movimientos inicialmente
         mostrarMovimientos();
@@ -139,25 +137,10 @@ function cargarFiltroCuentas(cuentas) {
 
 }
 
-function cargarFiltroPersonas(usuarios) {
-
-    usuarios.forEach(usuario => {
-
-        filtroPersona.innerHTML += `
-            <option value="${usuario.id}">
-                ${usuario.name}
-            </option>
-        `;
-
-    });
-
-}
-
 function aplicarFiltros() {
 
     const cuentaSeleccionada = filtroCuenta.value;
     const tipoSeleccionado = filtroTipo.value;
-    const personaSeleccionada = filtroPersona.value;
 
     const desde = fechaDesde.value;
     const hasta = fechaHasta.value;
@@ -172,10 +155,6 @@ function aplicarFiltros() {
         const coincideTipo = !tipoSeleccionado ||
             movimiento.tipoOriginal === tipoSeleccionado;
 
-        // Filtrar por persona
-        const coincidePersona = !personaSeleccionada ||
-            movimiento.userId == personaSeleccionada;
-
         // Filtrar por fecha desde
         const fechaMovimiento = movimiento.fechaOriginal.slice(0, 10);
 
@@ -188,7 +167,6 @@ function aplicarFiltros() {
 
         return coincideCuenta &&
             coincideTipo &&
-            coincidePersona &&
             coincideDesde &&
             coincideHasta;
 
@@ -201,8 +179,6 @@ function aplicarFiltros() {
 filtroCuenta.addEventListener("change", aplicarFiltros);
 
 filtroTipo.addEventListener("change", aplicarFiltros);
-
-filtroPersona.addEventListener("change", aplicarFiltros);
 
 fechaDesde.addEventListener("change", aplicarFiltros);
 
