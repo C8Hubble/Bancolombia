@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis cuentas | Sucursal Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/mis-cuentas.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon" aria-hidden="true">≋</span>
+        <span><strong>Sucursal Virtual</strong><small>Banca Personas</small></span>
+      </a>
+
+      <section class="customer" aria-labelledby="customer-name">
+        <h2 class="visually-hidden">Cliente</h2>
+        <span class="avatar" aria-hidden="true">CM</span>
+        <span><strong id="customer-name">Camila Mendoza</strong><small>Cliente Preferencial</small></span>
+      </section>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio"><span aria-hidden="true">⌂</span>Inicio</a></li>
+          <li><a class="selected" href="mis-cuentas.html" aria-current="page"><span aria-hidden="true">▣</span>Mis
+              Cuentas</a></li>
+          <li><a href="#operaciones"><span aria-hidden="true">↔</span>Operaciones</a></li>
+          <li><a href="#historial"><span aria-hidden="true">▤</span>Historial</a></li>
+          <li><a href="#perfil"><span aria-hidden="true">♙</span>Mi Perfil</a></li>
+        </ul>
+      </nav>
+
+      <footer class="sidebar-footer"><a href="../index.html"><span aria-hidden="true">⇥</span>Cerrar sesión</a></footer>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <p class="greeting">Hola, Pedrito</p>
+          <p class="date">Miércoles, 2 de diciembre de 2026</p>
+        </div>
+        <p class="secure"><span aria-hidden="true">◈</span> Sesión protegida · Cifrado TLS</p>
+      </header>
+
+      <main>
+        <section aria-labelledby="page-title">
+          <header class="page-heading">
+            <div>
+              <h1 id="page-title">Mis cuentas</h1>
+              <p>Selecciona una cuenta para ver sus datos completos y configurar controles de seguridad.</p>
+            </div>
+            <a class="button" href="#abrir-cuenta"><span aria-hidden="true">＋</span> Abrir nueva cuenta</a>
+          </header>
+
+          <ul class="account-list" aria-label="Mis cuentas">
+            <li>
+              <article class="account-card" aria-labelledby="account-one-title">
+                <header class="account-labels"><h2 id="account-one-title" class="visually-hidden">Cuenta de ahorros terminada en 2345</h2><span class="tag">Cuenta de Ahorros</span><span class="tag active">Activa</span></header>
+                <p class="account-number">Nro. **** 2345</p>
+                <p class="account-balance">$ 3.250.000 COP</p>
+              </article>
+            </li>
+            <li>
+              <article class="account-card" aria-labelledby="account-two-title">
+                <header class="account-labels"><h2 id="account-two-title" class="visually-hidden">Cuenta corriente terminada en 8810</h2><span class="tag">Cuenta Corriente</span><span class="tag active">Activa</span></header>
+                <p class="account-number">Nro. **** 8810</p>
+                <p class="account-balance">$ 1.150.000 COP</p>
+              </article>
+            </li>
+            <li>
+              <article class="account-card" aria-labelledby="account-three-title">
+                <header class="account-labels"><h2 id="account-three-title" class="visually-hidden">Cuenta de ahorros terminada en 5092</h2><span class="tag">Cuenta de Ahorros</span><span class="tag active">Activa</span></header>
+                <p class="account-number">Nro. **** 5092</p>
+                <p class="account-balance">$ 450.000 COP</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <section class="details" aria-label="Detalle y seguridad de la cuenta">
+          <article class="panel account-detail">
+            <header class="panel-heading">
+              <h2>Cuenta de Ahorros Principal</h2><span class="tag active">Activa</span>
+            </header>
+            <p class="full-number">031-458290-2345 <button class="copy-label" type="button" disabled>▢ Copiar</button></p>
+            <p class="balance-caption">Saldo disponible</p>
+            <p class="main-balance">$ 3.250.000 COP</p>
+            <dl class="account-info">
+              <div>
+                <dt>Saldo en bolsillos</dt>
+                <dd>$ 250.000 COP</dd>
+              </div>
+              <div>
+                <dt>Rendimiento anual</dt>
+                <dd>4,50% E.A.</dd>
+              </div>
+              <div>
+                <dt>Fecha de apertura</dt>
+                <dd>14 mar 2023</dd>
+              </div>
+              <div>
+                <dt>Exención 4x1000</dt>
+                <dd class="green">Cuenta exenta</dd>
+              </div>
+            </dl>
+            <footer class="actions">
+              <a class="button" href="#transferir"><span aria-hidden="true">↔</span> Transferir desde esta cuenta</a>
+              <a class="button secondary" href="#certificado"><span aria-hidden="true">▤</span> Certificado bancario</a>
+            </footer>
+          </article>
+
+          <section class="panel security" aria-labelledby="security-title">
+            <header class="security-heading">
+              <h2 id="security-title">Gestión y seguridad</h2>
+              <p>Ajusta los canales habilitados y el tope diario.</p>
+            </header>
+            <ul class="security-options">
+              <li><span><strong>Compras internacionales</strong><small>Pagos en comercios del exterior</small></span><input class="switch on" type="checkbox" checked disabled aria-label="Compras internacionales activadas"></li>
+              <li><span><strong>Pagos sin contacto y QR</strong><small>Lectura NFC y transferencias QR</small></span><input class="switch on" type="checkbox" checked disabled aria-label="Pagos sin contacto y QR activados"></li>
+              <li><span><strong>Alertas de movimientos</strong><small>Notificación inmediata por SMS y correo</small></span><input class="switch on" type="checkbox" checked disabled aria-label="Alertas de movimientos activadas"></li>
+            </ul>
+            <section class="daily-limit" aria-label="Tope diario">
+              <p><strong>Tope diario</strong><strong>$ 5.000.000 COP</strong></p>
+              <ul class="limit-options">
+                <li>$ 2M</li>
+                <li class="chosen">$ 5M</li>
+                <li>$ 10M</li>
+              </ul>
+            </section>
+            <button class="freeze" type="button" disabled><span aria-hidden="true">❄</span> Congelar cuenta temporalmente</button>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>
