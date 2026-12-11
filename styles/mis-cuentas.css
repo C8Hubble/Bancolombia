@@ -39,65 +39,46 @@ h2 {
 }
 
 .app {
-  display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   min-height: 100vh;
 }
 
 .sidebar {
   display: flex;
   flex-direction: column;
+  flex: 0 0 205px;
+  width: 205px;
+  min-height: 100vh;
   padding: 16px;
   border-right: 1px solid #e8e6e4;
   background: var(--bancolombia-blanco);
 }
 
-.brand,
 .customer {
   display: flex;
   align-items: center;
   gap: 11px;
 }
 
-.brand {
-  margin-bottom: 21px;
-}
-
-.brand-icon {
+.portal-icon {
   display: grid;
   width: 32px;
   height: 32px;
+  flex: 0 0 32px;
   place-items: center;
   border-radius: 8px;
-  background: var(--bancolombia-negro);
-  color: var(--bancolombia-amarillo);
-  font-size: 20px;
-  font-weight: 800;
 }
 
-.brand strong,
-.brand small,
-.customer strong,
-.customer small {
+.portal-logo {
   display: block;
-}
-
-.brand strong,
-.customer strong {
-  font-size: 12px;
-}
-
-.brand small,
-.customer small {
-  color: #77736f;
-  font-size: 10px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .customer {
-  margin-bottom: 21px;
-  padding: 10px;
   border: 1px solid #e8e6e4;
-  border-radius: 10px;
   background: #fafafa;
 }
 
@@ -113,7 +94,6 @@ h2 {
   font-weight: 800;
 }
 
-.nav-list,
 .security-options,
 .limit-options {
   margin: 0;
@@ -121,53 +101,49 @@ h2 {
   list-style: none;
 }
 
-.nav-list {
-  display: grid;
-  gap: 5px;
+.sidebar .nav {
+  width: 100%;
 }
 
-.nav-list a {
+.sidebar .nav .nav-link {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   min-height: 42px;
   padding: 0 13px;
+  border: 0;
   border-radius: 22px;
+  background: transparent;
+  color: var(--bancolombia-negro);
+  font-family: inherit;
   font-size: 12px;
+  text-align: left;
 }
 
-.nav-list a span {
-  width: 13px;
+.sidebar .nav .nav-link i {
+  width: 16px;
   text-align: center;
 }
 
-.nav-list a:hover {
+.sidebar .nav .nav-link:hover {
   background: #f7f6f4;
 }
 
-.nav-list a.selected {
+.sidebar .nav .nav-link.active {
   background: var(--bancolombia-amarillo);
   font-weight: 800;
 }
 
-.sidebar-footer {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid #e8e6e4;
-}
-
-.sidebar-footer a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  border: 1px solid #e8e6e4;
-  border-radius: 20px;
-  font-size: 12px;
+.sidebar .nav .nav-link:focus-visible,
+.sidebar-footer .btn:focus-visible {
+  outline: 2px solid var(--bancolombia-negro);
+  outline-offset: 2px;
 }
 
 .content {
+  flex: 1 1 0%;
+  width: auto;
   min-width: 0;
 }
 
@@ -227,11 +203,15 @@ h1 {
   justify-content: center;
   gap: 9px;
   padding: 0 19px;
+  border: 0;
   border-radius: 22px;
   background: var(--bancolombia-amarillo);
+  color: var(--bancolombia-negro);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .button.secondary {
@@ -248,6 +228,13 @@ h1 {
   list-style: none;
 }
 
+.account-selection {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .account-card,
 .panel {
   border: 1px solid #e8e6e4;
@@ -257,9 +244,34 @@ h1 {
 }
 
 .account-card {
+  position: relative;
   min-width: 0;
   min-height: 120px;
   padding: 18px 20px;
+}
+
+.account-radio {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.account-radio:checked {
+  border-color: var(--bancolombia-amarillo);
+  box-shadow: inset 0 0 0 1px var(--bancolombia-negro);
+}
+
+.account-radio:focus-visible {
+  outline: 2px solid var(--bancolombia-negro);
+  outline-offset: 2px;
 }
 
 .account-labels,
@@ -510,12 +522,100 @@ h1 {
   font-size: 11px;
 }
 
+.certificate[hidden] {
+  display: none !important;
+}
+
+.certificate-paper {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 32px;
+  border: 1px solid #e8e6e4;
+  background: #fff;
+}
+
+.certificate-header {
+  padding: 22px;
+  background: var(--bancolombia-amarillo);
+}
+
+.certificate-header p {
+  margin: 0 0 8px;
+}
+
+.certificate-header h1 {
+  margin: 0;
+}
+
+.certificate-date {
+  margin: 24px 0;
+}
+
+.certificate-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #e8e6e4;
+}
+
+.certificate-data dt {
+  color: #77736f;
+  font-size: 13px;
+}
+
+.certificate-data dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.certificate-note {
+  margin-top: 24px;
+  color: #77736f;
+  font-size: 12px;
+}
+
+.certificate-note p {
+  margin: 4px 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  body > .app {
+    display: none !important;
+  }
+
+  .certificate-paper {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .certificate-header {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 @media (max-width: 760px) {
   .app {
-    grid-template-columns: 165px minmax(0, 1fr);
+    flex-wrap: nowrap;
   }
 
   .sidebar {
+    flex-basis: 165px;
+    width: 165px;
+    min-height: 100vh;
     padding: 10px;
   }
 
@@ -550,38 +650,49 @@ h1 {
     flex-direction: column;
   }
 
+  .content {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
   .sidebar {
     order: 2;
     position: sticky;
     bottom: 0;
     z-index: 2;
+    flex-basis: auto;
+    width: 100%;
+    min-height: 0;
     padding: 6px;
     border-top: 1px solid #e8e6e4;
     border-right: 0;
     background: #fff;
   }
 
-  .brand,
+  .sidebar-brand,
   .customer,
   .sidebar-footer {
     display: none;
   }
 
-  .nav-list {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
+  .sidebar .nav {
+    justify-content: space-around;
+    gap: 2px !important;
   }
 
-  .nav-list a {
+  .sidebar .nav .nav-link {
+    width: auto;
     min-height: 46px;
     flex-direction: column;
     justify-content: center;
     gap: 2px;
     padding: 3px 1px;
     font-size: 9px;
+    text-align: center;
   }
 
-  .nav-list a span {
+  .sidebar .nav .nav-link i {
+    width: auto;
     font-size: 15px;
   }
 
@@ -665,12 +776,12 @@ h1 {
     grid-template-columns: 1fr;
   }
 
-  .nav-list a {
+  .sidebar .nav .nav-link {
     font-size: 8px;
   }
 }
-.brand-icon {
+.portal-icon {
   width: 28px;
   height: 28px;
-  font-size: 18px;
+  flex-basis: 28px;
 }
