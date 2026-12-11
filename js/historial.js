@@ -1,3 +1,5 @@
+import { API_URL } from "./config";
+
 const tabla = document.getElementById('tabla-historial')
 
 const iconosMovimiento = {

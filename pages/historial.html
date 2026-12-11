@@ -56,29 +56,40 @@
                     <p>Consulta y filtra todos los ingresos y egresos registrados en tus cuentas</p>
                 </div>
 
-                <button id="btn-limpiar-filtros" class="h-25 d-flex align-items-center justify-content-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                <button id="btn-limpiar-filtros" type="button"
+                    class="h-25 d-flex align-items-center justify-content-center gap-2">
+                    <svg xmlns=" http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-filter" viewBox="0 0 16 16">
                         <path
                             d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
                     </svg>
-                    <p>Limpiar filtros</p>
+                    <p class="mb-0">Limpiar filtros</p>
                 </button>
             </section>
 
             <section>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <h5>Cuenta</h5><select name="" id="">
-                                <option value="">Todas las cuentas</option>
-                            </select>
-                        </div>
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <h5>Tipo de movimiento</h5><select name="" id="">
-                                <option value="">Todos</option>
-                            </select>
-                        </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <h5><label for="filtro-cuenta">Cuenta</label></h5>
+                                <select id="filtro-cuenta" class="form-select">
+                                    <option value="">Todas las cuentas</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <h5><label for="filtro-tipo">Tipo de movimiento</label></h5>
+                                <select id="filtro-tipo" class="form-select">
+                                    <option value="">Todos</option>
+                                    <option value="deposit">Depósito</option>
+                                    <option value="transfer">Transferencia</option>
+                                    <option value="withdrawal">Retiro</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <h5>Tipo de movimiento</h5><select name="" id="">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
                         <div class="col-12 col-md-6 col-lg-3">
 
                             <h5>

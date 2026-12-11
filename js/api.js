@@ -6,3 +6,14 @@ export async function getAccountsByUser(userId) {
     return res.json();
 }
 
+export async function getTransactionsByAccount(accountId) {
+    const res = await fetch(`${API_URL}/transactions?/accountId=${accountId}`)
+
+    if (!res.ok) {
+        throw new Error("No se pudieron cargar los movimientos");
+    }
+
+    return res.json
+
+}
+
