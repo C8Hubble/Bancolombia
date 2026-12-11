@@ -1,0 +1,141 @@
+:root {
+  --bancolombia-negro: #2C2A29;
+  --bancolombia-blanco: #FFFFFF;
+  --bancolombia-amarillo: #FDDA24;
+  --bancolombia-gris: #ABA59D;
+  --font-principal: 'Nunito Sans', 'Open Sans', sans-serif;
+  --font-editorial: 'Lora', serif;
+}
+
+body {
+  min-height: 100vh;
+  padding: 8px;
+  font-family: var(--font-principal);
+  font-size: 13px;
+  color: var(--bancolombia-negro);
+  background: #211F1E radial-gradient(#595653 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+body > .row {
+  min-height: calc(100vh - 16px);
+  overflow: hidden;
+  border: 1px solid #D7D4D0;
+  border-radius: 12px;
+  background: #F7F7F7;
+}
+
+.sidebar,
+.topbar { background: var(--bancolombia-blanco); }
+
+.sidebar {
+  padding: 16px !important;
+  border-right: 1px solid #E7E5E2;
+  font-size: 12px;
+}
+
+.portal-icon,
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+}
+
+.portal-icon {
+  border-radius: 9px;
+  background: var(--bancolombia-negro);
+  color: var(--bancolombia-amarillo);
+  font-size: 17px;
+}
+
+.avatar { background: var(--bancolombia-amarillo); font-weight: 800; }
+.profile { border: 1px solid #E7E5E2; }
+
+.sidebar .nav-link {
+  width: 100%;
+  padding: 9px 10px;
+  color: var(--bancolombia-negro);
+  border: 0;
+  border-radius: 24px;
+  text-align: left;
+}
+
+.sidebar .nav-link i { width: 20px; margin-right: 6px; }
+.sidebar .nav-link:hover { background: #F7F6F4; }
+.sidebar .nav-link[aria-current="page"] { background: var(--bancolombia-amarillo); font-weight: 800; }
+.topbar { min-height: 58px; border-bottom: 1px solid #E9E7E4; }
+.greeting { font-size: 16px; font-weight: 800; }
+.workspace { max-width: 1200px; padding-top: 22px !important; }
+
+.operation-card {
+  border: 1px solid #E9E7E4;
+  border-radius: 14px;
+  background: var(--bancolombia-blanco);
+}
+
+.operation-menu .btn,
+.choice { border: 1px solid #E6E4E1; background: var(--bancolombia-blanco); }
+.operation-menu .btn { padding: 7px 15px; font-weight: 700; }
+.operation-menu .btn[aria-pressed="true"] { background: var(--bancolombia-negro); color: var(--bancolombia-blanco); }
+.choice { padding: 4px 10px; font-size: 11px; background: #FAFAF9; }
+.choice:hover,
+.choice[aria-pressed="true"] { border-color: var(--bancolombia-negro); background: #FFF4B5; color: var(--bancolombia-negro); }
+.btn-confirmar { padding: 9px 22px; background: var(--bancolombia-amarillo); font-size: 12px; }
+.operation-card .form-label { margin-bottom: 6px; font-size: 12px; }
+
+.operation-card :is(.form-select, .form-control, .input-group-text) {
+  min-height: 40px;
+  font-size: 12px;
+  border-color: #E7E5E2;
+  background-color: #FAFAFA;
+}
+
+.operation-card .form-control { border-radius: 10px; }
+.status-badge { background: #E5F5EF; color: #24634C; font-size: 9px; font-weight: 700; }
+
+.summary-details {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10px 12px;
+  font-size: 11px;
+}
+
+.summary-details dt { color: #77736E; font-weight: 400; }
+.summary-details dd { margin: 0; text-align: right; font-weight: 700; }
+.summary-total { background: transparent; }
+#resumen-total { font-size: 20px; }
+.verification { min-height: 75px; background: var(--bancolombia-negro); color: var(--bancolombia-blanco); }
+.verification i { color: var(--bancolombia-amarillo); }
+.btn:focus-visible, .sidebar .nav-link:focus-visible { outline: 2px solid #694F00; outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .sidebar { width: 188px; min-height: calc(100vh - 18px); }
+}
+
+@media (min-width: 992px) {
+  .workspace .col-lg-7 { width: 58.3333%; }
+  .workspace .col-lg-5 { width: 41.6667%; }
+}
+
+@media (max-width: 767.98px) {
+  body { padding: 0; }
+  body > .row { border-radius: 0; }
+  .sidebar { min-height: auto; }
+}
+
+@media (min-width: 900px) and (max-width: 991.98px) {
+  .workspace .col-lg-7 { width: 58.3333%; }
+  .workspace .col-lg-5 { width: 41.6667%; }
+}
+
+.choice {
+  padding: 3px 8px;
+  font-size: 9px;
+}
+
+.summary-details {
+  grid-template-columns: .85fr 1.5fr;
+  gap: 8px;
+  font-size: 10px;
+}

@@ -6,3 +6,14 @@ export async function getAccountsByUser(userId) {
     return res.json();
 }
 
+export async function createDeposit({ accountId, amount, description, targetAccount, recipientName }) {
+    const res = await fetch(`${API_URL}/deposits`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accountId, amount, description, targetAccount, recipientName })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "No se pudo registrar el depósito");
+    return data;
+}
+

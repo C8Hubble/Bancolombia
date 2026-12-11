@@ -1,0 +1,7 @@
+{
+  "name": "bancolombia-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node js/server.js", "start": "node js/server.js" }
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es-CO">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operaciones | Sucursal Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../styles/operaciones.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/operaciones.js"></script>
+</head>
+
+<body>
+  <div class="row g-0">
+    <aside class="sidebar col-md-auto d-flex flex-column gap-3 p-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="portal-icon" aria-hidden="true"><i class="bi bi-grid"></i></span>
+        <div>
+          <p class="fw-bold mb-0">Sucursal Virtual</p>
+          <p class="text-secondary small mb-0">Banca Personas</p>
+        </div>
+      </div>
+
+      <div class="profile d-flex align-items-center gap-2 rounded-3 p-2">
+        <span class="avatar rounded-circle" aria-hidden="true">CM</span>
+        <div>
+          <p class="fw-bold mb-0">Camila Mendoza</p>
+          <p class="text-secondary small mb-0">Cliente Preferencial</p>
+        </div>
+      </div>
+
+      <nav aria-label="Menú principal">
+        <ul class="nav flex-wrap flex-md-column gap-1">
+          <li><button id="nav-inicio" class="nav-link" type="button"><i class="bi bi-house"
+                aria-hidden="true"></i>Inicio</button></li>
+          <li><button id="nav-cuentas" class="nav-link" type="button"><i class="bi bi-wallet2"
+                aria-hidden="true"></i>Mis cuentas</button></li>
+          <li><a id="nav-operaciones" class="nav-link" href="#operaciones" aria-current="page"><i
+                class="bi bi-arrow-left-right" aria-hidden="true"></i>Operaciones</a></li>
+          <li><button id="nav-historial" class="nav-link" type="button"><i class="bi bi-clock-history"
+                aria-hidden="true"></i>Historial</button></li>
+          <li><button id="nav-perfil" class="nav-link" type="button"><i class="bi bi-person" aria-hidden="true"></i>Mi
+              perfil</button></li>
+        </ul>
+      </nav>
+
+      <div class="mt-md-auto pt-3 border-top">
+        <button id="cerrar-sesion" class="btn btn-sm btn-outline-dark rounded-pill w-100" type="button"><i
+            class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main id="operaciones" class="col-md">
+      <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 px-md-4 py-2">
+        <div>
+          <p class="greeting mb-0">Hola, Camila</p>
+          <time class="text-secondary small" datetime="2026-12-02">Miércoles, 2 de diciembre de 2026</time>
+        </div>
+        <span class="status-badge rounded-pill px-2 py-1"><i class="bi bi-shield-lock me-1"
+            aria-hidden="true"></i>Sesión protegida · Cifrado TLS</span>
+      </header>
+
+      <div class="workspace mx-auto p-3 px-md-4">
+        <h1 class="h4 fw-bold mb-1">Operaciones</h1>
+        <p class="text-secondary small mb-2">Realiza transferencias inmediatas, pagos de servicios y retiros sin
+          tarjeta.</p>
+
+        <div class="operation-menu d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Tipo de operación">
+          <button id="operacion-transferir" class="btn btn-sm btn-outline-dark rounded-pill" type="button"
+            aria-pressed="false"><i class="bi bi-arrow-left-right me-2" aria-hidden="true"></i>Transferir</button>
+          <button id="operacion-depositar" class="btn btn-sm btn-outline-dark rounded-pill" type="button"
+            aria-pressed="true"><i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Depositar a cuenta propia</button>
+
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <section class="operation-card card p-3 p-lg-4" aria-labelledby="titulo-transferencia">
+              <h2 id="titulo-transferencia" class="visually-hidden">Nuevo depósito</h2>
+
+              <form id="form-transferencia">
+                <div class="mb-3">
+                  <label id="label-cuenta" for="cuenta-origen" class="form-label fw-bold">Cuenta Para Enviar El Depósito</label>
+                  <select id="cuenta-origen" name="cuentaOrigen" class="form-select">
+                    <option value="">Cargando cuentas...</option>
+                  </select>
+                </div>
+
+                <fieldset class="mb-3">
+                  <legend id="legend-destinatario" class="form-label fs-6 fw-bold">Destinatario</legend>
+                  <div class="d-flex flex-wrap gap-1 mb-2">
+                    <button id="destinatario-laura" class="btn choice rounded-pill" type="button"
+                      data-cuenta="031-784120-4412" aria-pressed="true">Laura Gómez · **** 4412</button>
+                    <button id="destinatario-carlos" class="btn choice rounded-pill" type="button"
+                      data-cuenta="031-592680-9081" aria-pressed="false">Carlos Ruiz · **** 9081</button>
+                    <button id="destinatario-otra-cuenta" class="btn choice rounded-pill" type="button"
+                      aria-pressed="false">+ Otra cuenta</button>
+                  </div>
+                  <label for="cuenta-destino" class="visually-hidden">Número de cuenta</label>
+                  <input id="cuenta-destino" name="cuentaDestino" class="form-control" type="text" inputmode="numeric"
+                    value="031-784120-4412">
+                </fieldset>
+
+                <div class="mb-3">
+                  <label id="label-valor" for="valor-transferencia" class="form-label fw-bold">Valor a depositar (COP)</label>
+                  <div class="input-group mb-2">
+                    <span class="input-group-text" aria-hidden="true">$</span>
+                    <input id="valor-transferencia" name="valor" class="form-control fw-bold" type="text"
+                      inputmode="numeric" value="250.000">
+                    <span class="input-group-text" aria-hidden="true">COP</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2" role="group" aria-label="Montos sugeridos">
+                    <button id="monto-50000" class="btn choice rounded-pill" type="button" data-monto="50000"
+                      aria-pressed="false">$ 50.000</button>
+                    <button id="monto-100000" class="btn choice rounded-pill" type="button" data-monto="100000"
+                      aria-pressed="false">$ 100.000</button>
+                    <button id="monto-250000" class="btn choice rounded-pill" type="button" data-monto="250000"
+                      aria-pressed="true">$ 250.000</button>
+                    <button id="monto-500000" class="btn choice rounded-pill" type="button" data-monto="500000"
+                      aria-pressed="false">$ 500.000</button>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="descripcion-transferencia" class="form-label fw-bold">Descripción <span
+                      class="fw-normal">(opcional)</span></label>
+                  <input id="descripcion-transferencia" name="descripcion" class="form-control" type="text"
+                    value="Aporte compartido diciembre">
+                </div>
+
+                <button id="confirmar-transferencia" class="btn btn-sm btn-confirmar rounded-pill fw-bold"
+                  type="submit"><i class="bi bi-send me-2" aria-hidden="true"></i><span>Confirmar depósito</span></button>
+              </form>
+            </section>
+          </div>
+
+          <aside class="col-12 col-lg-5" aria-labelledby="titulo-resumen">
+            <section class="operation-card card p-3 p-lg-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom pb-3 mb-3">
+                <h2 id="titulo-resumen" class="h5 fw-bold mb-0">Resumen</h2>
+                <span id="resumen-tiempo" class="status-badge rounded-pill px-2 py-1">Inmediata</span>
+              </div>
+              <dl class="summary-details mb-3">
+                <dt>Desde</dt>
+                <dd id="resumen-origen">Cargando...</dd>
+                <dt>Para</dt>
+                <dd id="resumen-destino">Laura Gómez · **** 4412</dd>
+                <dt>Costo de transacción</dt>
+                <dd id="resumen-costo">$ 0 COP · Gratis</dd>
+              </dl>
+              <div class="summary-total d-flex justify-content-between align-items-center border-top pt-3">
+                <span class="fw-bold">Total a debitar</span>
+                <strong id="resumen-total">$ 250.000 COP</strong>
+              </div>
+            </section>
+
+            <section class="verification d-flex gap-2 rounded-3 mt-3 p-3" aria-labelledby="titulo-clave-dinamica">
+              <i class="bi bi-key" aria-hidden="true"></i>
+              <div>
+                <h2 id="titulo-clave-dinamica" class="fs-6 fw-bold mb-1">Clave dinámica</h2>
+                <p id="estado-clave-dinamica" class="small mb-0">Tus operaciones están protegidas con validación
+                  automática en tu dispositivo registrado.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>
