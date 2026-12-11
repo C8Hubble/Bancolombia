@@ -18,7 +18,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 5300000,
+      "balance": 6650000,
       "status": "active",
       "cre atedAt": "2026-01-10T10:05:00Z"
     }
@@ -28,12 +28,12 @@
       "id": 1,
       "accountId": 1,
       "type": "deposit",
-      "amount": 500000,
+      "amount": 250000,
       "description": "Aporte compartido diciembre",
       "targetAccount": null,
       "recipientName": null,
-      "balanceAfter": 4550000,
-      "date": "2026-12-11T20:10:14.240Z"
+      "balanceAfter": 6400000,
+      "date": "2026-12-11T22:00:14.529Z"
     },
     {
       "id": 2,
@@ -41,32 +41,10 @@
       "type": "deposit",
       "amount": 250000,
       "description": "Aporte compartido diciembre",
-      "targetAccount": "031-784120-4412",
-      "recipientName": "+ Otra cuenta",
-      "balanceAfter": 4800000,
-      "date": "2026-12-11T20:20:27.062Z"
-    },
-    {
-      "id": 3,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Aporte compartido diciembre",
-      "targetAccount": "031-784120-4412",
-      "recipientName": "Laura Gómez",
-      "balanceAfter": 5050000,
-      "date": "2026-12-11T20:20:30.929Z"
-    },
-    {
-      "id": 4,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Aporte compartido diciembre",
-      "targetAccount": "031-784120-4412",
-      "recipientName": "Laura Gómez",
-      "balanceAfter": 5300000,
-      "date": "2026-12-11T20:20:36.621Z"
+      "targetAccount": null,
+      "recipientName": null,
+      "balanceAfter": 6650000,
+      "date": "2026-12-11T22:00:22.692Z"
     }
   ]
 }

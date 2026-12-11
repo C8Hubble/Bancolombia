@@ -21,10 +21,6 @@ async function bodyOf(request) {
   return body ? JSON.parse(body) : {};
 }
 
-function normalizeAccountNumber(value) {
-  return String(value ?? "").replace(/\D/g, "");
-}
-
 async function handleApi(request, response, url) {
   const database = await readDatabase();
   const resource = url.pathname.split("/").filter(Boolean)[0];
@@ -42,21 +38,13 @@ async function handleApi(request, response, url) {
     const account = database.accounts.find((item) => String(item.id) === String(input.accountId));
     if (!account) return send(response, 404, { message: "La cuenta origen no existe." });
     if (account.status !== "active") return send(response, 409, { message: "La cuenta origen no está activa." });
-
-    const targetNumber = normalizeAccountNumber(input.targetAccount);
-    if (targetNumber) {
-      const targetAccount = database.accounts.find((item) => normalizeAccountNumber(item.number) === targetNumber);
-      if (!targetAccount) return send(response, 404, { message: "La cuenta destinataria no existe." });
-      if (targetAccount.status !== "active") return send(response, 409, { message: "La cuenta destinataria no está activa." });
-    }
-
     if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
     const transaction = {
       id: Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1,
       accountId: account.id, type: "deposit", amount,
       description: input.description?.trim() || "Depósito a cuenta propia",
-      targetAccount: input.targetAccount || null,
-      recipientName: input.recipientName?.trim() || null,
+      targetAccount: null,
+      recipientName: null,
       balanceAfter: account.balance + amount, date: new Date().toISOString()
     };
     account.balance = transaction.balanceAfter;
