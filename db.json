@@ -713,11 +713,24 @@
       "number": "4005763923",
       "type": "checking",
       "balance": 0,
-      "status": "active",
+      "status": "closed",
       "createdAt": "2026-12-12T01:58:12.509Z",
       "exempt4x1000": false,
       "alias": "Cuentas Test",
-      "id": "YxJ6UudrHPY"
+      "id": "YxJ6UudrHPY",
+      "closedAt": "2026-12-12T02:33:16.290Z"
+    },
+    {
+      "userId": 2,
+      "number": "4002511311",
+      "type": "savings",
+      "balance": 0,
+      "status": "blocked",
+      "createdAt": "2026-12-12T02:33:37.132Z",
+      "exempt4x1000": false,
+      "alias": "test edi",
+      "pocketsBalance": 0,
+      "id": "LhiMyDZPlpI"
     }
   ],
   "transactions": [
