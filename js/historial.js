@@ -4,7 +4,6 @@ import {
     getTransactions
 } from "./api.js";
 
-
 const tabla = document.getElementById("tabla-historial");
 
 const filtroCuenta = document.getElementById("filtro-cuenta");
@@ -13,281 +12,192 @@ const filtroTipo = document.getElementById("filtro-tipo");
 const fechaDesde = document.getElementById("fecha-desde-filtro");
 const fechaHasta = document.getElementById("fecha-hasta-filtro");
 
+const contenedorNumerosPagina = document.getElementById("numeros-pagina");
+const btnAnterior = document.getElementById("btn-pagina-anterior");
+const btnSiguiente = document.getElementById("btn-pagina-siguiente");
+
+const FILAS_POR_PAGINA = 7;
+let paginaActual = 1;
 let movimientos = [];
 let movimientosFiltrados = [];
-
 
 const btnLimpiarFiltros = document.getElementById("btn-limpiar-filtros");
 
 btnLimpiarFiltros.addEventListener("click", () => {
-
-    // Limpiar filtros
     filtroCuenta.value = "";
     filtroTipo.value = "";
-
     fechaDesde.value = "";
     fechaHasta.value = "";
 
-    // Restaurar todos los movimientos
     movimientosFiltrados = [...movimientos];
-
-    // Actualizar tabla
-    mostrarMovimientos();
-
+    mostrarMovimientos(true);
 });
 
-
 async function cargarDatos() {
-
     try {
-
         const [cuentas, usuarios, transacciones] = await Promise.all([
             getAccounts(),
             getUsers(),
             getTransactions()
         ]);
 
-        // Convertir los datos en movimientos que entienda nuestra tabla
         movimientos = adaptarMovimientos(transacciones, cuentas, usuarios);
-
         movimientosFiltrados = [...movimientos];
 
-        // Cargar las opciones de los filtros
         cargarFiltroCuentas(cuentas);
-
-        // Mostrar todos los movimientos inicialmente
-        mostrarMovimientos();
-
+        mostrarMovimientos(true);
     } catch (error) {
-
         console.error("Error al cargar el historial:", error.message);
-
     }
 }
 
 function adaptarMovimientos(transacciones, cuentas, usuarios) {
-
     return transacciones.map(transaccion => {
-
-        const cuenta = cuentas.find(
-            cuenta => cuenta.id === transaccion.accountId
-        );
-
-        const usuario = usuarios.find(
-            usuario => usuario.id === cuenta?.userId
-        );
+        const cuenta = cuentas.find(c => c.id === transaccion.accountId);
+        const usuario = usuarios.find(u => u.id === cuenta?.userId);
 
         return {
-
             id: transaccion.id,
-
             accountId: transaccion.accountId,
-
-            userId: usuario?.id,
-
             descripcion: transaccion.description,
-
             usuario: {
                 nombre: usuario?.name || "Usuario desconocido"
             },
-
             tipo: transaccion.type === "deposit"
                 ? "entrada"
                 : transaccion.type === "transfer"
                     ? "salida"
                     : "retiro",
-
             etiqueta: transaccion.type === "deposit"
                 ? "Depósito"
                 : transaccion.type === "transfer"
                     ? "Transferencia enviada"
                     : "Retiro",
-
             tipoOriginal: transaccion.type,
-
             cuenta: cuenta
                 ? `Ahorros **** ${cuenta.number.slice(-4)}`
                 : "Cuenta desconocida",
-
             fecha: new Date(transaccion.date).toLocaleString("es-CO"),
-
             fechaOriginal: transaccion.date,
-
             valor: transaccion.type === "deposit"
                 ? transaccion.amount
                 : -transaccion.amount
-
         };
-
     });
-
 }
 
 function cargarFiltroCuentas(cuentas) {
-
+    filtroCuenta.innerHTML = `<option value="">Todas las cuentas</option>`;
     cuentas.forEach(cuenta => {
-
         filtroCuenta.innerHTML += `
             <option value="${cuenta.id}">
                 ${cuenta.number}
             </option>
         `;
-
     });
-
 }
 
 function aplicarFiltros() {
-
     const cuentaSeleccionada = filtroCuenta.value;
     const tipoSeleccionado = filtroTipo.value;
-
     const desde = fechaDesde.value;
     const hasta = fechaHasta.value;
 
     movimientosFiltrados = movimientos.filter(movimiento => {
-
-        // Filtrar por cuenta
         const coincideCuenta = !cuentaSeleccionada ||
-            movimiento.accountId == cuentaSeleccionada;
+            String(movimiento.accountId) === String(cuentaSeleccionada);
 
-        // Filtrar por tipo
         const coincideTipo = !tipoSeleccionado ||
             movimiento.tipoOriginal === tipoSeleccionado;
 
-        // Filtrar por fecha desde
         const fechaMovimiento = movimiento.fechaOriginal.slice(0, 10);
+        const coincideDesde = !desde || fechaMovimiento >= desde;
+        const coincideHasta = !hasta || fechaMovimiento <= hasta;
 
-        const coincideDesde = !desde ||
-            fechaMovimiento >= desde;
-
-        // Filtrar por fecha hasta
-        const coincideHasta = !hasta ||
-            fechaMovimiento <= hasta;
-
-        return coincideCuenta &&
-            coincideTipo &&
-            coincideDesde &&
-            coincideHasta;
-
+        return coincideCuenta && coincideTipo && coincideDesde && coincideHasta;
     });
 
-    mostrarMovimientos();
+    mostrarMovimientos(true);
 }
-
 
 filtroCuenta.addEventListener("change", aplicarFiltros);
-
 filtroTipo.addEventListener("change", aplicarFiltros);
-
 fechaDesde.addEventListener("change", aplicarFiltros);
-
 fechaHasta.addEventListener("change", aplicarFiltros);
 
-
-
-
-async function cargarMovimientos(accountId) {
-
-    try {
-
-        const transacciones = await getTransactionsByAccount(accountId);
-
-        movimientos = adaptarMovimientos(transacciones);
-
-        mostrarMovimientos();
-
-    } catch (error) {
-
-        console.error("Error al cargar el historial:", error.message);
-
+btnAnterior?.addEventListener("click", () => {
+    if (paginaActual > 1) {
+        paginaActual -= 1;
+        mostrarMovimientos(false);
     }
+});
 
+btnSiguiente?.addEventListener("click", () => {
+    const totalPaginas = Math.max(1, Math.ceil(movimientosFiltrados.length / FILAS_POR_PAGINA));
+    if (paginaActual < totalPaginas) {
+        paginaActual += 1;
+        mostrarMovimientos(false);
+    }
+});
+
+function actualizarControlesPaginacion(totalPaginas) {
+    if (!contenedorNumerosPagina || !btnAnterior || !btnSiguiente) return;
+
+    btnAnterior.disabled = paginaActual <= 1;
+    btnSiguiente.disabled = paginaActual >= totalPaginas;
+
+    contenedorNumerosPagina.innerHTML = "";
+
+    for (let i = 1; i <= totalPaginas; i++) {
+        const btnPagina = document.createElement("button");
+        btnPagina.type = "button";
+        btnPagina.textContent = String(i);
+        btnPagina.className = `pag-btn ${i === paginaActual ? "is-active" : ""}`;
+        btnPagina.setAttribute("aria-label", `Ir a la página ${i}`);
+        if (i === paginaActual) {
+            btnPagina.setAttribute("aria-current", "page");
+        }
+
+        btnPagina.addEventListener("click", () => {
+            paginaActual = i;
+            mostrarMovimientos(false);
+        });
+
+        contenedorNumerosPagina.appendChild(btnPagina);
+    }
 }
 
-
-
-
-const iconosMovimiento = {
-    transferencia: {
-        icono: "bi-arrow-up-right",
-        fondo: "bg-danger-subtle",
-        color: "text-danger",
-        texto: "Transferencia enviada",
-        colorTexto: "text-danger"
-    },
-
-    deposito: {
-        icono: "bi-arrow-down-left",
-        fondo: "bg-success-subtle",
-        color: "text-success",
-        texto: "Depósito",
-        colorTexto: "text-success"
-    },
-
-    retiro: {
-        icono: "bi-cash",
-        fondo: "bg-secondary-subtle",
-        color: "text-secondary",
-        texto: "Retiro",
-        colorTexto: "text-secondary"
+function mostrarMovimientos(resetearPagina = false) {
+    if (resetearPagina) {
+        paginaActual = 1;
     }
-};
 
+    const totalItems = movimientosFiltrados.length;
+    const totalPaginas = Math.max(1, Math.ceil(totalItems / FILAS_POR_PAGINA));
 
-// const movimientos = [
-//     {
-//         descripcion: "Transferencia",
-//         usuario: {
-//             nombre: "Laura Gómez"
-//         },
-//         tipo: "entrada",
-//         etiqueta: "Transferencia recibida",
-//         cuenta: "Ahorros **** 2345",
-//         fecha: "02 dic 2026, 14:20",
-//         valor: 500000
-//     },
-//     {
-//         descripcion: "Retiro cajero Andino",
-//         usuario: {
-//             nombre: "Laura Gómez"
-//         },
-//         tipo: "retiro",
-//         etiqueta: "Retiro",
-//         cuenta: "Ahorros **** 2345",
-//         fecha: "01 dic 2026, 18:05",
-//         valor: -120000
-//     },
-//     {
-//         descripcion: "Pago PSE",
-//         usuario: {
-//             nombre: "Laura Gómez"
-//         },
-//         tipo: "salida",
-//         etiqueta: "Transferencia enviada",
-//         cuenta: "Corriente **** 8810",
-//         fecha: "30 nov 2026, 09:42",
-//         valor: -185400
-//     },
-//     {
-//         descripcion: "Depósito nómina quincenal",
-//         usuario: {
-//             nombre: "Laura Gómez"
-//         },
-//         tipo: "entrada",
-//         etiqueta: "Depósito",
-//         cuenta: "Ahorros **** 2345",
-//         fecha: "28 nov 2026, 08:00",
-//         valor: 2450000
-//     }
-// ];
+    if (paginaActual > totalPaginas) {
+        paginaActual = totalPaginas;
+    }
 
-function mostrarMovimientos() {
+    const inicio = (paginaActual - 1) * FILAS_POR_PAGINA;
+    const fin = inicio + FILAS_POR_PAGINA;
+    const paginaMovimientos = movimientosFiltrados.slice(inicio, fin);
 
     tabla.innerHTML = "";
 
-    movimientosFiltrados.forEach(movimiento => {
+    if (!paginaMovimientos.length) {
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-secondary py-4">
+                    No hay movimientos que coincidan con los filtros.
+                </td>
+            </tr>
+        `;
+        actualizarControlesPaginacion(totalPaginas);
+        return;
+    }
 
+    paginaMovimientos.forEach(movimiento => {
         const estilo = movimiento.tipo === "entrada"
             ? {
                 icono: "bi-arrow-down-left",
@@ -342,6 +252,7 @@ function mostrarMovimientos() {
         `;
     });
 
+    actualizarControlesPaginacion(totalPaginas);
 }
 
 cargarDatos();
