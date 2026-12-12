@@ -264,6 +264,20 @@
     </section>
   </dialog>
 
+  <dialog class="account-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title"
+    aria-describedby="confirm-dialog-message">
+    <div class="account-dialog-step">
+      <p class="account-dialog-result-icon confirm-dialog-icon" id="confirm-dialog-icon" aria-hidden="true"></p>
+      <h2 id="confirm-dialog-title"></h2>
+      <p class="account-dialog-intro" id="confirm-dialog-message"></p>
+      <p class="account-dialog-error" id="confirm-dialog-error" role="alert" hidden></p>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="confirm-dialog-cancel" type="button">Cancelar</button>
+        <button class="button" id="confirm-dialog-accept" type="button"></button>
+      </footer>
+    </div>
+  </dialog>
+
   <section class="certificate" id="certificate" hidden aria-labelledby="certificate-title">
     <article class="certificate-paper">
       <header class="certificate-header">
