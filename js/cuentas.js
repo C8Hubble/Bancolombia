@@ -21,7 +21,10 @@ const cardTemplate = document.querySelector("#account-card-template");
 const copyButton = document.querySelector("#copy-account-number");
 const copyFeedback = document.querySelector("#copy-feedback");
 const certificateButton = document.querySelector("#download-certificate");
-const COPY_LABEL = copyButton.textContent;
+const copyIcon = document.querySelector("#copy-icon");
+const copyText = document.querySelector("#copy-text");
+const COPY_LABEL = copyText.textContent;
+const COPY_ICON = "bi-copy";
 
 let accounts = [];
 let selectedAccount = null;
@@ -162,21 +165,26 @@ async function loadAccounts() {
   }
 }
 
+function showCopyState(icon, label) {
+  copyIcon.className = `bi ${icon}`;
+  copyText.textContent = label;
+}
+
 copyButton.addEventListener("click", async () => {
   if (!selectedAccount) return;
 
   try {
     await navigator.clipboard.writeText(String(selectedAccount.number));
-    copyButton.textContent = "✓ Copiado";
+    showCopyState("bi-check2", "Copiado");
     copyFeedback.textContent = "Número de cuenta copiado";
   } catch {
-    copyButton.textContent = "No se pudo copiar";
+    showCopyState("bi-exclamation-circle", "No se pudo copiar");
     copyFeedback.textContent = "No se pudo copiar el número de cuenta";
   }
 
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => {
-    copyButton.textContent = COPY_LABEL;
+    showCopyState(COPY_ICON, COPY_LABEL);
     copyFeedback.textContent = "";
   }, 2000);
 });
