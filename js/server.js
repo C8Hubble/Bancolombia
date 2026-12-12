@@ -15,6 +15,7 @@ function send(response, status, body, headers = {}) {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", ...headers });
   response.end(body === undefined ? undefined : JSON.stringify(body));
 }
+function normalizeAccountNumber(value) { return String(value ?? "").replace(/\D/g, ""); }
 async function bodyOf(request) {
   let body = "";
   for await (const chunk of request) body += chunk;
@@ -26,7 +27,11 @@ async function handleApi(request, response, url) {
   const resource = url.pathname.split("/").filter(Boolean)[0];
   if (request.method === "GET" && resource === "accounts") {
     const userId = url.searchParams.get("userId");
-    return send(response, 200, database.accounts.filter((account) => !userId || String(account.userId) === userId));
+    const number = url.searchParams.get("number");
+    return send(response, 200, database.accounts.filter((account) =>
+      (!userId || String(account.userId) === userId) &&
+      (!number || normalizeAccountNumber(account.number) === normalizeAccountNumber(number))
+    ));
   }
   if (request.method === "GET" && resource === "transactions") {
     const accountId = url.searchParams.get("accountId");
@@ -78,8 +83,31 @@ async function handleApi(request, response, url) {
     const source = database.accounts.find((item) => String(item.id) === String(input.sourceAccountId));
     const destination = database.accounts.find((item) => String(item.id) === String(input.destinationAccountId));
     if (!source || !destination) return send(response, 404, { message: "La cuenta origen o destino no existe." });
-    if (source.id === destination.id) return send(response, 400, { message: "La cuenta origen y destino deben ser diferentes." });
-    if (source.userId !== destination.userId) return send(response, 403, { message: "Solo puedes transferir entre tus propias cuentas." });
+    if (source.id === destination.id) return send(response, 400, { message: "Las cuentas deben ser diferentes." });
+    if (source.userId !== destination.userId) return send(response, 403, { message: "Solo puedes usar este apartado entre tus propias cuentas." });
+    if (source.status !== "active" || destination.status !== "active") return send(response, 409, { message: "Las cuentas deben estar activas." });
+    if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
+    if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
+    const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
+    const date = new Date().toISOString();
+    const sourceTransaction = { id: nextId, accountId: source.id, type: "transfer", amount: -amount, description: input.description?.trim() || "Transferencia entre cuentas propias", targetAccount: destination.number, recipientName: null, balanceAfter: source.balance - amount, date };
+    const destinationTransaction = { id: nextId + 1, accountId: destination.id, type: "transfer", amount, description: "Transferencia recibida entre cuentas propias", targetAccount: source.number, recipientName: null, balanceAfter: destination.balance + amount, date };
+    source.balance = sourceTransaction.balanceAfter;
+    destination.balance = destinationTransaction.balanceAfter;
+    database.transactions.push(sourceTransaction, destinationTransaction);
+    await saveDatabase(database);
+    return send(response, 201, { accounts: [source, destination], transaction: sourceTransaction });
+  }
+  if (request.method === "POST" && resource === "third-party-transfers") {
+    const input = await bodyOf(request);
+    const amount = Number(input.amount);
+    const source = database.accounts.find((item) => String(item.id) === String(input.sourceAccountId));
+    const destinationNumber = String(input.destinationAccountNumber ?? "").replace(/\D/g, "");
+    const destination = database.accounts.find((item) => String(item.number).replace(/\D/g, "") === destinationNumber);
+    if (!source) return send(response, 404, { message: "La cuenta origen no existe." });
+    if (!destination) return send(response, 404, { message: "La cuenta destinataria no existe." });
+    if (source.id === destination.id) return send(response, 400, { message: "La cuenta destinataria debe ser de otra persona." });
+    if (source.userId === destination.userId) return send(response, 400, { message: "La cuenta pertenece al mismo usuario. Usa transferencia entre cuentas propias." });
     if (source.status !== "active" || destination.status !== "active") return send(response, 409, { message: "Las cuentas deben estar activas." });
     if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
     if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
@@ -88,13 +116,13 @@ async function handleApi(request, response, url) {
     const date = new Date().toISOString();
     const sourceTransaction = {
       id: nextId, accountId: source.id, type: "transfer", amount: -amount,
-      description: input.description?.trim() || "Transferencia entre cuentas propias",
+      description: input.description?.trim() || "Transferencia a terceros",
       targetAccount: destination.number, recipientName: null,
       balanceAfter: source.balance - amount, date
     };
     const destinationTransaction = {
       id: nextId + 1, accountId: destination.id, type: "transfer", amount,
-      description: "Transferencia recibida entre cuentas propias",
+      description: "Transferencia recibida",
       targetAccount: source.number, recipientName: null,
       balanceAfter: destination.balance + amount, date
     };
@@ -120,7 +148,7 @@ createServer(async (request, response) => {
   if (request.method === "OPTIONS") return send(response, 204, undefined, { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
   try {
     const url = new URL(request.url, `http://${request.headers.host}`);
-    if (["accounts", "transactions", "deposits", "withdrawals", "transfers"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
+    if (["accounts", "transactions", "deposits", "withdrawals", "transfers", "third-party-transfers"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
     return await serveStatic(response, url.pathname);
   } catch (error) {
     console.error(error);

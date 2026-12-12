@@ -10,6 +10,17 @@
       "password": "Demo1234*",
       "role": "client",
       "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Carlos Ruiz",
+      "document": "1000000002",
+      "birthDate": "1996-08-22",
+      "email": "carlos@correo.com",
+      "phone": "3010000000",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-12-11T22:40:00Z"
     }
   ],
   "accounts": [
@@ -18,7 +29,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 3250000,
+      "balance": 3000000,
       "status": "active",
       "cre atedAt": "2026-01-10T10:05:00Z"
     },
@@ -30,6 +41,15 @@
       "balance": 1250000,
       "status": "active",
       "createdAt": "2026-12-11T22:30:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "number": "4009988776",
+      "type": "savings",
+      "balance": 1000000,
+      "status": "active",
+      "createdAt": "2026-12-11T22:40:00Z"
     }
   ],
   "transactions": [
@@ -54,6 +74,39 @@
       "recipientName": null,
       "balanceAfter": 1250000,
       "date": "2026-12-12T00:22:24.128Z"
+    },
+    {
+      "id": 3,
+      "accountId": 3,
+      "type": "deposit",
+      "amount": 750000,
+      "description": "Saldo inicial de prueba",
+      "targetAccount": null,
+      "recipientName": null,
+      "balanceAfter": 750000,
+      "date": "2026-12-11T22:40:00.000Z"
+    },
+    {
+      "id": 4,
+      "accountId": 1,
+      "type": "transfer",
+      "amount": -250000,
+      "description": "Aporte compartido diciembre",
+      "targetAccount": "4009988776",
+      "recipientName": null,
+      "balanceAfter": 3000000,
+      "date": "2026-12-12T01:18:30.190Z"
+    },
+    {
+      "id": 5,
+      "accountId": 3,
+      "type": "transfer",
+      "amount": 250000,
+      "description": "Transferencia recibida",
+      "targetAccount": "4001234567",
+      "recipientName": null,
+      "balanceAfter": 1000000,
+      "date": "2026-12-12T01:18:30.190Z"
     }
   ]
 }
