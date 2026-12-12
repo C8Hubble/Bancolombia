@@ -11,6 +11,10 @@ export function formatCurrency(value) {
   return `${currency.format(Number(value) || 0)} COP`;
 }
 
+export function formatSignedAmount(value, isIncome) {
+  return `${isIncome ? "+" : "-"}${currency.format(Math.abs(Number(value) || 0))}`;
+}
+
 export function formatShortDate(isoDate) {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) return "No disponible";

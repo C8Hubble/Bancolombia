@@ -165,6 +165,27 @@
               <span id="freeze-label">Congelar cuenta temporalmente</span></button>
           </section>
         </section>
+
+        <section class="panel movements" aria-labelledby="movements-title">
+          <header class="movements-heading">
+            <h2 id="movements-title">Últimos 3 movimientos</h2>
+            <p class="movements-account" id="movements-account"></p>
+          </header>
+          <p class="movements-status" id="movements-status" role="status">Selecciona una cuenta para ver sus
+            movimientos.</p>
+          <ul class="movement-list" id="movement-list" aria-labelledby="movements-title"></ul>
+        </section>
+
+        <template id="movement-template">
+          <li class="movement">
+            <span class="movement-icon" aria-hidden="true"><i class="bi"></i></span>
+            <span class="movement-text">
+              <span class="movement-title"></span>
+              <time class="movement-date"></time>
+            </span>
+            <span class="movement-amount"></span>
+          </li>
+        </template>
       </main>
     </div>
   </div>
@@ -276,6 +297,7 @@
   </section>
   <script type="module" src="../js/certificado.js"></script>
   <script type="module" src="../js/seguridad.js"></script>
+  <script type="module" src="../js/movimientos.js"></script>
   <script type="module" src="../js/abrir-cuenta.js"></script>
   <script type="module" src="../js/cuentas.js"></script>
 </body>

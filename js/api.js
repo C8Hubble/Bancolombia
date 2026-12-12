@@ -13,6 +13,22 @@ export async function getAccountsByUser(userId) {
     return Array.isArray(accounts) ? accounts.filter(isOwnedBy(userId)) : [];
 }
 
+// Últimos movimientos de una cuenta, del más reciente al más antiguo. El orden y el límite se aplican
+// aquí para no depender de que el backend soporte _sort o paginación.
+export async function getLatestTransactions(accountId, limit = 3) {
+    if (accountId === undefined || accountId === null || accountId === "") {
+        throw new Error("Se requiere la cuenta para consultar sus movimientos");
+    }
+    const res = await fetch(`${API_URL}/transactions?accountId=${encodeURIComponent(accountId)}`);
+    if (!res.ok) throw new Error("No se pudieron cargar los movimientos");
+    const transactions = await res.json();
+    if (!Array.isArray(transactions)) return [];
+    return transactions
+        .filter((transaction) => String(transaction.accountId) === String(accountId))
+        .sort((a, b) => (new Date(b.date) - new Date(a.date)) || (Number(b.id) - Number(a.id)) || 0)
+        .slice(0, limit);
+}
+
 // _where envía el número como texto: con ?number=... json-server lo convierte a número y nunca coincide.
 export async function isAccountNumberTaken(number) {
     const where = encodeURIComponent(JSON.stringify({ number: { eq: number } }));
