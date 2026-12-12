@@ -169,16 +169,6 @@ h2 {
   font-size: 11px;
 }
 
-.secure {
-  margin: 0;
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: #e8f8f3;
-  color: #007c60;
-  font-size: 10px;
-  font-weight: 700;
-}
-
 main {
   padding: 30px;
 }
@@ -1214,12 +1204,6 @@ h1 {
     font-size: 15px;
   }
 
-  .secure {
-    padding: 6px 8px;
-    font-size: 8px;
-    white-space: nowrap;
-  }
-
   main {
     padding: 17px 13px;
   }
@@ -1296,12 +1280,6 @@ h1 {
 }
 
 @media (max-width: 360px) {
-  .secure {
-    max-width: 142px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .account-info {
     grid-template-columns: 1fr;
   }
