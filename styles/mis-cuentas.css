@@ -599,6 +599,241 @@ h1 {
   cursor: pointer;
 }
 
+.account-dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(44 42 41 / 22%);
+  color: var(--bancolombia-negro);
+}
+
+.account-dialog::backdrop {
+  background: rgb(44 42 41 / 45%);
+}
+
+.account-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eeecea;
+}
+
+.account-dialog-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.account-dialog-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bancolombia-negro);
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-dialog-close:hover {
+  background: #f7f6f4;
+}
+
+.account-dialog-close:focus-visible,
+.account-type-option:has(input:focus-visible),
+.account-dialog h3:focus-visible {
+  outline: 2px solid var(--bancolombia-negro);
+  outline-offset: 2px;
+}
+
+.account-dialog-step {
+  padding: 20px 24px 24px;
+}
+
+.account-dialog-step[hidden] {
+  display: none;
+}
+
+.account-dialog h3 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.account-dialog-intro,
+.account-dialog-holder {
+  margin-bottom: 12px;
+  color: #77736f;
+  font-size: 12px;
+}
+
+.account-dialog-holder strong {
+  color: var(--bancolombia-negro);
+}
+
+.account-type-options {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-type-options legend {
+  float: none;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-type-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e8e6e4;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.account-type-option:has(input:checked) {
+  border-color: var(--bancolombia-amarillo);
+  background: #fffbea;
+  box-shadow: inset 0 0 0 1px var(--bancolombia-negro);
+}
+
+.account-type-option input {
+  margin-top: 3px;
+  accent-color: var(--bancolombia-negro);
+}
+
+.account-type-option strong,
+.account-type-option small {
+  display: block;
+}
+
+.account-type-option strong {
+  font-size: 13px;
+}
+
+.account-type-option small,
+.account-dialog-hint {
+  color: #77736f;
+  font-size: 11px;
+}
+
+.account-dialog-field {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-dialog-field span {
+  color: #77736f;
+  font-weight: 400;
+}
+
+.account-dialog .form-control {
+  font-size: 13px;
+}
+
+.account-dialog .form-control[aria-invalid="true"] {
+  border-color: #a6201b;
+}
+
+.account-dialog-hint {
+  display: block;
+  margin-top: 4px;
+}
+
+.account-dialog-error {
+  margin: 6px 0 0;
+  color: #a6201b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.account-dialog-error[hidden] {
+  display: none;
+}
+
+.account-dialog-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.account-dialog-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e8e6e4;
+  border-radius: 9px;
+  background: #fbfbfb;
+}
+
+.account-dialog-summary dt {
+  color: #77736f;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.account-dialog-summary dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.account-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.account-dialog-result {
+  text-align: center;
+}
+
+.account-dialog-result p {
+  color: #77736f;
+  font-size: 12px;
+}
+
+.account-dialog-result .account-dialog-actions {
+  justify-content: center;
+}
+
+.account-dialog-result-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 4px auto 12px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.account-dialog-result.success .account-dialog-result-icon {
+  background: #e8f8f3;
+  color: #007c60;
+}
+
+.account-dialog-result.error .account-dialog-result-icon {
+  background: #fce9e7;
+  color: #a6201b;
+}
+
 .certificate[hidden] {
   display: none !important;
 }
@@ -837,8 +1072,15 @@ h1 {
     padding: 17px 15px;
   }
 
-  .actions .button {
+  .actions .button,
+  .account-dialog-actions .button {
     width: 100%;
+  }
+
+  .account-dialog-header,
+  .account-dialog-step {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 }
 

@@ -73,7 +73,8 @@
               <h1 id="page-title">Mis cuentas</h1>
               <p>Selecciona una cuenta para ver sus datos completos y configurar controles de seguridad.</p>
             </div>
-            <a class="button" href="#abrir-cuenta"><span aria-hidden="true">＋</span> Abrir nueva cuenta</a>
+            <button class="button" id="open-account-button" type="button" aria-haspopup="dialog" disabled><span
+                aria-hidden="true">＋</span> Abrir nueva cuenta</button>
           </header>
 
           <fieldset class="account-selection">
@@ -167,6 +168,81 @@
       </main>
     </div>
   </div>
+  <dialog class="account-dialog" id="open-account-dialog" aria-labelledby="open-account-title">
+    <header class="account-dialog-header">
+      <h2 id="open-account-title">Abrir nueva cuenta</h2>
+      <button class="account-dialog-close" type="button" data-close-dialog aria-label="Cerrar">✕</button>
+    </header>
+
+    <form class="account-dialog-step" id="open-account-form" data-step="form" novalidate>
+      <p class="account-dialog-intro">Elige el tipo de cuenta que quieres abrir. El número de cuenta se asigna
+        automáticamente.</p>
+      <p class="account-dialog-holder">Titular: <strong id="open-account-holder"></strong></p>
+      <fieldset class="account-type-options" aria-describedby="account-type-error">
+        <legend>Tipo de cuenta</legend>
+        <label class="account-type-option">
+          <input type="radio" name="account-type" value="savings" required>
+          <span><strong>Cuenta de Ahorros</strong><small>Para ahorrar y generar rendimientos.</small></span>
+        </label>
+        <label class="account-type-option">
+          <input type="radio" name="account-type" value="checking">
+          <span><strong>Cuenta Corriente</strong><small>Para pagos y movimientos del día a día.</small></span>
+        </label>
+      </fieldset>
+      <p class="account-dialog-error" id="account-type-error" hidden>Selecciona el tipo de cuenta.</p>
+
+      <label class="account-dialog-field" for="account-alias">Nombre para identificarla <span>(opcional)</span></label>
+      <input class="form-control" id="account-alias" name="alias" type="text" maxlength="30" autocomplete="off"
+        aria-describedby="account-alias-hint account-alias-error">
+      <small class="account-dialog-hint" id="account-alias-hint">Hasta 30 caracteres: letras, números y
+        espacios.</small>
+      <p class="account-dialog-error" id="account-alias-error" hidden></p>
+
+      <footer class="account-dialog-actions">
+        <button class="button secondary" type="button" data-close-dialog>Cancelar</button>
+        <button class="button" type="submit">Continuar</button>
+      </footer>
+    </form>
+
+    <section class="account-dialog-step" data-step="confirm" hidden aria-labelledby="open-account-confirm-title">
+      <h3 id="open-account-confirm-title" tabindex="-1">Confirma la apertura</h3>
+      <p class="account-dialog-intro">Revisa los datos antes de abrir la cuenta.</p>
+      <dl class="account-dialog-summary">
+        <div>
+          <dt>Titular</dt>
+          <dd id="confirm-holder"></dd>
+        </div>
+        <div>
+          <dt>Tipo de cuenta</dt>
+          <dd id="confirm-type"></dd>
+        </div>
+        <div>
+          <dt>Nombre</dt>
+          <dd id="confirm-alias"></dd>
+        </div>
+        <div>
+          <dt>Número de cuenta</dt>
+          <dd>Se asigna automáticamente</dd>
+        </div>
+      </dl>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="open-account-back" type="button">Volver</button>
+        <button class="button" id="open-account-confirm" type="button">Confirmar y abrir cuenta</button>
+      </footer>
+    </section>
+
+    <section class="account-dialog-step account-dialog-result" data-step="result" hidden
+      aria-labelledby="open-account-result-title">
+      <p class="account-dialog-result-icon" id="open-account-result-icon" aria-hidden="true"></p>
+      <h3 id="open-account-result-title" tabindex="-1"></h3>
+      <p id="open-account-result-message"></p>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="open-account-retry" type="button" hidden>Reintentar</button>
+        <button class="button" type="button" data-close-dialog>Cerrar</button>
+      </footer>
+    </section>
+  </dialog>
+
   <section class="certificate" id="certificate" hidden aria-labelledby="certificate-title">
     <article class="certificate-paper">
       <header class="certificate-header">
@@ -200,6 +276,7 @@
   </section>
   <script type="module" src="../js/certificado.js"></script>
   <script type="module" src="../js/seguridad.js"></script>
+  <script type="module" src="../js/abrir-cuenta.js"></script>
   <script type="module" src="../js/cuentas.js"></script>
 </body>
 

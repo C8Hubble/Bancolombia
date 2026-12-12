@@ -13,6 +13,25 @@ export async function getAccountsByUser(userId) {
     return Array.isArray(accounts) ? accounts.filter(isOwnedBy(userId)) : [];
 }
 
+// _where envía el número como texto: con ?number=... json-server lo convierte a número y nunca coincide.
+export async function isAccountNumberTaken(number) {
+    const where = encodeURIComponent(JSON.stringify({ number: { eq: number } }));
+    const res = await fetch(`${API_URL}/accounts?_where=${where}`);
+    if (!res.ok) throw new Error("No se pudo validar el número de cuenta");
+    const accounts = await res.json();
+    return Array.isArray(accounts) && accounts.some((account) => String(account.number) === number);
+}
+
+export async function createAccount(account) {
+    const res = await fetch(`${API_URL}/accounts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(account),
+    });
+    if (!res.ok) throw new Error("El servidor no pudo abrir la cuenta");
+    return res.json();
+}
+
 export async function getUserById(userId) {
     if (!userId) throw new Error("Se requiere el usuario de la sesión");
     const res = await fetch(`${API_URL}/users/${encodeURIComponent(userId)}`);

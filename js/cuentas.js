@@ -163,6 +163,18 @@ copyButton.addEventListener("click", async () => {
   }, 2000);
 });
 
+// Cuenta recién abierta desde el modal: se agrega a la lista y queda seleccionada.
+document.addEventListener("account:created", (event) => {
+  const { account } = event.detail;
+  if (!sessionUserId || String(account.userId) !== sessionUserId) return;
+
+  const cardItem = createAccountCard(account);
+  accountList.append(cardItem);
+  showAccountsMessage("");
+  checkAndSelect(cardItem, account);
+  cardItem.scrollIntoView({ block: "nearest" });
+});
+
 document.querySelector("#cerrar-sesion").addEventListener("click", () => {
   clearSession();
   window.location.href = "../index.html";
