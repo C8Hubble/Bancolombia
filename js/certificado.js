@@ -1,25 +1,28 @@
+import { accountTypeName, formatCurrency } from "./formato.js";
+
 const button = document.querySelector("#download-certificate");
 const certificate = document.querySelector("#certificate");
 
-button.addEventListener("click", () => {
-  const selectedRadio = document.querySelector('input[name="selected-account"]:checked');
-  const accountCard = selectedRadio?.closest(".account-card");
+let selection = null;
 
-  if (!accountCard) {
+document.addEventListener("account:selected", (event) => {
+  selection = event.detail;
+});
+
+button.addEventListener("click", () => {
+  if (!selection) {
     window.alert("Selecciona una cuenta para generar el certificado.");
     return;
   }
 
-  const customerName = document.querySelector("#customer-name").textContent.trim();
-  const accountType = accountCard.querySelector(".account-labels .tag").textContent.trim();
-  const accountNumber = accountCard.querySelector(".account-number").textContent.replace("Nro.", "").trim();
-  const balance = accountCard.querySelector(".account-balance").textContent.trim();
+  const { account, customer } = selection;
+  const customerName = customer?.name ?? document.querySelector("#customer-name").textContent.trim();
   const issueDate = new Intl.DateTimeFormat("es-CO", { dateStyle: "long" }).format(new Date());
 
   document.querySelector("#certificate-name").textContent = customerName;
-  document.querySelector("#certificate-type").textContent = accountType;
-  document.querySelector("#certificate-number").textContent = accountNumber;
-  document.querySelector("#certificate-balance").textContent = balance;
+  document.querySelector("#certificate-type").textContent = accountTypeName(account.type);
+  document.querySelector("#certificate-number").textContent = account.number;
+  document.querySelector("#certificate-balance").textContent = formatCurrency(account.balance);
   document.querySelector("#certificate-date").textContent = issueDate;
 
   certificate.hidden = false;

@@ -1,17 +1,172 @@
-const radios = document.querySelectorAll('input[name="selected-account"]');
+import { getAccountsByUser, getUserById } from "./api.js";
+import {
+  accountTypeName,
+  accountTypeYield,
+  formatCurrency,
+  formatLongDate,
+  formatShortDate,
+  formatYield,
+  initials,
+  lastDigits,
+  toLocalIsoDate,
+} from "./formato.js";
+import { renderStatusTag } from "./preferencias.js";
+import { clearSession, getSessionUserId } from "./sesion.js";
 
-function showAccountDetails(radio) {
-  const account = radio.closest(".account-card");
+const sessionUserId = getSessionUserId();
 
-  document.querySelector("#detail-account-title").textContent = account.dataset.title;
-  document.querySelector("#detail-account-number").textContent = account.dataset.number;
-  document.querySelector("#detail-account-balance").textContent = account.querySelector(".account-balance").textContent;
-  document.querySelector("#detail-pockets").textContent = account.dataset.pockets;
-  document.querySelector("#detail-yield").textContent = account.dataset.yield;
-  document.querySelector("#detail-opened").textContent = account.dataset.opened;
-  document.querySelector("#detail-exemption").textContent = account.dataset.exemption;
+const accountList = document.querySelector("#account-list");
+const accountsMessage = document.querySelector("#accounts-status");
+const cardTemplate = document.querySelector("#account-card-template");
+const copyButton = document.querySelector("#copy-account-number");
+const copyFeedback = document.querySelector("#copy-feedback");
+const certificateButton = document.querySelector("#download-certificate");
+const COPY_LABEL = copyButton.textContent;
+
+let selectedAccount = null;
+let customer = null;
+let copyTimer;
+
+function setText(selector, value) {
+  document.querySelector(selector).textContent = value;
 }
 
-radios.forEach((radio) => {
-  radio.addEventListener("change", () => showAccountDetails(radio));
+function renderToday() {
+  const today = new Date();
+  const dateElement = document.querySelector("#current-date");
+  dateElement.textContent = formatLongDate(today);
+  dateElement.dateTime = toLocalIsoDate(today);
+}
+
+function renderCustomer(user) {
+  if (!user?.name) return;
+  const firstName = user.name.trim().split(/\s+/)[0];
+  setText("#customer-name", user.name);
+  setText("#customer-avatar", initials(user.name));
+  setText("#greeting", `Hola, ${firstName}`);
+}
+
+function showAccountsMessage(message) {
+  accountsMessage.textContent = message;
+  accountsMessage.hidden = !message;
+}
+
+function createAccountCard(account) {
+  const item = cardTemplate.content.firstElementChild.cloneNode(true);
+  const card = item.querySelector(".account-card");
+  const radio = item.querySelector(".account-radio");
+  const title = item.querySelector(".account-title");
+  const typeName = accountTypeName(account.type);
+  const digits = lastDigits(account.number);
+  const titleId = `account-${account.id}-title`;
+
+  card.dataset.accountId = account.id;
+  card.setAttribute("aria-labelledby", titleId);
+  title.id = titleId;
+  title.textContent = `${typeName} terminada en ${digits}`;
+  radio.value = account.id;
+  radio.setAttribute("aria-label", `Seleccionar ${typeName.toLowerCase()} terminada en ${digits}`);
+  radio.addEventListener("change", () => selectAccount(account));
+
+  item.querySelector(".account-type").textContent = typeName;
+  renderStatusTag(item.querySelector(".account-status"), account);
+  item.querySelector(".account-number").textContent = `Nro. **** ${digits}`;
+  item.querySelector(".account-balance").textContent = formatCurrency(account.balance);
+  return item;
+}
+
+function showAccountDetails(account) {
+  const exempt = account.exempt4x1000 === true;
+  const exemption = document.querySelector("#detail-exemption");
+
+  setText("#detail-account-title", account.alias || accountTypeName(account.type));
+  renderStatusTag(document.querySelector("#detail-account-status"), account);
+  setText("#detail-account-number", account.number);
+  setText("#detail-account-balance", formatCurrency(account.balance));
+  setText("#detail-pockets", Number.isFinite(account.pocketsBalance) ? formatCurrency(account.pocketsBalance) : "No aplica");
+  setText("#detail-yield", formatYield(account.annualYield ?? accountTypeYield(account.type)));
+  setText("#detail-opened", formatShortDate(account.createdAt));
+  exemption.textContent = exempt ? "Cuenta exenta" : "No exenta";
+  exemption.classList.toggle("green", exempt);
+}
+
+function selectAccount(account) {
+  selectedAccount = account;
+  showAccountDetails(account);
+  document.dispatchEvent(new CustomEvent("account:selected", { detail: { account, customer } }));
+}
+
+function checkAndSelect(cardItem, account) {
+  cardItem.querySelector(".account-radio").checked = true;
+  copyButton.disabled = false;
+  certificateButton.disabled = false;
+  selectAccount(account);
+}
+
+async function loadCustomer(userId) {
+  try {
+    return await getUserById(userId);
+  } catch (error) {
+    console.warn("No se pudo cargar el cliente:", error);
+    return null;
+  }
+}
+
+async function loadAccounts() {
+  if (!sessionUserId) {
+    accountList.removeAttribute("aria-busy");
+    showAccountsMessage("Tu sesión no está activa. Inicia sesión para ver tus cuentas.");
+    return;
+  }
+
+  accountList.setAttribute("aria-busy", "true");
+  showAccountsMessage("Cargando tus cuentas…");
+
+  try {
+    // Cliente y cuentas salen siempre del usuario de la sesión, nunca de los datos recibidos.
+    const [accounts, user] = await Promise.all([getAccountsByUser(sessionUserId), loadCustomer(sessionUserId)]);
+    customer = user;
+    renderCustomer(customer);
+
+    if (!accounts.length) {
+      showAccountsMessage("No tienes cuentas registradas.");
+      return;
+    }
+
+    accountList.replaceChildren(...accounts.map(createAccountCard));
+    showAccountsMessage("");
+    checkAndSelect(accountList.firstElementChild, accounts[0]);
+  } catch (error) {
+    console.error(error);
+    showAccountsMessage("No se pudieron cargar tus cuentas. Inicia el backend con npm run dev e intenta de nuevo.");
+  } finally {
+    accountList.removeAttribute("aria-busy");
+  }
+}
+
+copyButton.addEventListener("click", async () => {
+  if (!selectedAccount) return;
+
+  try {
+    await navigator.clipboard.writeText(String(selectedAccount.number));
+    copyButton.textContent = "✓ Copiado";
+    copyFeedback.textContent = "Número de cuenta copiado";
+  } catch {
+    copyButton.textContent = "No se pudo copiar";
+    copyFeedback.textContent = "No se pudo copiar el número de cuenta";
+  }
+
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    copyButton.textContent = COPY_LABEL;
+    copyFeedback.textContent = "";
+  }, 2000);
 });
+
+document.querySelector("#cerrar-sesion").addEventListener("click", () => {
+  clearSession();
+  window.location.href = "../index.html";
+});
+
+renderToday();
+loadAccounts();

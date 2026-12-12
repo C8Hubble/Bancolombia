@@ -29,25 +29,25 @@
 
       <section class="profile customer d-flex align-items-center gap-2 rounded-3 p-2" aria-labelledby="customer-name">
         <h2 class="visually-hidden">Cliente</h2>
-        <span class="avatar rounded-circle" aria-hidden="true">CM</span>
+        <span id="customer-avatar" class="avatar rounded-circle" aria-hidden="true">··</span>
         <span>
-          <span id="customer-name" class="fw-bold d-block">Camila Mendoza</span>
+          <span id="customer-name" class="fw-bold d-block">Cliente</span>
           <span class="text-secondary small d-block">Cliente Preferencial</span>
         </span>
       </section>
 
       <nav aria-label="Menú principal">
         <ul class="nav flex-wrap flex-md-column gap-1">
-          <li><button id="nav-inicio" class="nav-link" type="button"><i class="bi bi-house"
-                aria-hidden="true"></i>Inicio</button></li>
-          <li><button id="nav-cuentas" class="nav-link active" type="button" aria-current="page"><i
-                class="bi bi-wallet2" aria-hidden="true"></i>Mis cuentas</button></li>
-          <li><a id="nav-operaciones" class="nav-link" href="#operaciones"><i class="bi bi-arrow-left-right"
+          <li><a id="nav-inicio" class="nav-link" href="../dashboard.html"><i class="bi bi-house"
+                aria-hidden="true"></i>Inicio</a></li>
+          <li><a id="nav-cuentas" class="nav-link active" href="mis-cuentas.html" aria-current="page"><i
+                class="bi bi-wallet2" aria-hidden="true"></i>Mis cuentas</a></li>
+          <li><a id="nav-operaciones" class="nav-link" href="operaciones.html"><i class="bi bi-arrow-left-right"
                 aria-hidden="true"></i>Operaciones</a></li>
-          <li><button id="nav-historial" class="nav-link" type="button"><i class="bi bi-clock-history"
-                aria-hidden="true"></i>Historial</button></li>
-          <li><button id="nav-perfil" class="nav-link" type="button"><i class="bi bi-person" aria-hidden="true"></i>Mi
-              perfil</button></li>
+          <li><a id="nav-historial" class="nav-link" href="historial.html"><i class="bi bi-clock-history"
+                aria-hidden="true"></i>Historial</a></li>
+          <li><a id="nav-perfil" class="nav-link" href="mi-perfil.html"><i class="bi bi-person"
+                aria-hidden="true"></i>Mi perfil</a></li>
         </ul>
       </nav>
 
@@ -60,8 +60,8 @@
     <div class="content col">
       <header class="topbar">
         <div>
-          <p class="greeting">Hola, Camila</p>
-          <p class="date">Miércoles, 2 de diciembre de 2026</p>
+          <p class="greeting" id="greeting">Hola</p>
+          <p class="date"><time id="current-date"></time></p>
         </div>
         <p class="secure"><span aria-hidden="true">◈</span> Sesión protegida · Cifrado TLS</p>
       </header>
@@ -78,84 +78,59 @@
 
           <fieldset class="account-selection">
             <legend class="visually-hidden">Selecciona una cuenta</legend>
-            <ul class="account-list" aria-label="Mis cuentas">
-              <li>
-                <article class="account-card" aria-labelledby="account-one-title"
-                  data-title="Cuenta de Ahorros Principal" data-number="031-458290-2345" data-pockets="$ 250.000 COP"
-                  data-yield="4,50% E.A." data-opened="14 mar 2023" data-exemption="Cuenta exenta">
-                  <input class="account-radio" type="radio" name="selected-account" value="2345" checked
-                    aria-label="Seleccionar cuenta de ahorros terminada en 2345">
-                  <header class="account-labels">
-                    <h2 id="account-one-title" class="visually-hidden">Cuenta de ahorros terminada en 2345</h2><span
-                      class="tag">Cuenta de Ahorros</span><span class="tag active">Activa</span>
-                  </header>
-                  <p class="account-number">Nro. **** 2345</p>
-                  <p class="account-balance">$ 3.250.000 COP</p>
-                </article>
-              </li>
-              <li>
-                <article class="account-card" aria-labelledby="account-two-title" data-title="Cuenta Corriente"
-                  data-number="031-458290-8810" data-pockets="No aplica" data-yield="0% E.A." data-opened="20 ago 2024"
-                  data-exemption="No exenta">
-                  <input class="account-radio" type="radio" name="selected-account" value="8810"
-                    aria-label="Seleccionar cuenta corriente terminada en 8810">
-                  <header class="account-labels">
-                    <h2 id="account-two-title" class="visually-hidden">Cuenta corriente terminada en 8810</h2><span
-                      class="tag">Cuenta Corriente</span><span class="tag active">Activa</span>
-                  </header>
-                  <p class="account-number">Nro. **** 8810</p>
-                  <p class="account-balance">$ 1.150.000 COP</p>
-                </article>
-              </li>
-              <li>
-                <article class="account-card" aria-labelledby="account-three-title" data-title="Cuenta de Ahorros"
-                  data-number="031-458290-5092" data-pockets="$ 50.000 COP" data-yield="4,50% E.A."
-                  data-opened="03 feb 2025" data-exemption="No exenta">
-                  <input class="account-radio" type="radio" name="selected-account" value="5092"
-                    aria-label="Seleccionar cuenta de ahorros terminada en 5092">
-                  <header class="account-labels">
-                    <h2 id="account-three-title" class="visually-hidden">Cuenta de ahorros terminada en 5092</h2><span
-                      class="tag">Cuenta de Ahorros</span><span class="tag active">Activa</span>
-                  </header>
-                  <p class="account-number">Nro. **** 5092</p>
-                  <p class="account-balance">$ 450.000 COP</p>
-                </article>
-              </li>
-            </ul>
+            <p class="accounts-status" id="accounts-status" role="status">Cargando tus cuentas…</p>
+            <ul class="account-list" id="account-list" aria-label="Mis cuentas" aria-busy="true"></ul>
           </fieldset>
+
+          <template id="account-card-template">
+            <li>
+              <article class="account-card">
+                <input class="account-radio" type="radio" name="selected-account">
+                <header class="account-labels">
+                  <h2 class="account-title visually-hidden"></h2><span class="tag account-type"></span><span
+                    class="tag account-status"></span>
+                </header>
+                <p class="account-number"></p>
+                <p class="account-balance"></p>
+              </article>
+            </li>
+          </template>
         </section>
 
         <section class="details" aria-label="Detalle y seguridad de la cuenta">
           <article class="panel account-detail">
             <header class="panel-heading">
-              <h2 id="detail-account-title">Cuenta de Ahorros Principal</h2><span class="tag active">Activa</span>
+              <h2 id="detail-account-title">Selecciona una cuenta</h2><span class="tag account-status"
+                id="detail-account-status"></span>
             </header>
-            <p class="full-number"><span id="detail-account-number">031-458290-2345</span> <button class="copy-label"
-                type="button" disabled>▢ Copiar</button></p>
+            <p class="full-number"><span id="detail-account-number">—</span> <button class="copy-label"
+                id="copy-account-number" type="button" disabled>▢ Copiar</button><span class="visually-hidden"
+                id="copy-feedback" role="status"></span></p>
             <p class="balance-caption">Saldo disponible</p>
-            <p class="main-balance" id="detail-account-balance">$ 3.250.000 COP</p>
+            <p class="main-balance" id="detail-account-balance">—</p>
             <dl class="account-info">
               <div>
                 <dt>Saldo en bolsillos</dt>
-                <dd id="detail-pockets">$ 250.000 COP</dd>
+                <dd id="detail-pockets">—</dd>
               </div>
               <div>
                 <dt>Rendimiento anual</dt>
-                <dd id="detail-yield">4,50% E.A.</dd>
+                <dd id="detail-yield">—</dd>
               </div>
               <div>
                 <dt>Fecha de apertura</dt>
-                <dd id="detail-opened">14 mar 2023</dd>
+                <dd id="detail-opened">—</dd>
               </div>
               <div>
                 <dt>Exención 4x1000</dt>
-                <dd class="green" id="detail-exemption">Cuenta exenta</dd>
+                <dd id="detail-exemption">—</dd>
               </div>
             </dl>
             <footer class="actions">
-              <a class="button" href="#operaciones"><span aria-hidden="true">↔</span> Transferir desde esta cuenta</a>
-              <button class="button secondary" id="download-certificate" type="button"><span aria-hidden="true">▤</span>
-                Certificado bancario</button>
+              <a class="button" id="transfer-link" aria-disabled="true"><span aria-hidden="true">↔</span> Transferir
+                desde esta cuenta</a>
+              <button class="button secondary" id="download-certificate" type="button" disabled><span
+                  aria-hidden="true">▤</span> Certificado bancario</button>
             </footer>
           </article>
 
@@ -165,23 +140,28 @@
               <p>Ajusta los canales habilitados y el tope diario.</p>
             </header>
             <ul class="security-options">
-              <li><span><strong>Pagos sin contacto y QR</strong><small>Lectura NFC y transferencias
-                    QR</small></span><input class="switch on" type="checkbox" checked disabled
-                  aria-label="Pagos sin contacto y QR activados"></li>
-              <li><span><strong>Alertas de movimientos</strong><small>Notificación inmediata por SMS y
-                    correo</small></span><input class="switch on" type="checkbox" checked disabled
-                  aria-label="Alertas de movimientos activadas"></li>
+              <li><span><strong id="contactless-label">Pagos sin contacto y QR</strong><small
+                    id="contactless-hint">Lectura NFC y transferencias QR</small></span><input class="switch"
+                  type="checkbox" role="switch" data-preference="contactless" disabled
+                  aria-labelledby="contactless-label" aria-describedby="contactless-hint"></li>
+              <li><span><strong id="alerts-label">Alertas de movimientos</strong><small id="alerts-hint">Notificación
+                    inmediata por SMS y correo</small></span><input class="switch" type="checkbox" role="switch"
+                  data-preference="alerts" disabled aria-labelledby="alerts-label" aria-describedby="alerts-hint">
+              </li>
             </ul>
-            <section class="daily-limit" aria-label="Tope diario">
-              <p><strong>Tope diario</strong><strong>$ 5.000.000 COP</strong></p>
+            <section class="daily-limit" aria-labelledby="daily-limit-title">
+              <p><strong id="daily-limit-title">Tope diario</strong><strong id="daily-limit-value">—</strong></p>
               <ul class="limit-options">
-                <li>$ 2M</li>
-                <li class="chosen">$ 5M</li>
-                <li>$ 10M</li>
+                <li><button type="button" data-limit="2000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 2 millones">$ 2M</button></li>
+                <li><button type="button" data-limit="5000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 5 millones">$ 5M</button></li>
+                <li><button type="button" data-limit="10000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 10 millones">$ 10M</button></li>
               </ul>
             </section>
-            <button class="freeze" type="button" disabled><span aria-hidden="true">❄</span> Congelar cuenta
-              temporalmente</button>
+            <button class="freeze" id="freeze-account" type="button" disabled><span aria-hidden="true">❄</span>
+              <span id="freeze-label">Congelar cuenta temporalmente</span></button>
           </section>
         </section>
       </main>
@@ -219,6 +199,7 @@
     </article>
   </section>
   <script type="module" src="../js/certificado.js"></script>
+  <script type="module" src="../js/seguridad.js"></script>
   <script type="module" src="../js/cuentas.js"></script>
 </body>
 
