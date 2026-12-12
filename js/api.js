@@ -10,6 +10,22 @@ export async function getUsers() {
     return res.json();
 }
 
+export async function updateUser(userId, updatedUser) {
+    const res = await fetch(`${API_URL}/users/${userId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(updatedUser)
+    });
+
+    if (!res.ok) {
+        throw new Error("No se pudieron actualizar los datos del usuario");
+    }
+
+    return res.json();
+}
+
 export async function getAccounts() {
     const res = await fetch(`${API_URL}/accounts`);
 
