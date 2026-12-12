@@ -169,6 +169,13 @@ sidebar,
     color: #111827;
 }
 
+.perfil-input-group .perfil-addon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    color: #6b7280;
+}
+
 /* Adaptación a pantallas pequeñas */
 
 @media (max-width: 48rem) {

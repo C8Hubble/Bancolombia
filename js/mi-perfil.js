@@ -1,4 +1,4 @@
-import { getUsers, updateUser } from "./api.js";
+import { getUsers, updateUser, patchUser } from "./api.js";
 
 const formDatosPersonales = document.getElementById("form-datos-personales");
 const inputNombre = document.getElementById("nombre");
@@ -7,7 +7,13 @@ const inputFechaNacimiento = document.getElementById("fecha-nacimiento");
 const inputCorreo = document.getElementById("correo");
 const inputTelefono = document.getElementById("telefono");
 
+const formSeguridad = document.getElementById("form-seguridad");
+const inputPasswordActual = document.getElementById("contrasena-actual");
+const inputNuevaPassword = document.getElementById("nueva-contrasena");
+const inputConfirmarPassword = document.getElementById("confirmar-contrasena");
+
 const botonesTogglePassword = document.querySelectorAll("[data-toggle-password]");
+const REGEX_PIN_4_DIGITOS = /^\d{4}$/;
 
 let usuarioActual = null;
 
@@ -19,6 +25,11 @@ function rellenarFormularioPerfil(user) {
     inputFechaNacimiento.value = user.birthDate ?? "";
     inputCorreo.value = user.email ?? "";
     inputTelefono.value = user.phone ?? "";
+}
+
+function limpiarFormularioSeguridad() {
+    if (!formSeguridad) return;
+    formSeguridad.reset();
 }
 
 async function cargarPerfilUsuario(userId = 1) {
@@ -37,6 +48,7 @@ async function cargarPerfilUsuario(userId = 1) {
     }
 }
 
+// Guardar datos personales (PUT)
 formDatosPersonales?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -73,7 +85,8 @@ formDatosPersonales?.addEventListener("submit", async (event) => {
             document: documento || usuarioActual.document,
             birthDate: fechaNacimiento || usuarioActual.birthDate,
             email: correo,
-            phone: telefono
+            phone: telefono,
+            id: usuarioActual.id
         };
 
         try {
@@ -92,22 +105,99 @@ formDatosPersonales?.addEventListener("submit", async (event) => {
     }
 });
 
-// Mostrar / ocultar contraseña en los botones del ojo (sin validar ni actualizar contraseña)
+// Validar y actualizar contraseña (PATCH)
+formSeguridad?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!usuarioActual) return;
+
+    const passwordActual = inputPasswordActual.value;
+    const nuevaPassword = inputNuevaPassword.value;
+    const confirmarPassword = inputConfirmarPassword.value;
+
+    if (!passwordActual || !nuevaPassword || !confirmarPassword) {
+        await Swal.fire({
+            icon: "warning",
+            title: "Campos incompletos",
+            text: "Completa la contraseña actual, la nueva contraseña y su confirmación."
+        });
+        return;
+    }
+
+    if (passwordActual !== String(usuarioActual.password ?? "")) {
+        await Swal.fire({
+            icon: "error",
+            title: "Contraseña incorrecta",
+            text: "La contraseña actual no coincide con la registrada."
+        });
+        return;
+    }
+
+    if (!REGEX_PIN_4_DIGITOS.test(nuevaPassword)) {
+        await Swal.fire({
+            icon: "warning",
+            title: "Formato inválido",
+            text: "La nueva contraseña debe tener exactamente 4 dígitos numéricos."
+        });
+        return;
+    }
+
+    if (nuevaPassword !== confirmarPassword) {
+        await Swal.fire({
+            icon: "warning",
+            title: "Las contraseñas no coinciden",
+            text: "La confirmación debe ser igual a la nueva contraseña."
+        });
+        return;
+    }
+
+    const result = await Swal.fire({
+        title: "¿Quieres actualizar la contraseña?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Actualizar",
+        denyButtonText: "No guardar",
+        cancelButtonText: "Cancelar"
+    });
+
+    if (result.isConfirmed) {
+        try {
+            const usuarioActualizado = await patchUser(usuarioActual.id, {
+                password: nuevaPassword
+            });
+            usuarioActual = {
+                ...usuarioActual,
+                ...usuarioActualizado,
+                password: nuevaPassword
+            };
+            limpiarFormularioSeguridad();
+
+            await Swal.fire("¡Actualizada!", "Tu contraseña se cambió correctamente.", "success");
+        } catch (error) {
+            console.error("Error al actualizar contraseña:", error);
+            await Swal.fire("Error", "No se pudo actualizar la contraseña.", "error");
+        }
+    } else if (result.isDenied) {
+        limpiarFormularioSeguridad();
+        await Swal.fire("Los cambios no se guardaron", "", "info");
+    }
+});
+
+// Mostrar / ocultar contraseña en los botones del ojo
 botonesTogglePassword.forEach((btn) => {
     btn.addEventListener("click", () => {
         const targetId = btn.dataset.togglePassword;
         const inputPassword = document.getElementById(targetId);
-        const icon = btn.querySelector("i");
+        const iconEye = btn.querySelector(".icon-eye");
+        const iconEyeOff = btn.querySelector(".icon-eye-off");
 
         if (!inputPassword) return;
 
         const esPassword = inputPassword.type === "password";
         inputPassword.type = esPassword ? "text" : "password";
 
-        if (icon) {
-            icon.classList.toggle("bi-eye", !esPassword);
-            icon.classList.toggle("bi-eye-slash", esPassword);
-        }
+        iconEye?.classList.toggle("d-none", esPassword);
+        iconEyeOff?.classList.toggle("d-none", !esPassword);
     });
 });
 

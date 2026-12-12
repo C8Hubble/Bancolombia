@@ -10,6 +10,22 @@ export async function getUsers() {
     return res.json();
 }
 
+export async function patchUser(userId, partialData) {
+    const res = await fetch(`${API_URL}/users/${userId}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(partialData)
+    });
+
+    if (!res.ok) {
+        throw new Error("No se pudo actualizar el usuario");
+    }
+
+    return res.json();
+}
+
 export async function updateUser(userId, updatedUser) {
     const res = await fetch(`${API_URL}/users/${userId}`, {
         method: "PUT",
