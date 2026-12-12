@@ -48,6 +48,23 @@ export async function createAccount(account) {
     return res.json();
 }
 
+// Cambia el estado de una cuenta del usuario (bloquear, desbloquear o eliminar). El llamador debe
+// haber verificado antes que la cuenta es del usuario de la sesión; aquí se valida también la respuesta.
+export async function updateAccountStatus(accountId, userId, changes) {
+    if (!accountId || !userId) throw new Error("Se requieren la cuenta y el usuario de la sesión");
+    const res = await fetch(`${API_URL}/accounts/${encodeURIComponent(accountId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(changes),
+    });
+    if (!res.ok) throw new Error("El servidor no pudo actualizar la cuenta");
+    const account = await res.json();
+    if (String(account?.id) !== String(accountId) || String(account?.userId) !== String(userId)) {
+        throw new Error("La respuesta del servidor no corresponde a tu cuenta");
+    }
+    return account;
+}
+
 export async function getUserById(userId) {
     if (!userId) throw new Error("Se requiere el usuario de la sesión");
     const res = await fetch(`${API_URL}/users/${encodeURIComponent(userId)}`);

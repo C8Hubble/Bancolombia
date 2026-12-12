@@ -1,17 +1,35 @@
-import { formatCurrency } from "./formato.js";
-import { DAILY_LIMITS, accountStatus, readPreferences, renderStatusTag, savePreferences } from "./preferencias.js";
+import { updateAccountStatus } from "./api.js";
+import { confirmAction } from "./confirmar.js";
+import { canMakeMovements, canToggleBlock } from "./estado-cuenta.js";
+import { accountTypeName, formatCurrency, lastDigits } from "./formato.js";
+import { DAILY_LIMITS, readPreferences, savePreferences } from "./preferencias.js";
+import { getSessionUserId } from "./sesion.js";
 
+const sessionUserId = getSessionUserId();
 const switches = document.querySelectorAll(".switch[data-preference]");
 const limitButtons = document.querySelectorAll("[data-limit]");
 const limitValue = document.querySelector("#daily-limit-value");
 const freezeButton = document.querySelector("#freeze-account");
 const freezeLabel = document.querySelector("#freeze-label");
+const feedback = document.querySelector("#security-feedback");
 const transferLink = document.querySelector("#transfer-link");
 
 let selectedAccount = null;
 
+function isOwnAccount(account) {
+  return Boolean(sessionUserId) && String(account?.userId) === sessionUserId;
+}
+
+function accountName(account) {
+  return `${accountTypeName(account.type).toLowerCase()} **** ${lastDigits(account.number)}`;
+}
+
+function showFeedback(message) {
+  feedback.textContent = message;
+}
+
 function renderTransferLink() {
-  if (accountStatus(selectedAccount).modifier === "active") {
+  if (canMakeMovements(selectedAccount)) {
     transferLink.href = `operaciones.html?accountId=${encodeURIComponent(selectedAccount.id)}`;
     transferLink.removeAttribute("aria-disabled");
   } else {
@@ -20,12 +38,11 @@ function renderTransferLink() {
   }
 }
 
-function renderFreezeState(frozen) {
-  const cardSelector = `[data-account-id="${CSS.escape(String(selectedAccount.id))}"] .account-status`;
+function renderAccountActions() {
+  const blocked = selectedAccount.status === "blocked";
 
-  freezeButton.disabled = false;
-  freezeLabel.textContent = frozen ? "Descongelar cuenta" : "Congelar cuenta temporalmente";
-  document.querySelectorAll(`#detail-account-status, ${cardSelector}`).forEach((tag) => renderStatusTag(tag, selectedAccount));
+  freezeButton.disabled = !canToggleBlock(selectedAccount);
+  freezeLabel.textContent = blocked ? "Descongelar cuenta" : "Congelar cuenta temporalmente";
   renderTransferLink();
 }
 
@@ -42,7 +59,7 @@ function renderPreferences() {
     button.setAttribute("aria-pressed", String(Number(button.dataset.limit) === dailyLimit));
   });
   limitValue.textContent = formatCurrency(dailyLimit);
-  renderFreezeState(preferences.frozen);
+  renderAccountActions();
 }
 
 switches.forEach((input) => {
@@ -58,18 +75,35 @@ limitButtons.forEach((button) => {
   });
 });
 
-freezeButton.addEventListener("click", () => {
-  const { frozen } = readPreferences(selectedAccount.id);
-  const message = frozen
-    ? "¿Quieres descongelar esta cuenta?"
-    : "¿Quieres congelar esta cuenta? No podrás transferir desde ella hasta que la descongeles.";
+freezeButton.addEventListener("click", async () => {
+  const account = selectedAccount;
+  if (!account || !isOwnAccount(account) || !canToggleBlock(account)) return;
 
-  if (!window.confirm(message)) return;
-  savePreferences(selectedAccount.id, { frozen: !frozen });
-  renderFreezeState(!frozen);
+  const blocking = account.status === "active";
+  showFeedback("");
+  const updated = await confirmAction({
+    heading: blocking ? "¿Congelar esta cuenta?" : "¿Descongelar esta cuenta?",
+    text: blocking
+      ? `Mientras tu ${accountName(account)} esté congelada no podrá hacer transferencias, pagos ni retiros. Puedes descongelarla cuando quieras.`
+      : `Tu ${accountName(account)} volverá a estar activa y podrá hacer transferencias, pagos y retiros.`,
+    confirmLabel: blocking ? "Sí, congelar" : "Sí, descongelar",
+    icon: blocking ? "❄" : "✓",
+    danger: blocking,
+    action: () => updateAccountStatus(account.id, sessionUserId, { status: blocking ? "blocked" : "active" }),
+  });
+  if (!updated) return;
+
+  Object.assign(account, updated);
+  document.dispatchEvent(new CustomEvent("account:updated", { detail: { account } }));
+  showFeedback(blocking ? "La cuenta quedó congelada." : "La cuenta quedó activa de nuevo.");
 });
 
 document.addEventListener("account:selected", (event) => {
   selectedAccount = event.detail.account;
+  showFeedback("");
   renderPreferences();
+});
+
+document.addEventListener("account:updated", (event) => {
+  if (event.detail.account === selectedAccount) renderAccountActions();
 });

@@ -10,7 +10,7 @@ import {
   lastDigits,
   toLocalIsoDate,
 } from "./formato.js";
-import { renderStatusTag } from "./preferencias.js";
+import { renderStatusTag } from "./estado-cuenta.js";
 import { clearSession, getSessionUserId } from "./sesion.js";
 
 const sessionUserId = getSessionUserId();
@@ -103,6 +103,10 @@ function checkAndSelect(cardItem, account) {
   selectAccount(account);
 }
 
+function findCardItem(account) {
+  return accountList.querySelector(`[data-account-id="${CSS.escape(String(account.id))}"]`)?.closest("li") ?? null;
+}
+
 async function loadCustomer(userId) {
   try {
     return await getUserById(userId);
@@ -173,6 +177,14 @@ document.addEventListener("account:created", (event) => {
   showAccountsMessage("");
   checkAndSelect(cardItem, account);
   cardItem.scrollIntoView({ block: "nearest" });
+});
+
+// Cuenta congelada o descongelada: se actualiza su etiqueta en la tarjeta y en el detalle.
+document.addEventListener("account:updated", (event) => {
+  const { account } = event.detail;
+  const tag = findCardItem(account)?.querySelector(".account-status");
+  if (tag) renderStatusTag(tag, account);
+  if (account === selectedAccount) renderStatusTag(document.querySelector("#detail-account-status"), account);
 });
 
 document.querySelector("#cerrar-sesion").addEventListener("click", () => {

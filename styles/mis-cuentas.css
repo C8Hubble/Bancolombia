@@ -586,13 +586,32 @@ h1 {
   opacity: 0.5;
 }
 
+.account-controls {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.security-feedback {
+  margin: 0;
+  color: #007c60;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.security-feedback:empty {
+  display: none;
+}
+
 .button.danger {
   background: #a6201b;
   color: #fff;
 }
 
 .freeze {
-  margin: auto 0 0;
+  margin: 0;
   padding: 10px;
   border: 0;
   border-radius: 18px;
@@ -946,6 +965,7 @@ h1 {
   background: #fce9e7;
   color: #a6201b;
 }
+
 .confirm-dialog {
   width: min(420px, calc(100% - 32px));
   text-align: center;
