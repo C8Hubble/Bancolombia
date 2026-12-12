@@ -52,6 +52,58 @@ async function handleApi(request, response, url) {
     await saveDatabase(database);
     return send(response, 201, { account, transaction });
   }
+  if (request.method === "POST" && resource === "withdrawals") {
+    const input = await bodyOf(request);
+    const amount = Number(input.amount);
+    const account = database.accounts.find((item) => String(item.id) === String(input.accountId));
+    if (!account) return send(response, 404, { message: "La cuenta no existe." });
+    if (account.status !== "active") return send(response, 409, { message: "La cuenta no está activa." });
+    if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
+    if (account.balance < amount) return send(response, 409, { message: "Saldo insuficiente para realizar el retiro." });
+    const transaction = {
+      id: Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1,
+      accountId: account.id, type: "withdrawal", amount: -amount,
+      description: input.description?.trim() || "Retiro de cuenta propia",
+      targetAccount: null, recipientName: null,
+      balanceAfter: account.balance - amount, date: new Date().toISOString()
+    };
+    account.balance = transaction.balanceAfter;
+    database.transactions.push(transaction);
+    await saveDatabase(database);
+    return send(response, 201, { account, transaction });
+  }
+  if (request.method === "POST" && resource === "transfers") {
+    const input = await bodyOf(request);
+    const amount = Number(input.amount);
+    const source = database.accounts.find((item) => String(item.id) === String(input.sourceAccountId));
+    const destination = database.accounts.find((item) => String(item.id) === String(input.destinationAccountId));
+    if (!source || !destination) return send(response, 404, { message: "La cuenta origen o destino no existe." });
+    if (source.id === destination.id) return send(response, 400, { message: "La cuenta origen y destino deben ser diferentes." });
+    if (source.userId !== destination.userId) return send(response, 403, { message: "Solo puedes transferir entre tus propias cuentas." });
+    if (source.status !== "active" || destination.status !== "active") return send(response, 409, { message: "Las cuentas deben estar activas." });
+    if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
+    if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
+
+    const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
+    const date = new Date().toISOString();
+    const sourceTransaction = {
+      id: nextId, accountId: source.id, type: "transfer", amount: -amount,
+      description: input.description?.trim() || "Transferencia entre cuentas propias",
+      targetAccount: destination.number, recipientName: null,
+      balanceAfter: source.balance - amount, date
+    };
+    const destinationTransaction = {
+      id: nextId + 1, accountId: destination.id, type: "transfer", amount,
+      description: "Transferencia recibida entre cuentas propias",
+      targetAccount: source.number, recipientName: null,
+      balanceAfter: destination.balance + amount, date
+    };
+    source.balance = sourceTransaction.balanceAfter;
+    destination.balance = destinationTransaction.balanceAfter;
+    database.transactions.push(sourceTransaction, destinationTransaction);
+    await saveDatabase(database);
+    return send(response, 201, { accounts: [source, destination], transaction: sourceTransaction });
+  }
   return send(response, 404, { message: "Ruta no encontrada." });
 }
 
@@ -68,7 +120,7 @@ createServer(async (request, response) => {
   if (request.method === "OPTIONS") return send(response, 204, undefined, { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
   try {
     const url = new URL(request.url, `http://${request.headers.host}`);
-    if (["accounts", "transactions", "deposits"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
+    if (["accounts", "transactions", "deposits", "withdrawals", "transfers"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
     return await serveStatic(response, url.pathname);
   } catch (error) {
     console.error(error);

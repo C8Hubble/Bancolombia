@@ -18,3 +18,25 @@ export async function createDeposit({ accountId, amount, description }) {
     return data;
 }
 
+export async function createWithdrawal({ accountId, amount, description }) {
+    const res = await fetch(`${API_URL}/withdrawals`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accountId, amount, description })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "No se pudo registrar el retiro");
+    return data;
+}
+
+export async function createOwnTransfer({ sourceAccountId, destinationAccountId, amount, description }) {
+    const res = await fetch(`${API_URL}/transfers`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sourceAccountId, destinationAccountId, amount, description })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "No se pudo registrar la transferencia");
+    return data;
+}
+

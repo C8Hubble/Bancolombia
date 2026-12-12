@@ -69,11 +69,15 @@
 
       <div class="workspace mx-auto p-3 px-md-4">
         <h1 class="h4 fw-bold mb-1">Operaciones</h1>
-        <p class="text-secondary small mb-2">Deposita dinero en una de tus cuentas de forma segura.</p>
+        <p class="text-secondary small mb-2">Deposita, retira o transfiere dinero entre tus cuentas.</p>
 
         <div class="operation-menu d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Tipo de operación">
           <button id="operacion-depositar" class="btn btn-sm btn-outline-dark rounded-pill" type="button"
-            aria-pressed="true"><i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Depositar a cuenta propia</button>
+            aria-pressed="false"><i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Depositar a cuenta propia</button>
+          <button id="operacion-retirar" class="btn btn-sm btn-outline-dark rounded-pill" type="button"
+            aria-pressed="false"><i class="bi bi-cash-stack me-2" aria-hidden="true"></i>Retiro de cuenta propia</button>
+          <button id="operacion-transferir-propias" class="btn btn-sm btn-outline-dark rounded-pill" type="button"
+            aria-pressed="false"><i class="bi bi-arrow-left-right me-2" aria-hidden="true"></i>Transferir entre cuentas propias</button>
 
         </div>
 
@@ -90,12 +94,19 @@
                   </select>
                 </div>
 
+                <div id="campo-cuenta-destino" class="mb-3" hidden>
+                  <label for="cuenta-destino" class="form-label fw-bold">Cuenta destino</label>
+                  <select id="cuenta-destino" name="cuentaDestino" class="form-select">
+                    <option value="">Cargando cuentas...</option>
+                  </select>
+                </div>
+
                 <div class="mb-3">
                   <label id="label-valor" for="valor-transferencia" class="form-label fw-bold">Valor a depositar (COP)</label>
                   <div class="input-group mb-2">
                     <span class="input-group-text" aria-hidden="true">$</span>
                     <input id="valor-transferencia" name="valor" class="form-control fw-bold" type="text"
-                      inputmode="numeric" value="250.000">
+                      inputmode="numeric" value="">
                     <span class="input-group-text" aria-hidden="true">COP</span>
                   </div>
                   <div class="d-flex flex-wrap gap-2" role="group" aria-label="Montos sugeridos">
@@ -104,7 +115,7 @@
                     <button id="monto-100000" class="btn choice rounded-pill" type="button" data-monto="100000"
                       aria-pressed="false">$ 100.000</button>
                     <button id="monto-250000" class="btn choice rounded-pill" type="button" data-monto="250000"
-                      aria-pressed="true">$ 250.000</button>
+                      aria-pressed="false">$ 250.000</button>
                     <button id="monto-500000" class="btn choice rounded-pill" type="button" data-monto="500000"
                       aria-pressed="false">$ 500.000</button>
                   </div>
@@ -134,11 +145,13 @@
                 <dd id="resumen-origen">Cargando...</dd>
                 <dt>Saldo actual</dt>
                 <dd id="resumen-saldo">Cargando...</dd>
+                <dt id="resumen-destino-label" hidden>Cuenta destino</dt>
+                <dd id="resumen-destino" hidden>Selecciona una cuenta</dd>
                 <dt>Costo de operación</dt>
                 <dd id="resumen-costo">$ 0 COP · Gratis</dd>
               </dl>
               <div class="summary-total d-flex justify-content-between align-items-center border-top pt-3">
-                <span class="fw-bold">Saldo después del depósito</span>
+                <span id="label-saldo-final" class="fw-bold">Saldo después del depósito</span>
                 <strong id="resumen-total">$ 250.000 COP</strong>
               </div>
             </section>

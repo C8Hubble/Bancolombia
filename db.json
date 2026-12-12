@@ -18,44 +18,42 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 6900000,
+      "balance": 3250000,
       "status": "active",
       "cre atedAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "number": "4007654321",
+      "type": "savings",
+      "balance": 1250000,
+      "status": "active",
+      "createdAt": "2026-12-11T22:30:00Z"
     }
   ],
   "transactions": [
     {
       "id": 1,
       "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
+      "type": "transfer",
+      "amount": -500000,
       "description": "Aporte compartido diciembre",
-      "targetAccount": null,
+      "targetAccount": "4007654321",
       "recipientName": null,
-      "balanceAfter": 6400000,
-      "date": "2026-12-11T22:00:14.529Z"
+      "balanceAfter": 3250000,
+      "date": "2026-12-12T00:22:24.128Z"
     },
     {
       "id": 2,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Aporte compartido diciembre",
-      "targetAccount": null,
+      "accountId": 2,
+      "type": "transfer",
+      "amount": 500000,
+      "description": "Transferencia recibida entre cuentas propias",
+      "targetAccount": "4001234567",
       "recipientName": null,
-      "balanceAfter": 6650000,
-      "date": "2026-12-11T22:00:22.692Z"
-    },
-    {
-      "id": 3,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Aporte compartido diciembre",
-      "targetAccount": null,
-      "recipientName": null,
-      "balanceAfter": 6900000,
-      "date": "2026-12-11T22:23:57.053Z"
+      "balanceAfter": 1250000,
+      "date": "2026-12-12T00:22:24.128Z"
     }
   ]
 }
