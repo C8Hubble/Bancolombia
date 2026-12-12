@@ -13,7 +13,10 @@ export function formatCurrency(value) {
 
 export function formatShortDate(isoDate) {
   const date = new Date(isoDate);
-  return Number.isNaN(date.getTime()) ? "No disponible" : shortDate.format(date).replace(/\./g, "");
+  if (Number.isNaN(date.getTime())) return "No disponible";
+  // Formato "02 dic 2026": se arma por partes porque es-CO agrega "de" y puntos según el navegador.
+  const parts = Object.fromEntries(shortDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.day} ${parts.month.replace(/\./g, "")} ${parts.year}`;
 }
 
 export function formatLongDate(date) {
