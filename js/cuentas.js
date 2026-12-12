@@ -10,7 +10,7 @@ import {
   lastDigits,
   toLocalIsoDate,
 } from "./formato.js";
-import { renderStatusTag } from "./estado-cuenta.js";
+import { isVisible, renderStatusTag } from "./estado-cuenta.js";
 import { clearSession, getSessionUserId } from "./sesion.js";
 
 const sessionUserId = getSessionUserId();
@@ -23,6 +23,7 @@ const copyFeedback = document.querySelector("#copy-feedback");
 const certificateButton = document.querySelector("#download-certificate");
 const COPY_LABEL = copyButton.textContent;
 
+let accounts = [];
 let selectedAccount = null;
 let customer = null;
 let copyTimer;
@@ -107,6 +108,18 @@ function findCardItem(account) {
   return accountList.querySelector(`[data-account-id="${CSS.escape(String(account.id))}"]`)?.closest("li") ?? null;
 }
 
+function clearAccountDetails() {
+  selectedAccount = null;
+  setText("#detail-account-title", "Selecciona una cuenta");
+  ["#detail-account-number", "#detail-account-balance", "#detail-pockets", "#detail-yield", "#detail-opened", "#detail-exemption"]
+    .forEach((selector) => setText(selector, "—"));
+  setText("#detail-account-status", "");
+  document.querySelector("#detail-exemption").classList.remove("green");
+  copyButton.disabled = true;
+  certificateButton.disabled = true;
+  document.dispatchEvent(new CustomEvent("account:cleared"));
+}
+
 async function loadCustomer(userId) {
   try {
     return await getUserById(userId);
@@ -128,7 +141,8 @@ async function loadAccounts() {
 
   try {
     // Cliente y cuentas salen siempre del usuario de la sesión, nunca de los datos recibidos.
-    const [accounts, user] = await Promise.all([getAccountsByUser(sessionUserId), loadCustomer(sessionUserId)]);
+    const [userAccounts, user] = await Promise.all([getAccountsByUser(sessionUserId), loadCustomer(sessionUserId)]);
+    accounts = userAccounts.filter(isVisible);
     customer = user;
     renderCustomer(customer);
 
@@ -173,6 +187,7 @@ document.addEventListener("account:created", (event) => {
   if (!sessionUserId || String(account.userId) !== sessionUserId) return;
 
   const cardItem = createAccountCard(account);
+  accounts.push(account);
   accountList.append(cardItem);
   showAccountsMessage("");
   checkAndSelect(cardItem, account);
@@ -185,6 +200,22 @@ document.addEventListener("account:updated", (event) => {
   const tag = findCardItem(account)?.querySelector(".account-status");
   if (tag) renderStatusTag(tag, account);
   if (account === selectedAccount) renderStatusTag(document.querySelector("#detail-account-status"), account);
+});
+
+// Cuenta eliminada: sale de la lista y se selecciona la siguiente, si queda alguna.
+document.addEventListener("account:closed", (event) => {
+  const { account } = event.detail;
+  findCardItem(account)?.remove();
+  accounts = accounts.filter((item) => item !== account);
+
+  const next = accounts[0];
+  const nextItem = next && findCardItem(next);
+  if (nextItem) {
+    checkAndSelect(nextItem, next);
+  } else {
+    showAccountsMessage("No tienes cuentas registradas.");
+    clearAccountDetails();
+  }
 });
 
 document.querySelector("#cerrar-sesion").addEventListener("click", () => {

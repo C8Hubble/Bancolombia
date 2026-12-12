@@ -63,3 +63,12 @@ async function showLatestMovements(account) {
 document.addEventListener("account:selected", (event) => {
   showLatestMovements(event.detail.account);
 });
+
+// Sin cuentas que mostrar (por ejemplo, después de eliminar la última).
+document.addEventListener("account:cleared", () => {
+  currentRequest += 1;
+  accountLabel.textContent = "";
+  list.replaceChildren();
+  list.removeAttribute("aria-busy");
+  showStatus("Selecciona una cuenta para ver sus movimientos.");
+});

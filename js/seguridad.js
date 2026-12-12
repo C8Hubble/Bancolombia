@@ -11,6 +11,8 @@ const limitButtons = document.querySelectorAll("[data-limit]");
 const limitValue = document.querySelector("#daily-limit-value");
 const freezeButton = document.querySelector("#freeze-account");
 const freezeLabel = document.querySelector("#freeze-label");
+const deleteButton = document.querySelector("#delete-account");
+const deleteHint = document.querySelector("#delete-account-hint");
 const feedback = document.querySelector("#security-feedback");
 const transferLink = document.querySelector("#transfer-link");
 
@@ -18,6 +20,10 @@ let selectedAccount = null;
 
 function isOwnAccount(account) {
   return Boolean(sessionUserId) && String(account?.userId) === sessionUserId;
+}
+
+function hasFunds(account) {
+  return Number(account.balance) > 0 || Number(account.pocketsBalance) > 0;
 }
 
 function accountName(account) {
@@ -40,9 +46,12 @@ function renderTransferLink() {
 
 function renderAccountActions() {
   const blocked = selectedAccount.status === "blocked";
+  const withFunds = hasFunds(selectedAccount);
 
   freezeButton.disabled = !canToggleBlock(selectedAccount);
   freezeLabel.textContent = blocked ? "Descongelar cuenta" : "Congelar cuenta temporalmente";
+  deleteButton.disabled = withFunds;
+  deleteHint.hidden = !withFunds;
   renderTransferLink();
 }
 
@@ -60,6 +69,18 @@ function renderPreferences() {
   });
   limitValue.textContent = formatCurrency(dailyLimit);
   renderAccountActions();
+}
+
+function disableControls() {
+  selectedAccount = null;
+  switches.forEach((input) => { input.disabled = true; });
+  limitButtons.forEach((button) => { button.disabled = true; });
+  limitValue.textContent = "—";
+  freezeButton.disabled = true;
+  deleteButton.disabled = true;
+  deleteHint.hidden = true;
+  transferLink.removeAttribute("href");
+  transferLink.setAttribute("aria-disabled", "true");
 }
 
 switches.forEach((input) => {
@@ -98,6 +119,30 @@ freezeButton.addEventListener("click", async () => {
   showFeedback(blocking ? "La cuenta quedó congelada." : "La cuenta quedó activa de nuevo.");
 });
 
+deleteButton.addEventListener("click", async () => {
+  const account = selectedAccount;
+  if (!account || !isOwnAccount(account)) return;
+  if (hasFunds(account)) {
+    renderAccountActions();
+    return;
+  }
+
+  showFeedback("");
+  const closed = await confirmAction({
+    heading: "¿Eliminar esta cuenta definitivamente?",
+    text: `Tu ${accountName(account)} se cancelará y no podrás volver a usarla. Esta acción no se puede deshacer.`,
+    confirmLabel: "Sí, eliminar cuenta",
+    icon: "!",
+    danger: true,
+    action: () => updateAccountStatus(account.id, sessionUserId, { status: "closed", closedAt: new Date().toISOString() }),
+  });
+  if (!closed) return;
+
+  Object.assign(account, closed);
+  document.dispatchEvent(new CustomEvent("account:closed", { detail: { account } }));
+  showFeedback(`La cuenta **** ${lastDigits(account.number)} fue eliminada.`);
+});
+
 document.addEventListener("account:selected", (event) => {
   selectedAccount = event.detail.account;
   showFeedback("");
@@ -107,3 +152,5 @@ document.addEventListener("account:selected", (event) => {
 document.addEventListener("account:updated", (event) => {
   if (event.detail.account === selectedAccount) renderAccountActions();
 });
+
+document.addEventListener("account:cleared", disableControls);

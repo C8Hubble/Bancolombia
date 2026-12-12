@@ -605,6 +605,42 @@ h1 {
   display: none;
 }
 
+.delete-account {
+  padding: 9px;
+  border: 1px solid #f1c7c3;
+  border-radius: 18px;
+  background: #fff;
+  color: #a6201b;
+  text-align: center;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.delete-account:hover:not(:disabled) {
+  background: #fdf4f3;
+}
+
+.delete-account:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.delete-account:focus-visible {
+  outline: 2px solid var(--bancolombia-negro);
+  outline-offset: 2px;
+}
+
+.delete-hint {
+  color: #77736f;
+  text-align: center;
+  font-size: 10px;
+}
+
+.delete-hint[hidden] {
+  display: none;
+}
+
 .button.danger {
   background: #a6201b;
   color: #fff;

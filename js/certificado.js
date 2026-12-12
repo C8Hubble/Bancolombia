@@ -9,6 +9,10 @@ document.addEventListener("account:selected", (event) => {
   selection = event.detail;
 });
 
+document.addEventListener("account:cleared", () => {
+  selection = null;
+});
+
 button.addEventListener("click", () => {
   if (!selection) {
     window.alert("Selecciona una cuenta para generar el certificado.");
