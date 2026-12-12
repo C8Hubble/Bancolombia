@@ -33,24 +33,6 @@ btnLimpiarFiltros.addEventListener("click", () => {
     mostrarMovimientos(true);
 });
 
-async function cargarDatos() {
-    try {
-        const [cuentas, usuarios, transacciones] = await Promise.all([
-            getAccounts(),
-            getUsers(),
-            getTransactions()
-        ]);
-
-        movimientos = adaptarMovimientos(transacciones, cuentas, usuarios);
-        movimientosFiltrados = [...movimientos];
-
-        cargarFiltroCuentas(cuentas);
-        mostrarMovimientos(true);
-    } catch (error) {
-        console.error("Error al cargar el historial:", error.message);
-    }
-}
-
 function adaptarMovimientos(transacciones, cuentas, usuarios) {
     return transacciones.map(transaccion => {
         const cuenta = cuentas.find(c => c.id === transaccion.accountId);
@@ -95,6 +77,56 @@ function cargarFiltroCuentas(cuentas) {
             </option>
         `;
     });
+}
+
+function obtenerCuentaInicial() {
+    const params = new URLSearchParams(window.location.search);
+    const cuentaUrl = params.get("accountId") || params.get("cuenta");
+
+    if (cuentaUrl) {
+        return cuentaUrl;
+    }
+
+    // Respaldo opcional si la otra vista guarda la cuenta en storage
+    const cuentaStorage =
+        sessionStorage.getItem("historialAccountId") ||
+        localStorage.getItem("historialAccountId");
+
+    if (cuentaStorage) {
+        sessionStorage.removeItem("historialAccountId");
+        localStorage.removeItem("historialAccountId");
+        return cuentaStorage;
+    }
+
+    return "";
+}
+
+async function cargarDatos() {
+    try {
+        const [cuentas, usuarios, transacciones] = await Promise.all([
+            getAccounts(),
+            getUsers(),
+            getTransactions()
+        ]);
+
+        movimientos = adaptarMovimientos(transacciones, cuentas, usuarios);
+        cargarFiltroCuentas(cuentas);
+
+        const cuentaInicial = obtenerCuentaInicial();
+        const existeCuenta = Array.from(filtroCuenta.options).some(
+            option => String(option.value) === String(cuentaInicial)
+        );
+
+        if (cuentaInicial && existeCuenta) {
+            filtroCuenta.value = String(cuentaInicial);
+            aplicarFiltros();
+        } else {
+            movimientosFiltrados = [...movimientos];
+            mostrarMovimientos(true);
+        }
+    } catch (error) {
+        console.error("Error al cargar el historial:", error.message);
+    }
 }
 
 function aplicarFiltros() {
