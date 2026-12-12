@@ -49,26 +49,46 @@ formDatosPersonales?.addEventListener("submit", async (event) => {
     const telefono = inputTelefono.value.trim();
 
     if (!nombre || !correo || !telefono) {
-        console.warn("Completa nombre, correo y teléfono antes de guardar.");
+        await Swal.fire({
+            icon: "warning",
+            title: "Campos incompletos",
+            text: "Completa nombre, correo y teléfono antes de guardar."
+        });
         return;
     }
 
-    const payloadPut = {
-        ...usuarioActual,
-        name: nombre,
-        document: documento || usuarioActual.document,
-        birthDate: fechaNacimiento || usuarioActual.birthDate,
-        email: correo,
-        phone: telefono
-    };
+    const result = await Swal.fire({
+        title: "¿Quieres guardar los cambios?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Guardar",
+        denyButtonText: "No guardar",
+        cancelButtonText: "Cancelar"
+    });
 
-    try {
-        const usuarioActualizado = await updateUser(usuarioActual.id, payloadPut);
-        usuarioActual = usuarioActualizado;
+    if (result.isConfirmed) {
+        const payloadPut = {
+            ...usuarioActual,
+            name: nombre,
+            document: documento || usuarioActual.document,
+            birthDate: fechaNacimiento || usuarioActual.birthDate,
+            email: correo,
+            phone: telefono
+        };
+
+        try {
+            const usuarioActualizado = await updateUser(usuarioActual.id, payloadPut);
+            usuarioActual = usuarioActualizado;
+            rellenarFormularioPerfil(usuarioActual);
+
+            await Swal.fire("¡Guardado!", "Tus datos personales se actualizaron.", "success");
+        } catch (error) {
+            console.error("Error al actualizar el perfil:", error);
+            await Swal.fire("Error", "No se pudieron guardar los cambios.", "error");
+        }
+    } else if (result.isDenied) {
         rellenarFormularioPerfil(usuarioActual);
-        console.log("Perfil actualizado con PUT:", usuarioActual);
-    } catch (error) {
-        console.error("Error al actualizar el perfil:", error);
+        await Swal.fire("Los cambios no se guardaron", "", "info");
     }
 });
 
