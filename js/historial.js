@@ -4,6 +4,8 @@ import {
     getTransactions
 } from "./api.js";
 
+
+
 const tabla = document.getElementById("tabla-historial");
 
 const filtroCuenta = document.getElementById("filtro-cuenta");
@@ -180,23 +182,61 @@ function actualizarControlesPaginacion(totalPaginas) {
 
     contenedorNumerosPagina.innerHTML = "";
 
-    for (let i = 1; i <= totalPaginas; i++) {
+    let paginas = [];
+
+    if (totalPaginas <= 5) {
+        // Si hay pocas páginas, mostrar todas.
+        for (let i = 1; i <= totalPaginas; i++) {
+            paginas.push(i);
+        }
+    } else if (paginaActual <= 3) {
+        paginas = [1, 2, 3, 4, "...", totalPaginas];
+    } else if (paginaActual >= totalPaginas - 2) {
+        paginas = [
+            1, "...",
+            totalPaginas - 3,
+            totalPaginas - 2,
+            totalPaginas - 1,
+            totalPaginas
+        ];
+    } else {
+        paginas = [
+            1,
+            "...",
+            paginaActual - 1,
+            paginaActual,
+            paginaActual + 1,
+            "...",
+            totalPaginas
+        ];
+    }
+
+    paginas.forEach(numero => {
+        if (numero === "...") {
+            const puntos = document.createElement("span");
+            puntos.textContent = "...";
+            puntos.className = "pag-puntos";
+            contenedorNumerosPagina.appendChild(puntos);
+            return;
+        }
+
         const btnPagina = document.createElement("button");
         btnPagina.type = "button";
-        btnPagina.textContent = String(i);
-        btnPagina.className = `pag-btn ${i === paginaActual ? "is-active" : ""}`;
-        btnPagina.setAttribute("aria-label", `Ir a la página ${i}`);
-        if (i === paginaActual) {
+        btnPagina.textContent = numero;
+        btnPagina.className = `pag-btn ${numero === paginaActual ? "is-active" : ""}`;
+        btnPagina.setAttribute("aria-label", `Ir a la página ${numero}`);
+
+        if (numero === paginaActual) {
             btnPagina.setAttribute("aria-current", "page");
         }
 
         btnPagina.addEventListener("click", () => {
-            paginaActual = i;
+            paginaActual = numero;
             mostrarMovimientos(false);
         });
 
         contenedorNumerosPagina.appendChild(btnPagina);
-    }
+    });
 }
 
 function mostrarMovimientos(resetearPagina = false) {
