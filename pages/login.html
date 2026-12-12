@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucursal Virtual | Bancolombia</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+        --bancolombia-negro: #2C2A29;
+        --bancolombia-blanco: #FFFFFF;
+        --bancolombia-amarillo: #FDDA24;
+        --bancolombia-gris: #ABA59D;
+        --font-principal: 'Nunito Sans', 'Open Sans', sans-serif;
+        --font-editorial: 'Lora', serif;
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/49fd18fbe7.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+    <main class="flex flex-col md:flex-row lg:flex-row min-h-screen w-full font-principal">
+        <section class="w-full relative overflow-hidden md:w-5/12 lg:w-5/12">
+            <div class="">
+                <img class="absolute inset-0 md:h-full lg:h-full w-full object-cover" src="../img/fondo_login.png"
+                    alt="Fondo Bancolombia">
+            </div>
+            <div class="relative z-10 md:h-screen lg:h-screen flex flex-col p-8 ">
+                <div class="flex flex-1 flex-col justify-center">
+                    <span
+                        class="hidden  text-(--bancolombia-amarillo) bg-(--bancolombia-gris) w-3xs text-center rounded-xl md:block md:w-48 md:text-sm lg:block">Seguridad
+                        Digital Bancaria</span>
+                    <h1
+                        class="text-lg text-(--bancolombia-blanco) bg-(--bancolombia-negro)/50 rounded-xl p-2 font-(--font-principal) font-bold mt-16 md:text-4xl md:mt-4 md:bg-inherit lg:bg-inherit lg:text-4xl lg:mt-4">
+                        Tu dinero protegido en todo momento</h1>
+                    <p class="hidden md:block lg:block text-(--bancolombia-gris) ">
+                        Opera con tranquilidad desde cualquier lugar con cifrado
+                        de extremo a extremo, Clave Dinámica y monitoreo permanente.
+                    </p>
+                    <ul class="hidden md:block lg:block text-(--bancolombia-gris)">
+                        <li class="flex mt-4">
+                            <span><i class="fa-solid fa-lock  me-4 text-(--bancolombia-amarillo)"></i></span>
+                            <p>Conexión cifrada TLS 1.3 verificada</p>
+                        </li>
+                        <li class="flex mt-4">
+                            <span><i class="fa-solid fa-key text-(--bancolombia-amarillo) me-4"></i></span>
+                            <p>Validación automática con Clave Dinámica</p>
+                        </li>
+                        <li class="flex mt-4">
+                            <span><i class="fa-regular fa-bell text-(--bancolombia-amarillo) me-4"></i></span>
+                            <p>Alertas instantáneas de cada movimiento</p>
+                        </li>
+                    </ul>
+                </div>
+                <footer class="hidden md:block lg:block text-(--bancolombia-blanco)">
+                    <p>Vigilado Superintendencia Financiera - Atención 24/7</p>
+                </footer>
+            </div>
+        </section>
+        <!-- Panel derecho: Formulario de inicio de sesión -->
+        <section class="relative z-10 rounded-xl -mt-5 bg-(--bancolombia-blanco) ">
+            <div class="flex flex-col justify-between p-4 md:h-screen h-160 lg:m-50  lg:h-130 lg:p-2">
+                <div>
+                    <header class="mt-4">
+                        <h1 class="text-2xl font-bold lg:text-4xl">Te damos la bienvenida</h1>
+                        <p class="text-sm text-(--bancolombia-gris) lg:text-base ">Ingresa tus datos para acceder a tu
+                            Sucursal Virtual</p>
+                    </header>
+                    <!-- Formulario -->
+                    <form id="form-login" class="mt-6">
+                        <div class="flex flex-col mt-6">
+                            <label for="usuario" class="font-bold text-xs text-(--bancolombia-negro)">Correo
+                                electronico</label>
+                            <input
+                                class="bg-(--bancolombia-gris)/10 text-xs text-(--bancolombia-negro) focus:outline-none mt-2 border rounded-xl h-10 p-3 border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30"
+                                type="text" id="email" name="usuario" placeholder="email@gmail.com"
+                                autocomplete="username" required>
+                        </div>
+                        <!-- Contraseña -->
+                        <div class="mt-4 flex flex-col">
+                            <label class="font-bold text-xs text-(--bancolombia-negro)"
+                                for="password">Contraseña</label>
+
+                            <!-- Input de contraseña (mismo ancho que el correo) -->
+                            <div
+                                class="bg-(--bancolombia-gris)/10 mt-2 border border-(--bancolombia-gris)/20 rounded-xl h-10 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30 flex items-center justify-between">
+                                <input
+                                    class="text-xs p-3 rounded-xl w-full bg-transparent focus:outline-none tracking-widest"
+                                    type="password" id="password" name="password" maxlength="4" readonly
+                                    placeholder="••••" autocomplete="current-password" required>
+
+                                <button type="button" id="btntogglePassword" aria-label="Mostrar contraseña"
+                                    class="px-3">
+                                    <i id="eyes"
+                                        class="fa-regular fa-eye text-(--bancolombia-negro)/50 text-base hover:text-(--bancolombia-amarillo) cursor-pointer"></i>
+                                </button>
+                            </div>
+
+                            <!-- Teclado numérico centrado y compacto -->
+                            <div
+                                class="mt-5 mx-auto p-3 bg-(--bancolombia-gris)/5 border border-(--bancolombia-gris)/15 rounded-2xl">
+                                <div class="grid grid-cols-3 gap-2.5 place-items-center">
+                                    <button type="button" onclick="agregarDigito('1')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">1</button>
+                                    <button type="button" onclick="agregarDigito('2')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">2</button>
+                                    <button type="button" onclick="agregarDigito('3')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">3</button>
+
+                                    <button type="button" onclick="agregarDigito('4')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">4</button>
+                                    <button type="button" onclick="agregarDigito('5')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">5</button>
+                                    <button type="button" onclick="agregarDigito('6')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">6</button>
+
+                                    <button type="button" onclick="agregarDigito('7')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">7</button>
+                                    <button type="button" onclick="agregarDigito('8')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">8</button>
+                                    <button type="button" onclick="agregarDigito('9')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">9</button>
+
+                                    <button type="button" onclick="borrarTodo()" title="Limpiar"
+                                        class="h-11 w-11 rounded-xl bg-red-50/80 border border-red-200/60 hover:bg-red-100 active:scale-95 text-xs font-bold text-red-600 transition">C</button>
+                                    <button type="button" onclick="agregarDigito('0')"
+                                        class="h-11 w-11 rounded-xl bg-white border border-gray-200/80 shadow-2xs hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-amarillo)/10 active:scale-95 text-sm font-bold text-(--bancolombia-negro) transition">0</button>
+                                    <button type="button" onclick="borrarUno()" title="Borrar"
+                                        class="h-11 w-11 rounded-xl bg-gray-100 border border-gray-200/80 hover:bg-gray-200 active:scale-95 text-sm font-semibold text-gray-700 transition"><i
+                                            class="fa-solid fa-arrow-left-long"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="mensaje-error" class="text-red-50"></p>
+                        <!-- Botón de inicio de sesión -->
+                        <button
+                            class="mt-10 h-12 rounded-3xl bg-(--bancolombia-amarillo) w-full hover:border hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-gris)/20 "
+                            type="submit">
+                            Iniciar sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Registro -->
+                <footer class="">
+                    <p>
+                        ¿Aún no tienes cuenta?
+                        <a href="./registro.html"
+                            class="text-(--bancolombia-amarillo) hover:text-(--bancolombia-gris)">Regístrate aquí</a>
+                    </p>
+                </footer>
+            </div>
+        </section>
+    </main>
+    <script>
+        const inputPassword = document.getElementById("password");
+        function agregarDigito(valor) {
+            inputPassword.value += valor;
+        }
+        function borrarUno() {
+            inputPassword.value = pantalla.value.slice(0, -1);
+        }
+
+        function borrarTodo() {
+            inputPassword.value = "";
+        }
+    </script>
+    <script type="module" src="../js/login.js"></script>
+</body>
+
+</html>
