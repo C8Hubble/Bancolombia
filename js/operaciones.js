@@ -119,13 +119,17 @@ function updateSummary() {
     ? `Ahorros **** ${destination.number.slice(-4)}`
     : "Ingresa una cuenta";
   const decreasesBalance = operationType === "withdrawal" || isTransfer;
+  const insufficientBalance =
+    decreasesBalance && account && amount > Number(account.balance);
   const finalBalance = decreasesBalance
-    ? account?.balance - amount
+    ? Math.max(0, account?.balance - amount)
     : account?.balance + amount;
   summaryTotal.textContent =
-    account && operationType
-      ? `${currency.format(finalBalance)} COP`
-      : "Selecciona una operación";
+    insufficientBalance
+      ? "Saldo insuficiente"
+      : account && operationType
+        ? `${currency.format(finalBalance)} COP`
+        : "Selecciona una operación";
 }
 function renderAccounts() {
   const selectedId = accountSelect.value;
@@ -312,6 +316,12 @@ form.addEventListener("submit", async (event) => {
   const isWithdrawal = operationType === "withdrawal";
   const isOwnTransfer = operationType === "own-transfer";
   const isTransfer = operationType === "third-party-transfer" || isOwnTransfer;
+  if ((isWithdrawal || isTransfer) && amount > Number(account.balance))
+    return persistentAlert(
+      "Saldo insuficiente",
+      "No puedes realizar esta operación porque dejaría tu cuenta con saldo negativo.",
+      "warning",
+    );
   if (
     isOwnTransfer &&
     (!selectedOwnDestination() || selectedOwnDestination().id === account.id)

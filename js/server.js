@@ -106,7 +106,7 @@ async function handleApi(request, response, url) {
     if (source.userId !== destination.userId) return send(response, 403, { message: "Solo puedes usar este apartado entre tus propias cuentas." });
     if (source.status !== "active" || destination.status !== "active") return send(response, 409, { message: "Las cuentas deben estar activas." });
     if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
-    if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
+    if (amount > Number(source.balance) || Number(source.balance) - amount < 0) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen. La operación no puede dejar saldo negativo." });
     const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
     const date = new Date().toISOString();
     const id = receiptId(nextId);
@@ -132,7 +132,7 @@ async function handleApi(request, response, url) {
     if (source.userId === destination.userId) return send(response, 400, { message: "La cuenta pertenece al mismo usuario. Usa transferencia entre cuentas propias." });
     if (source.status !== "active" || destination.status !== "active") return send(response, 409, { message: "Las cuentas deben estar activas." });
     if (!Number.isFinite(amount) || amount <= 0) return send(response, 400, { message: "El monto debe ser mayor que cero." });
-    if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
+    if (amount > Number(source.balance) || Number(source.balance) - amount < 0) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen. La operación no puede dejar saldo negativo." });
 
     const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
     const date = new Date().toISOString();
