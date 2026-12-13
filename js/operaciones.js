@@ -69,6 +69,31 @@ function selectedAccount() {
 function normalizeAccountNumber(value) {
   return String(value ?? "").replace(/\D/g, "");
 }
+function operationLabel(type) {
+  return {
+    deposit: "Depósito",
+    withdrawal: "Retiro",
+    "own-transfer": "Transferencia entre cuentas propias",
+    "third-party-transfer": "Transferencia a terceros",
+  }[type] || "Operación";
+}
+function receiptHtml(transaction, sourceAccount, destinationAccount, sourceBalance) {
+  const receipt = transaction.receipt || {};
+  const sourceNumber = receipt.sourceAccount || sourceAccount?.number || "No disponible";
+  const destinationNumber = receipt.destinationAccount || destinationAccount?.number || "No aplica";
+  const amount = receipt.amount || Math.abs(transaction.amount);
+  const date = receipt.date || transaction.date;
+  return `
+    <div class="text-start small mt-3">
+      <p class="mb-2"><b>Comprobante:</b> ${receipt.id || transaction.receiptId || transaction.id}</p>
+      <p class="mb-1"><b>Operación:</b> ${operationLabel(operationType)}</p>
+      <p class="mb-1"><b>Fecha:</b> ${new Date(date).toLocaleString("es-CO")}</p>
+      <p class="mb-1"><b>Cuenta origen:</b> **** ${sourceNumber.slice(-4)}</p>
+      <p class="mb-1"><b>Cuenta destino:</b> ${destinationAccount || receipt.destinationAccount ? `**** ${destinationNumber.slice(-4)}` : "No aplica"}</p>
+      <p class="mb-1"><b>Valor:</b> ${currency.format(amount)} COP</p>
+      <p class="mb-0"><b>Saldo después:</b> ${currency.format(receipt.balanceAfter ?? sourceBalance)} COP</p>
+    </div>`;
+}
 function selectedOwnDestination() {
   return accounts.find(
     (account) => String(account.id) === ownDestinationSelect.value,
@@ -378,8 +403,8 @@ form.addEventListener("submit", async (event) => {
       result.accounts?.find((item) => item.id === account.id)?.balance ??
       0;
     await Swal.fire({
-      title: `${isWithdrawal ? "Retiro" : isTransfer ? "Transferencia" : "Depósito"} exitoso`,
-      html: `<p>Tu saldo origen ahora es <b>${currency.format(sourceBalance)} COP</b>.</p><small>Comprobante: ${result.transaction.id} · ${new Date(result.transaction.date).toLocaleString("es-CO")}</small>`,
+      title: "Operación exitosa",
+      html: receiptHtml(result.transaction, account, destination, sourceBalance),
       icon: "success",
       timer: null,
       showConfirmButton: true,

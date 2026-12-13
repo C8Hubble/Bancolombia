@@ -29,7 +29,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 3000000,
+      "balance": 2000000,
       "status": "active",
       "cre atedAt": "2026-01-10T10:05:00Z"
     },
@@ -38,7 +38,7 @@
       "userId": 1,
       "number": "4007654321",
       "type": "savings",
-      "balance": 1250000,
+      "balance": 1750000,
       "status": "active",
       "createdAt": "2026-12-11T22:30:00Z"
     },
@@ -47,7 +47,7 @@
       "userId": 2,
       "number": "4009988776",
       "type": "savings",
-      "balance": 1000000,
+      "balance": 1500000,
       "status": "active",
       "createdAt": "2026-12-11T22:40:00Z"
     }
@@ -56,57 +56,79 @@
     {
       "id": 1,
       "accountId": 1,
-      "type": "transfer",
-      "amount": -500000,
-      "description": "Aporte compartido diciembre",
-      "targetAccount": "4007654321",
+      "type": "deposit",
+      "amount": 500000,
+      "description": "abono prima",
+      "targetAccount": null,
       "recipientName": null,
-      "balanceAfter": 3250000,
-      "date": "2026-12-12T00:22:24.128Z"
+      "balanceAfter": 3500000,
+      "date": "2026-12-13T19:36:20.393Z"
     },
     {
       "id": 2,
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 500000,
+      "description": "abono mensual",
+      "targetAccount": null,
+      "recipientName": null,
+      "balanceAfter": 4000000,
+      "date": "2026-12-13T19:37:19.514Z"
+    },
+    {
+      "id": 3,
+      "accountId": 1,
+      "type": "withdrawal",
+      "amount": -1000000,
+      "description": "abono mensual",
+      "targetAccount": null,
+      "recipientName": null,
+      "balanceAfter": 3000000,
+      "date": "2026-12-13T19:38:05.561Z"
+    },
+    {
+      "id": 4,
+      "accountId": 1,
+      "type": "transfer",
+      "amount": -500000,
+      "description": "abono mensual",
+      "targetAccount": "4007654321",
+      "recipientName": null,
+      "balanceAfter": 2500000,
+      "date": "2026-12-13T19:38:22.466Z"
+    },
+    {
+      "id": 5,
       "accountId": 2,
       "type": "transfer",
       "amount": 500000,
       "description": "Transferencia recibida entre cuentas propias",
       "targetAccount": "4001234567",
       "recipientName": null,
-      "balanceAfter": 1250000,
-      "date": "2026-12-12T00:22:24.128Z"
+      "balanceAfter": 1750000,
+      "date": "2026-12-13T19:38:22.466Z"
     },
     {
-      "id": 3,
-      "accountId": 3,
-      "type": "deposit",
-      "amount": 750000,
-      "description": "Saldo inicial de prueba",
-      "targetAccount": null,
-      "recipientName": null,
-      "balanceAfter": 750000,
-      "date": "2026-12-11T22:40:00.000Z"
-    },
-    {
-      "id": 4,
+      "id": 6,
       "accountId": 1,
       "type": "transfer",
-      "amount": -250000,
-      "description": "Aporte compartido diciembre",
+      "amount": -500000,
+      "description": "abono mensual",
       "targetAccount": "4009988776",
       "recipientName": null,
-      "balanceAfter": 3000000,
-      "date": "2026-12-12T01:18:30.190Z"
+      "balanceAfter": 2000000,
+      "date": "2026-12-13T19:39:00.551Z"
     },
     {
-      "id": 5,
+      "id": 7,
       "accountId": 3,
       "type": "transfer",
-      "amount": 250000,
+      "amount": 500000,
       "description": "Transferencia recibida",
       "targetAccount": "4001234567",
       "recipientName": null,
-      "balanceAfter": 1000000,
-      "date": "2026-12-12T01:18:30.190Z"
+      "balanceAfter": 1500000,
+      "date": "2026-12-13T19:39:00.551Z"
     }
   ]
 }

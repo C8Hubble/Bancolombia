@@ -16,6 +16,19 @@ function send(response, status, body, headers = {}) {
   response.end(body === undefined ? undefined : JSON.stringify(body));
 }
 function normalizeAccountNumber(value) { return String(value ?? "").replace(/\D/g, ""); }
+function receiptId(transactionId) { return `CMP-${new Date().getTime()}-${transactionId}`; }
+function receiptData({ id, operation, date, account, amount, sourceAccount, destinationAccount, balanceAfter }) {
+  return {
+    id,
+    operation,
+    date,
+    accountId: account.id,
+    amount,
+    sourceAccount: sourceAccount ?? null,
+    destinationAccount: destinationAccount ?? null,
+    balanceAfter,
+  };
+}
 async function bodyOf(request) {
   let body = "";
   for await (const chunk of request) body += chunk;
@@ -52,6 +65,9 @@ async function handleApi(request, response, url) {
       recipientName: null,
       balanceAfter: account.balance + amount, date: new Date().toISOString()
     };
+    const id = receiptId(transaction.id);
+    transaction.receiptId = id;
+    transaction.receipt = receiptData({ id, operation: "deposit", date: transaction.date, account, amount, destinationAccount: account.number, balanceAfter: transaction.balanceAfter });
     account.balance = transaction.balanceAfter;
     database.transactions.push(transaction);
     await saveDatabase(database);
@@ -72,6 +88,9 @@ async function handleApi(request, response, url) {
       targetAccount: null, recipientName: null,
       balanceAfter: account.balance - amount, date: new Date().toISOString()
     };
+    const id = receiptId(transaction.id);
+    transaction.receiptId = id;
+    transaction.receipt = receiptData({ id, operation: "withdrawal", date: transaction.date, account, amount, sourceAccount: account.number, balanceAfter: transaction.balanceAfter });
     account.balance = transaction.balanceAfter;
     database.transactions.push(transaction);
     await saveDatabase(database);
@@ -90,8 +109,11 @@ async function handleApi(request, response, url) {
     if (source.balance < amount) return send(response, 409, { message: "Saldo insuficiente en la cuenta origen." });
     const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
     const date = new Date().toISOString();
-    const sourceTransaction = { id: nextId, accountId: source.id, type: "transfer", amount: -amount, description: input.description?.trim() || "Transferencia entre cuentas propias", targetAccount: destination.number, recipientName: null, balanceAfter: source.balance - amount, date };
-    const destinationTransaction = { id: nextId + 1, accountId: destination.id, type: "transfer", amount, description: "Transferencia recibida entre cuentas propias", targetAccount: source.number, recipientName: null, balanceAfter: destination.balance + amount, date };
+    const id = receiptId(nextId);
+    const sourceTransaction = { id: nextId, accountId: source.id, type: "transfer", amount: -amount, description: input.description?.trim() || "Transferencia entre cuentas propias", targetAccount: destination.number, recipientName: null, balanceAfter: source.balance - amount, date, receiptId: id };
+    const destinationTransaction = { id: nextId + 1, accountId: destination.id, type: "transfer", amount, description: "Transferencia recibida entre cuentas propias", targetAccount: source.number, recipientName: null, balanceAfter: destination.balance + amount, date, receiptId: id };
+    sourceTransaction.receipt = receiptData({ id, operation: "own-transfer", date, account: source, amount, sourceAccount: source.number, destinationAccount: destination.number, balanceAfter: sourceTransaction.balanceAfter });
+    destinationTransaction.receipt = receiptData({ id, operation: "own-transfer", date, account: destination, amount, sourceAccount: source.number, destinationAccount: destination.number, balanceAfter: destinationTransaction.balanceAfter });
     source.balance = sourceTransaction.balanceAfter;
     destination.balance = destinationTransaction.balanceAfter;
     database.transactions.push(sourceTransaction, destinationTransaction);
@@ -114,18 +136,21 @@ async function handleApi(request, response, url) {
 
     const nextId = Math.max(0, ...database.transactions.map((item) => Number(item.id))) + 1;
     const date = new Date().toISOString();
+    const id = receiptId(nextId);
     const sourceTransaction = {
       id: nextId, accountId: source.id, type: "transfer", amount: -amount,
       description: input.description?.trim() || "Transferencia a terceros",
       targetAccount: destination.number, recipientName: null,
-      balanceAfter: source.balance - amount, date
+      balanceAfter: source.balance - amount, date, receiptId: id
     };
     const destinationTransaction = {
       id: nextId + 1, accountId: destination.id, type: "transfer", amount,
       description: "Transferencia recibida",
       targetAccount: source.number, recipientName: null,
-      balanceAfter: destination.balance + amount, date
+      balanceAfter: destination.balance + amount, date, receiptId: id
     };
+    sourceTransaction.receipt = receiptData({ id, operation: "third-party-transfer", date, account: source, amount, sourceAccount: source.number, destinationAccount: destination.number, balanceAfter: sourceTransaction.balanceAfter });
+    destinationTransaction.receipt = receiptData({ id, operation: "third-party-transfer", date, account: destination, amount, sourceAccount: source.number, destinationAccount: destination.number, balanceAfter: destinationTransaction.balanceAfter });
     source.balance = sourceTransaction.balanceAfter;
     destination.balance = destinationTransaction.balanceAfter;
     database.transactions.push(sourceTransaction, destinationTransaction);
