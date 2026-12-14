@@ -38,6 +38,9 @@ async function bodyOf(request) {
 async function handleApi(request, response, url) {
   const database = await readDatabase();
   const resource = url.pathname.split("/").filter(Boolean)[0];
+  if (request.method === "GET" && resource === "users") {
+    return send(response, 200, database.users.map(({ password, ...user }) => user));
+  }
   if (request.method === "GET" && resource === "accounts") {
     const userId = url.searchParams.get("userId");
     const number = url.searchParams.get("number");
@@ -173,7 +176,7 @@ createServer(async (request, response) => {
   if (request.method === "OPTIONS") return send(response, 204, undefined, { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
   try {
     const url = new URL(request.url, `http://${request.headers.host}`);
-    if (["accounts", "transactions", "deposits", "withdrawals", "transfers", "third-party-transfers"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
+    if (["users", "accounts", "transactions", "deposits", "withdrawals", "transfers", "third-party-transfers"].some((path) => url.pathname.startsWith(`/${path}`))) return await handleApi(request, response, url);
     return await serveStatic(response, url.pathname);
   } catch (error) {
     console.error(error);

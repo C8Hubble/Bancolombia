@@ -1,4 +1,5 @@
 import {
+  getUsers,
   getAccountsByUser,
   getAccountByNumber,
   createDeposit,
@@ -8,8 +9,11 @@ import {
 } from "./api.js";
 
 // Valor de demostración mientras perfil.js todavía no entrega la sesión real.
-const sessionUserId =
+let sessionUserId =
   window.BANK_SESSION?.userId || localStorage.getItem("bankUserId") || "1";
+const userSelect = document.querySelector("#usuario-sesion");
+const profileName = document.querySelector("#perfil-nombre");
+const profileAvatar = document.querySelector("#perfil-avatar");
 const currency = new Intl.NumberFormat("es-CO", {
   style: "currency",
   currency: "COP",
@@ -45,6 +49,20 @@ let operationType = [
   : null;
 let accounts = [];
 let destinationAccount = null;
+
+function userInitials(name) {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function updateProfile(user) {
+  profileName.textContent = user.name;
+  profileAvatar.textContent = userInitials(user.name);
+}
 
 const persistentAlert = (title, text, icon) =>
   Swal.fire({
@@ -223,6 +241,36 @@ async function loadAccounts(showError = true) {
       );
   }
 }
+
+async function loadUsers() {
+  try {
+    const users = await getUsers();
+    const selectedUser = users.find((user) => String(user.id) === String(sessionUserId)) || users[0];
+    sessionUserId = String(selectedUser.id);
+    userSelect.innerHTML = users
+      .map((user) => `<option value="${user.id}">${user.name}</option>`)
+      .join("");
+    userSelect.value = sessionUserId;
+    updateProfile(selectedUser);
+    await loadAccounts();
+  } catch (error) {
+    userSelect.innerHTML = '<option value="">No se pudieron cargar los usuarios</option>';
+    await persistentAlert(
+      "Error de conexión",
+      "Inicia el backend con npm run dev para cargar los usuarios.",
+      "error",
+    );
+  }
+}
+
+userSelect.addEventListener("change", async () => {
+  sessionUserId = userSelect.value;
+  localStorage.setItem("bankUserId", sessionUserId);
+  destinationAccount = null;
+  const user = await getUsers().then((users) => users.find((item) => String(item.id) === sessionUserId));
+  if (user) updateProfile(user);
+  await loadAccounts();
+});
 
 document.querySelectorAll("[data-monto]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -435,7 +483,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-loadAccounts();
+loadUsers();
 if (operationType) applyOperation(operationType);
 
 // Permite que las cuentas creadas desde el módulo de cuentas aparezcan aquí sin recargar la página.

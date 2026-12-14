@@ -43,10 +43,16 @@ body > .row {
 }
 
 .portal-icon {
-  border-radius: 9px;
+  border-radius: 50%;
+  overflow: hidden;
   background: var(--bancolombia-negro);
-  color: var(--bancolombia-amarillo);
-  font-size: 17px;
+}
+
+.portal-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .avatar { background: var(--bancolombia-amarillo); font-weight: 800; }

@@ -1,5 +1,11 @@
 import { API_URL } from "./config.js";
 
+export async function getUsers() {
+    const res = await fetch(`${API_URL}/users`);
+    if (!res.ok) throw new Error("No se pudieron cargar los usuarios");
+    return res.json();
+}
+
 export async function getAccountsByUser(userId) {
     const query = userId ? `?userId=${encodeURIComponent(userId)}` : "";
     const res = await fetch(`${API_URL}/accounts${query}`);
