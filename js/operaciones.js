@@ -8,12 +8,26 @@ import {
   createOwnTransfer,
 } from "./api.js";
 
-// Valor de demostración mientras perfil.js todavía no entrega la sesión real.
-let sessionUserId =
-  window.BANK_SESSION?.userId || localStorage.getItem("bankUserId") || "1";
-const userSelect = document.querySelector("#usuario-sesion");
+function readSessionUserId() {
+  if (window.BANK_SESSION?.userId) return String(window.BANK_SESSION.userId);
+
+  try {
+    const storedSession = JSON.parse(localStorage.getItem("bankSession") || "null");
+    if (storedSession?.userId || storedSession?.id) {
+      return String(storedSession.userId || storedSession.id);
+    }
+  } catch {
+    localStorage.removeItem("bankSession");
+  }
+
+  // Compatibilidad temporal con la prueba manual desde DevTools.
+  return localStorage.getItem("bankUserId") || "1";
+}
+
+let sessionUserId = readSessionUserId();
 const profileName = document.querySelector("#perfil-nombre");
 const profileAvatar = document.querySelector("#perfil-avatar");
+const greeting = document.querySelector("#saludo-usuario");
 const currency = new Intl.NumberFormat("es-CO", {
   style: "currency",
   currency: "COP",
@@ -62,6 +76,7 @@ function userInitials(name) {
 function updateProfile(user) {
   profileName.textContent = user.name;
   profileAvatar.textContent = userInitials(user.name);
+  greeting.textContent = `Hola, ${user.name.split(" ")[0]}`;
 }
 
 const persistentAlert = (title, text, icon) =>
@@ -245,16 +260,11 @@ async function loadAccounts(showError = true) {
 async function loadUsers() {
   try {
     const users = await getUsers();
-    const selectedUser = users.find((user) => String(user.id) === String(sessionUserId)) || users[0];
-    sessionUserId = String(selectedUser.id);
-    userSelect.innerHTML = users
-      .map((user) => `<option value="${user.id}">${user.name}</option>`)
-      .join("");
-    userSelect.value = sessionUserId;
+    const selectedUser = users.find((user) => String(user.id) === String(sessionUserId));
+    if (!selectedUser) throw new Error("La sesión no tiene un usuario válido");
     updateProfile(selectedUser);
     await loadAccounts();
   } catch (error) {
-    userSelect.innerHTML = '<option value="">No se pudieron cargar los usuarios</option>';
     await persistentAlert(
       "Error de conexión",
       "Inicia el backend con npm run dev para cargar los usuarios.",
@@ -262,15 +272,6 @@ async function loadUsers() {
     );
   }
 }
-
-userSelect.addEventListener("change", async () => {
-  sessionUserId = userSelect.value;
-  localStorage.setItem("bankUserId", sessionUserId);
-  destinationAccount = null;
-  const user = await getUsers().then((users) => users.find((item) => String(item.id) === sessionUserId));
-  if (user) updateProfile(user);
-  await loadAccounts();
-});
 
 document.querySelectorAll("[data-monto]").forEach((button) =>
   button.addEventListener("click", () => {
