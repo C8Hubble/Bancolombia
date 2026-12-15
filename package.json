@@ -1,8 +1,28 @@
 {
+<<<<<<< HEAD
   "name": "mi-json-server",
   "version": "1.0.0",
   "scripts": {
     "start": "json-server db.json --host 0.0.0.0 --port ${PORT:-3000}"
+=======
+  "name": "bancolombia",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/C8Hubble/Bancolombia#readme",
+  "bugs": {
+    "url": "https://github.com/C8Hubble/Bancolombia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/C8Hubble/Bancolombia.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+>>>>>>> befbe6949e5f3a4c97210861650b8dce046f6475
   },
   "dependencies": {
     "json-server": "^1.0.0-beta.15"

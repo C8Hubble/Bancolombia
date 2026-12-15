@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis cuentas | Sucursal Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/mis-cuentas.css">
+</head>
+
+<body>
+  <div class="app row g-0">
+    <aside class="sidebar col-md-auto d-flex flex-column gap-3 p-3">
+      <a class="sidebar-brand d-flex align-items-center gap-2" href="../index.html"
+        aria-label="Sucursal Virtual, inicio">
+        <span class="portal-icon" aria-hidden="true"><img class="portal-logo" src="../img/LogoBancolombia.png"
+            alt=""></span>
+        <span>
+          <span class="fw-bold d-block">Sucursal Virtual</span>
+          <span class="text-secondary small d-block">Banca Personas</span>
+        </span>
+      </a>
+
+      <section class="profile customer d-flex align-items-center gap-2 rounded-3 p-2" aria-labelledby="customer-name">
+        <h2 class="visually-hidden">Cliente</h2>
+        <span id="customer-avatar" class="avatar rounded-circle" aria-hidden="true">··</span>
+        <span>
+          <span id="customer-name" class="fw-bold d-block">Cliente</span>
+          <span class="text-secondary small d-block">Cliente Preferencial</span>
+        </span>
+      </section>
+
+      <nav aria-label="Menú principal">
+        <ul class="nav flex-wrap flex-md-column gap-1">
+          <li><a id="nav-inicio" class="nav-link" href="../dashboard.html"><i class="bi bi-house"
+                aria-hidden="true"></i>Inicio</a></li>
+          <li><a id="nav-cuentas" class="nav-link active" href="mis-cuentas.html" aria-current="page"><i
+                class="bi bi-wallet2" aria-hidden="true"></i>Mis cuentas</a></li>
+          <li><a id="nav-operaciones" class="nav-link" href="operaciones.html"><i class="bi bi-arrow-left-right"
+                aria-hidden="true"></i>Operaciones</a></li>
+          <li><a id="nav-historial" class="nav-link" href="historial.html"><i class="bi bi-clock-history"
+                aria-hidden="true"></i>Historial</a></li>
+          <li><a id="nav-perfil" class="nav-link" href="mi-perfil.html"><i class="bi bi-person"
+                aria-hidden="true"></i>Mi perfil</a></li>
+        </ul>
+      </nav>
+
+      <footer class="sidebar-footer mt-md-auto pt-3 border-top">
+        <button id="cerrar-sesion" class="btn btn-sm btn-outline-dark rounded-pill w-100" type="button"><i
+            class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Cerrar sesión</button>
+      </footer>
+    </aside>
+
+    <div class="content col">
+      <header class="topbar">
+        <div>
+          <p class="greeting" id="greeting">Hola</p>
+          <p class="date"><time id="current-date"></time></p>
+        </div>
+      </header>
+
+      <main>
+        <section aria-labelledby="page-title">
+          <header class="page-heading">
+            <div>
+              <h1 id="page-title">Mis cuentas</h1>
+              <p>Selecciona una cuenta para ver sus datos completos y configurar controles de seguridad.</p>
+            </div>
+            <button class="button" id="open-account-button" type="button" aria-haspopup="dialog" disabled><span
+                aria-hidden="true">＋</span> Abrir nueva cuenta</button>
+          </header>
+
+          <fieldset class="account-selection">
+            <legend class="visually-hidden">Selecciona una cuenta</legend>
+            <p class="accounts-status" id="accounts-status" role="status">Cargando tus cuentas…</p>
+            <ul class="account-list" id="account-list" aria-label="Mis cuentas" aria-busy="true"></ul>
+          </fieldset>
+
+          <template id="account-card-template">
+            <li>
+              <article class="account-card">
+                <input class="account-radio" type="radio" name="selected-account">
+                <header class="account-labels">
+                  <h2 class="account-title visually-hidden"></h2><span class="tag account-type"></span><span
+                    class="tag account-status"></span>
+                </header>
+                <p class="account-number"></p>
+                <p class="account-balance"></p>
+              </article>
+            </li>
+          </template>
+        </section>
+
+        <section class="details" aria-label="Detalle y seguridad de la cuenta">
+          <article class="panel account-detail">
+            <header class="panel-heading">
+              <h2 id="detail-account-title">Selecciona una cuenta</h2><span class="tag account-status"
+                id="detail-account-status"></span>
+            </header>
+            <p class="full-number"><span id="detail-account-number">—</span> <button class="copy-label"
+                id="copy-account-number" type="button" disabled><i class="bi bi-copy" id="copy-icon"
+                  aria-hidden="true"></i> <span id="copy-text">Copiar</span></button><span class="visually-hidden"
+                id="copy-feedback" role="status"></span></p>
+            <p class="balance-caption">Saldo disponible</p>
+            <p class="main-balance" id="detail-account-balance">—</p>
+            <dl class="account-info">
+              <div>
+                <dt>Saldo en bolsillos</dt>
+                <dd id="detail-pockets">—</dd>
+              </div>
+              <div>
+                <dt>Rendimiento anual</dt>
+                <dd id="detail-yield">—</dd>
+              </div>
+              <div>
+                <dt>Fecha de apertura</dt>
+                <dd id="detail-opened">—</dd>
+              </div>
+              <div>
+                <dt>Exención 4x1000</dt>
+                <dd id="detail-exemption">—</dd>
+              </div>
+            </dl>
+            <footer class="actions">
+              <a class="button" id="transfer-link" aria-disabled="true"><span aria-hidden="true">↔</span> Transferir
+                desde esta cuenta</a>
+              <button class="button secondary" id="download-certificate" type="button" disabled><span
+                  aria-hidden="true">▤</span> Certificado bancario</button>
+            </footer>
+          </article>
+
+          <section class="panel security" aria-labelledby="security-title">
+            <header class="security-heading">
+              <h2 id="security-title">Gestión y seguridad</h2>
+              <p>Ajusta los canales habilitados y el tope diario.</p>
+            </header>
+            <ul class="security-options">
+              <li><span><strong id="contactless-label">Pagos sin contacto y QR</strong><small
+                    id="contactless-hint">Lectura NFC y transferencias QR</small></span><input class="switch"
+                  type="checkbox" role="switch" data-preference="contactless" disabled
+                  aria-labelledby="contactless-label" aria-describedby="contactless-hint"></li>
+              <li><span><strong id="alerts-label">Alertas de movimientos</strong><small id="alerts-hint">Notificación
+                    inmediata por SMS y correo</small></span><input class="switch" type="checkbox" role="switch"
+                  data-preference="alerts" disabled aria-labelledby="alerts-label" aria-describedby="alerts-hint">
+              </li>
+            </ul>
+            <section class="daily-limit" aria-labelledby="daily-limit-title">
+              <p><strong id="daily-limit-title">Tope diario</strong><strong id="daily-limit-value">—</strong></p>
+              <ul class="limit-options">
+                <li><button type="button" data-limit="2000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 2 millones">$ 2M</button></li>
+                <li><button type="button" data-limit="5000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 5 millones">$ 5M</button></li>
+                <li><button type="button" data-limit="10000000" aria-pressed="false" disabled
+                    aria-label="Tope diario de 10 millones">$ 10M</button></li>
+              </ul>
+            </section>
+            <div class="account-controls">
+              <p class="security-feedback" id="security-feedback" role="status"></p>
+              <button class="freeze" id="freeze-account" type="button" disabled><span aria-hidden="true">❄</span>
+                <span id="freeze-label">Congelar cuenta temporalmente</span></button>
+              <button class="delete-account" id="delete-account" type="button" disabled
+                aria-describedby="delete-account-hint"><i class="bi bi-trash3" aria-hidden="true"></i> Eliminar cuenta
+                definitivamente</button>
+              <small class="delete-hint" id="delete-account-hint" hidden>Para eliminarla, el saldo y los bolsillos deben
+                estar en $ 0.</small>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel movements" aria-labelledby="movements-title">
+          <header class="movements-heading">
+            <h2 id="movements-title">Últimos 3 movimientos</h2>
+            <p class="movements-account" id="movements-account"></p>
+          </header>
+          <p class="movements-status" id="movements-status" role="status">Selecciona una cuenta para ver sus
+            movimientos.</p>
+          <ul class="movement-list" id="movement-list" aria-labelledby="movements-title"></ul>
+          <footer class="movement-footer">
+            <a class="button secondary" href="historial.html">Ver todo el historial <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </footer>
+        </section>
+
+        <template id="movement-template">
+          <li class="movement">
+            <span class="movement-icon" aria-hidden="true"><i class="bi"></i></span>
+            <span class="movement-text">
+              <span class="movement-title"></span>
+              <time class="movement-date"></time>
+            </span>
+            <span class="movement-amount"></span>
+          </li>
+        </template>
+      </main>
+    </div>
+  </div>
+  <dialog class="account-dialog" id="open-account-dialog" aria-labelledby="open-account-title">
+    <header class="account-dialog-header">
+      <h2 id="open-account-title">Abrir nueva cuenta</h2>
+      <button class="account-dialog-close" type="button" data-close-dialog aria-label="Cerrar">✕</button>
+    </header>
+
+    <form class="account-dialog-step" id="open-account-form" data-step="form" novalidate>
+      <p class="account-dialog-intro">Elige el tipo de cuenta que quieres abrir. El número de cuenta se asigna
+        automáticamente.</p>
+      <p class="account-dialog-holder">Titular: <strong id="open-account-holder"></strong></p>
+      <fieldset class="account-type-options" aria-describedby="account-type-error">
+        <legend>Tipo de cuenta</legend>
+        <label class="account-type-option">
+          <input type="radio" name="account-type" value="savings" required>
+          <span><strong>Cuenta de Ahorros</strong><small>Para ahorrar y generar rendimientos.</small></span>
+        </label>
+        <label class="account-type-option">
+          <input type="radio" name="account-type" value="checking">
+          <span><strong>Cuenta Corriente</strong><small>Para pagos y movimientos del día a día.</small></span>
+        </label>
+      </fieldset>
+      <p class="account-dialog-error" id="account-type-error" hidden>Selecciona el tipo de cuenta.</p>
+
+      <label class="account-dialog-field" for="account-alias">Nombre para identificarla <span>(opcional)</span></label>
+      <input class="form-control" id="account-alias" name="alias" type="text" maxlength="30" autocomplete="off"
+        aria-describedby="account-alias-hint account-alias-error">
+      <small class="account-dialog-hint" id="account-alias-hint">Hasta 30 caracteres: letras, números y
+        espacios.</small>
+      <p class="account-dialog-error" id="account-alias-error" hidden></p>
+
+      <footer class="account-dialog-actions">
+        <button class="button secondary" type="button" data-close-dialog>Cancelar</button>
+        <button class="button" type="submit">Continuar</button>
+      </footer>
+    </form>
+
+    <section class="account-dialog-step" data-step="confirm" hidden aria-labelledby="open-account-confirm-title">
+      <h3 id="open-account-confirm-title" tabindex="-1">Confirma la apertura</h3>
+      <p class="account-dialog-intro">Revisa los datos antes de abrir la cuenta.</p>
+      <dl class="account-dialog-summary">
+        <div>
+          <dt>Titular</dt>
+          <dd id="confirm-holder"></dd>
+        </div>
+        <div>
+          <dt>Tipo de cuenta</dt>
+          <dd id="confirm-type"></dd>
+        </div>
+        <div>
+          <dt>Nombre</dt>
+          <dd id="confirm-alias"></dd>
+        </div>
+        <div>
+          <dt>Número de cuenta</dt>
+          <dd>Se asigna automáticamente</dd>
+        </div>
+      </dl>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="open-account-back" type="button">Volver</button>
+        <button class="button" id="open-account-confirm" type="button">Confirmar y abrir cuenta</button>
+      </footer>
+    </section>
+
+    <section class="account-dialog-step account-dialog-result" data-step="result" hidden
+      aria-labelledby="open-account-result-title">
+      <p class="account-dialog-result-icon" id="open-account-result-icon" aria-hidden="true"></p>
+      <h3 id="open-account-result-title" tabindex="-1"></h3>
+      <p id="open-account-result-message"></p>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="open-account-retry" type="button" hidden>Reintentar</button>
+        <button class="button" type="button" data-close-dialog>Cerrar</button>
+      </footer>
+    </section>
+  </dialog>
+
+  <dialog class="account-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title"
+    aria-describedby="confirm-dialog-message">
+    <div class="account-dialog-step">
+      <p class="account-dialog-result-icon confirm-dialog-icon" id="confirm-dialog-icon" aria-hidden="true"></p>
+      <h2 id="confirm-dialog-title"></h2>
+      <p class="account-dialog-intro" id="confirm-dialog-message"></p>
+      <p class="account-dialog-error" id="confirm-dialog-error" role="alert" hidden></p>
+      <footer class="account-dialog-actions">
+        <button class="button secondary" id="confirm-dialog-cancel" type="button">Cancelar</button>
+        <button class="button" id="confirm-dialog-accept" type="button"></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <section class="certificate" id="certificate" hidden aria-labelledby="certificate-title">
+    <article class="certificate-paper">
+      <header class="certificate-header">
+        <p>Sucursal Virtual · Banca Personas</p>
+        <h1 id="certificate-title">Certificado de cuenta</h1>
+      </header>
+      <p class="certificate-date">Fecha de emisión: <time id="certificate-date"></time></p>
+      <dl class="certificate-data">
+        <div>
+          <dt>Titular</dt>
+          <dd id="certificate-name"></dd>
+        </div>
+        <div>
+          <dt>Tipo de cuenta</dt>
+          <dd id="certificate-type"></dd>
+        </div>
+        <div>
+          <dt>Número de cuenta</dt>
+          <dd id="certificate-number"></dd>
+        </div>
+        <div>
+          <dt>Saldo disponible</dt>
+          <dd id="certificate-balance"></dd>
+        </div>
+      </dl>
+      <footer class="certificate-note">
+        <p>Documento de demostración académica. No es un certificado bancario oficial.</p>
+        <p>Los datos son ficticios y se usan únicamente para este prototipo.</p>
+      </footer>
+    </article>
+  </section>
+  <script type="module" src="../js/certificado.js"></script>
+  <script type="module" src="../js/seguridad.js"></script>
+  <script type="module" src="../js/movimientos.js"></script>
+  <script type="module" src="../js/abrir-cuenta.js"></script>
+  <script type="module" src="../js/cuentas.js"></script>
+</body>
+
+</html>
