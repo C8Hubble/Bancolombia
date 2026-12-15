@@ -1,0 +1,1608 @@
+/* Identidad visual */
+:root {
+    --bancolombia-negro: #2C2A29;
+    --bancolombia-blanco: #FFFFFF;
+    --bancolombia-amarillo: #FDDA24;
+    --bancolombia-gris: #ABA59D;
+    --font-principal: 'Nunito Sans', 'Open Sans', sans-serif;
+    --font-editorial: 'Lora', serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-principal);
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.page-width {
+    width: min(1160px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.section-pad {
+    padding: 104px 0;
+}
+
+.prototype-note {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 16px;
+    background: #211f1e;
+    color: #e7e3dc;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-align: center;
+}
+
+.prototype-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bancolombia-amarillo);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(44, 42, 41, .08);
+}
+
+.nav-shell {
+    width: min(1320px, calc(100% - 48px));
+    min-height: 82px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bancolombia-negro);
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1.1px;
+}
+
+.brand-mark {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transform: skew(-22deg);
+}
+
+.brand-mark span {
+    display: block;
+    width: 6px;
+    border-radius: 5px;
+    background: var(--bancolombia-negro);
+}
+
+.brand-mark span:nth-child(1) {
+    height: 15px;
+}
+
+.brand-mark span:nth-child(2) {
+    height: 23px;
+}
+
+.brand-mark span:nth-child(3) {
+    height: 18px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links>a {
+    color: #5f5b56;
+    font-size: 12px;
+    font-weight: 800;
+    transition: color .2s;
+    white-space: nowrap;
+}
+
+.nav-links>a:hover {
+    color: #9b7900;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    padding: 9px;
+    color: var(--bancolombia-negro);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 900;
+    transition: transform .2s, background .2s, box-shadow .2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(0, 0, 0, .12);
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-small {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 11px;
+}
+
+.btn-yellow {
+    color: var(--bancolombia-negro);
+    background: var(--bancolombia-amarillo);
+}
+
+.btn-yellow:hover {
+    background: #ffe65d;
+}
+
+.btn-outline {
+    color: var(--bancolombia-negro);
+    border-color: #d8d4cc;
+    background: white;
+}
+
+.btn-dark {
+    color: white;
+    background: var(--bancolombia-negro);
+}
+
+.btn-glass {
+    color: white;
+    border-color: rgba(255, 255, 255, .45);
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(8px);
+}
+
+.hero {
+    position: relative;
+    min-height: 670px;
+    display: flex;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    background-color: #292725;
+    background-image: url('../img/fondo_login.png'), linear-gradient(115deg, #242220 0%, #45413c 52%, #77716a 100%);
+    background-size: cover;
+    background-position: center 48%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(24, 23, 22, .94) 0%, rgba(31, 29, 27, .82) 43%, rgba(31, 29, 27, .18) 100%), linear-gradient(0deg, rgba(25, 24, 23, .35), transparent 55%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 100px 0 120px;
+}
+
+.hero-copy {
+    max-width: 690px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #817a70;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.eyebrow-light {
+    color: #e5e0d6;
+}
+
+.eyebrow-line {
+    width: 27px;
+    height: 2px;
+    background: var(--bancolombia-amarillo);
+    display: inline-block;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.hero h1 {
+    margin: 25px 0 22px;
+    font-size: clamp(43px, 5.3vw, 70px);
+    line-height: 1.08;
+    letter-spacing: -2.8px;
+    font-weight: 900;
+}
+
+h1 em,
+h2 em,
+h3 em {
+    color: var(--bancolombia-amarillo);
+    font-family: var(--font-editorial);
+    font-weight: 500;
+}
+
+.hero-copy>p {
+    max-width: 560px;
+    color: #e1ddd6;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.hero-footnote {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 36px;
+    color: #c7c1b7;
+    font-size: 11px;
+}
+
+.hero-footnote svg {
+    width: 16px;
+    color: var(--bancolombia-amarillo);
+}
+
+.hero-side-card {
+    width: 235px;
+    padding: 24px;
+    margin-top: 180px;
+    background: rgba(255, 255, 255, .11);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(14px);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
+}
+
+.hero-card-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--bancolombia-amarillo);
+    color: #292725;
+    border-radius: 50%;
+    margin-bottom: 25px;
+}
+
+.hero-side-card span {
+    display: block;
+    color: #d9d3c9;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.hero-side-card strong {
+    display: block;
+    margin: 9px 0 24px;
+    font-family: var(--font-editorial);
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.hero-side-card a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--bancolombia-amarillo);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.hero-side-card a svg {
+    width: 14px;
+}
+
+.scroll-cue {
+    position: absolute;
+    z-index: 2;
+    bottom: 27px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d6d1c8;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    white-space: nowrap;
+}
+
+.scroll-cue span {
+    width: 25px;
+    height: 1px;
+    background: var(--bancolombia-amarillo);
+}
+
+.section-heading {
+    margin-bottom: 48px;
+}
+
+.section-heading h2,
+.faq-intro h2,
+.contact-copy h2,
+.attention-copy h2,
+.security-intro h2 {
+    margin: 17px 0 0;
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.14;
+    letter-spacing: -1.8px;
+    font-weight: 900;
+}
+
+.section-heading h2 em,
+.faq-intro h2 em,
+.contact-copy h2 em {
+    color: #b58e00;
+}
+
+.heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.heading-row>p {
+    max-width: 360px;
+    margin-bottom: 5px;
+    color: #77716a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.quick-section {
+    background: #fff;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.quick-card {
+    min-height: 220px;
+    padding: 24px 19px;
+    border: 1px solid #ece9e3;
+    border-radius: 7px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.quick-card:hover {
+    transform: translateY(-6px);
+    border-color: #e4ca50;
+    box-shadow: 0 15px 35px rgba(44, 42, 41, .08);
+}
+
+.icon-box {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #fff6c7;
+    color: #4b421e;
+}
+
+.icon-box svg {
+    width: 21px;
+    height: 21px;
+}
+
+.quick-card h3 {
+    margin: 22px 0 7px;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.quick-card p {
+    min-height: 42px;
+    margin-bottom: 17px;
+    color: #817b73;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #8c6e00;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.text-link svg {
+    width: 14px;
+}
+
+.demo-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0 0;
+    color: #8b857d;
+    font-size: 11px;
+}
+
+.demo-disclaimer svg {
+    width: 15px;
+}
+
+.accounts-section {
+    background: #f7f6f3;
+}
+
+.centered {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+}
+
+.centered .eyebrow {
+    justify-content: center;
+}
+
+.centered h2 {
+    font-size: clamp(34px, 4vw, 48px);
+}
+
+.centered>p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: #77716a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    max-width: 940px;
+    margin: auto;
+}
+
+.account-card {
+    padding: 38px 40px 36px;
+    border-radius: 9px;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .12);
+}
+
+.account-light {
+    background: white;
+    border: 1px solid #eae7e0;
+}
+
+.account-dark {
+    color: white;
+    background: #302e2b;
+}
+
+.account-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.account-tag {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #8a837a;
+    text-align: right;
+}
+
+.account-dark .account-tag {
+    color: #c4beb5;
+}
+
+.account-card h3 {
+    margin: 27px 0 12px;
+    font-size: 35px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    font-weight: 900;
+}
+
+.account-light h3 em {
+    color: #9b7900;
+}
+
+.account-card>p {
+    max-width: 350px;
+    color: #827c73;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.account-dark>p {
+    color: #c6c0b7;
+}
+
+.feature-list {
+    display: grid;
+    gap: 13px;
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 31px;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #6f6a63;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.account-dark .feature-list li {
+    color: #ddd8d0;
+}
+
+.feature-list svg {
+    width: 15px;
+    min-width: 15px;
+    color: #a68709;
+}
+
+.account-dark .feature-list svg {
+    color: var(--bancolombia-amarillo);
+}
+
+.account-card .btn {
+    width: 100%;
+}
+
+.terms-note {
+    max-width: 940px;
+    margin: 20px auto 0;
+    color: #8b857d;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.services-section {
+    background: white;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.service-card {
+    position: relative;
+    min-height: 235px;
+    padding: 25px 26px;
+    border: 1px solid #ece9e3;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(44, 42, 41, .08);
+}
+
+.service-featured {
+    background: #f7f6f3;
+}
+
+.service-number {
+    color: #a49d92;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .13em;
+}
+
+.service-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin: 22px 0 15px;
+    background: #fff2a7;
+    border-radius: 6px;
+}
+
+.service-icon svg {
+    width: 20px;
+}
+
+.service-card h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.service-card p {
+    max-width: 280px;
+    margin: 0;
+    color: #827c73;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.service-card>a {
+    position: absolute;
+    right: 23px;
+    bottom: 22px;
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ddd8ce;
+    border-radius: 50%;
+    color: #7b6200;
+}
+
+.service-card>a svg {
+    width: 15px;
+}
+
+.security-section {
+    background: #292725;
+    color: white;
+}
+
+.security-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.security-intro h2 {
+    max-width: 430px;
+    margin: 22px 0;
+    font-size: clamp(35px, 4vw, 48px);
+}
+
+.security-intro>p {
+    max-width: 360px;
+    color: #c4beb5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.security-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 13px 17px;
+    border: 1px solid #5a554e;
+    border-radius: 5px;
+    color: #e4dfd6;
+    font-size: 10px;
+    line-height: 1.5;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.security-stamp svg {
+    width: 24px;
+    color: var(--bancolombia-amarillo);
+}
+
+.security-list {
+    border-top: 1px solid #514d47;
+}
+
+.security-item {
+    display: grid;
+    grid-template-columns: 35px 1fr 25px;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #514d47;
+}
+
+.security-item>span {
+    color: var(--bancolombia-amarillo);
+    font-family: var(--font-editorial);
+    font-size: 14px;
+}
+
+.security-item h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.security-item p {
+    margin: 0;
+    color: #bcb6ad;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.security-item>svg {
+    width: 19px;
+    color: #d9d3c9;
+}
+
+.faq-section {
+    background: #f7f6f3;
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.faq-intro {
+    position: sticky;
+    top: 125px;
+}
+
+.faq-intro h2 {
+    max-width: 360px;
+}
+
+.faq-intro>p {
+    max-width: 330px;
+    margin: 18px 0 25px;
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.faq-list {
+    border-top: 1px solid #dedad2;
+}
+
+.faq-item {
+    border-bottom: 1px solid #dedad2;
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 0;
+    color: #302e2b;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary svg {
+    width: 17px;
+    min-width: 17px;
+    color: #8b6c00;
+    transition: transform .2s;
+}
+
+.faq-item[open] summary svg {
+    transform: rotate(45deg);
+}
+
+.faq-item>p {
+    max-width: 650px;
+    margin: -4px 30px 22px 0;
+    color: #77716a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.attention-section {
+    background: white;
+    padding-bottom: 75px;
+}
+
+.attention-panel {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+    padding: 55px;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(120deg, #302e2b, #45413b);
+}
+
+.attention-copy h2 {
+    margin: 18px 0;
+    font-size: 43px;
+}
+
+.attention-copy>p {
+    max-width: 300px;
+    color: #c9c3ba;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.channel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.channel-card {
+    min-height: 140px;
+    padding: 22px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 6px;
+}
+
+.channel-card>svg {
+    width: 22px;
+    color: var(--bancolombia-amarillo);
+    margin-bottom: 17px;
+}
+
+.channel-card h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.channel-card p {
+    margin: 0;
+    color: #c4beb5;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.location-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    color: #888178;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.location-note svg {
+    width: 15px;
+    min-width: 15px;
+}
+
+.contact-section {
+    background: #f7f6f3;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.contact-copy h2 {
+    margin-bottom: 18px;
+}
+
+.contact-copy>p {
+    max-width: 360px;
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-detail {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 27px;
+    max-width: 370px;
+}
+
+.contact-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #fff0a2;
+    border-radius: 5px;
+}
+
+.contact-icon svg {
+    width: 18px;
+}
+
+.contact-detail strong {
+    font-size: 12px;
+}
+
+.contact-detail p {
+    margin: 4px 0 0;
+    color: #827c73;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.contact-form {
+    padding: 34px;
+    background: white;
+    border: 1px solid #ebe8e1;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(44, 42, 41, .04);
+}
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.form-heading h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.form-heading span {
+    color: #918a81;
+    font-size: 10px;
+}
+
+.contact-form label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #e4e0d8;
+    border-radius: 4px;
+    outline: none;
+    color: #302e2b;
+    background: white;
+    font-size: 12px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #b6961b;
+    box-shadow: 0 0 0 3px rgba(253, 218, 36, .2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.form-warning {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    margin: 15px 0;
+    color: #827c73;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.form-warning svg {
+    width: 14px;
+    min-width: 14px;
+}
+
+.form-submit {
+    width: 100%;
+}
+
+.form-feedback {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.form-feedback.success {
+    color: #247447;
+}
+
+.form-feedback.error {
+    color: #b33c30;
+}
+
+.site-footer {
+    padding: 65px 0 22px;
+    background: #242220;
+    color: white;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 48px;
+}
+
+.brand-footer {
+    color: white;
+}
+
+.brand-footer .brand-mark span {
+    background: var(--bancolombia-amarillo);
+}
+
+.footer-brand-col>p {
+    max-width: 240px;
+    margin: 19px 0 15px;
+    color: #bcb6ad;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer-prototype {
+    color: #e0c64b;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-col h3 {
+    margin: 4px 0 7px;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.footer-col>a {
+    color: #bcb6ad;
+    font-size: 10px;
+    transition: color .2s;
+}
+
+.footer-col>a:hover {
+    color: var(--bancolombia-amarillo);
+}
+
+.social-links {
+    display: flex;
+    gap: 8px;
+    margin-top: 7px;
+}
+
+.social-links a {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #514d47;
+    border-radius: 50%;
+    color: #e8e3da;
+    transition: background .2s, color .2s;
+}
+
+.social-links a:hover {
+    background: var(--bancolombia-amarillo);
+    color: #242220;
+}
+
+.social-links svg {
+    width: 14px;
+    height: 14px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #49453f;
+    color: #8f8980;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bancolombia-amarillo);
+    color: #292725;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all .25s;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top svg {
+    width: 18px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width:1100px) {
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links>a {
+        font-size: 11px;
+    }
+
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .security-layout,
+    .faq-layout,
+    .contact-layout {
+        gap: 55px;
+    }
+}
+
+@media (max-width:850px) {
+    .nav-shell {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .menu-toggle svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 24px 22px;
+        background: white;
+        border-bottom: 1px solid #e9e5dd;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, .08);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links>a {
+        padding: 13px 0;
+        border-bottom: 1px solid #f0ede8;
+        font-size: 13px;
+    }
+
+    .nav-actions {
+        margin: 15px 0 0;
+    }
+
+    .nav-actions .btn {
+        flex: 1;
+    }
+
+    .hero {
+        min-height: 650px;
+        background-position: 58% center;
+    }
+
+    .hero-content {
+        padding: 90px 0 110px;
+    }
+
+    .hero-side-card {
+        display: none;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg, rgba(24, 23, 22, .92), rgba(31, 29, 27, .63));
+    }
+
+    .account-grid {
+        max-width: 680px;
+    }
+
+    .account-card {
+        padding: 30px;
+    }
+
+    .security-layout,
+    .faq-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .security-intro h2 {
+        max-width: 600px;
+    }
+
+    .security-stamp {
+        margin-top: 15px;
+    }
+
+    .faq-intro {
+        position: static;
+    }
+
+    .faq-intro h2 {
+        max-width: 600px;
+    }
+
+    .attention-panel {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 40px;
+    }
+
+    .attention-copy h2 br {
+        display: none;
+    }
+
+    .footer-main {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1/-1;
+    }
+}
+
+@media (max-width:600px) {
+    .page-width {
+        width: min(100% - 36px, 500px);
+    }
+
+    .section-pad {
+        padding: 75px 0;
+    }
+
+    .prototype-note {
+        font-size: 9px;
+    }
+
+    .nav-shell {
+        width: calc(100% - 36px);
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .hero {
+        min-height: 650px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 75px 0 95px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 56px);
+        letter-spacing: -2px;
+    }
+
+    .hero-copy>p {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 330px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-footnote {
+        align-items: flex-start;
+        max-width: 290px;
+        line-height: 1.6;
+    }
+
+    .heading-row {
+        display: block;
+    }
+
+    .heading-row>p {
+        margin-top: 18px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .quick-card {
+        min-height: 205px;
+        padding: 19px 15px;
+    }
+
+    .quick-card h3 {
+        font-size: 14px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 27px 23px;
+    }
+
+    .account-card h3 {
+        font-size: 32px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .service-card {
+        min-height: 225px;
+        padding: 19px 16px;
+    }
+
+    .service-card p {
+        font-size: 10px;
+    }
+
+    .service-card h3 {
+        font-size: 14px;
+    }
+
+    .security-item {
+        grid-template-columns: 27px 1fr 20px;
+        gap: 10px;
+    }
+
+    .security-item p {
+        max-width: 270px;
+    }
+
+    .faq-item summary {
+        font-size: 12px;
+    }
+
+    .faq-item>p {
+        font-size: 11px;
+    }
+
+    .attention-panel {
+        padding: 28px 21px;
+    }
+
+    .attention-copy h2 {
+        font-size: 38px;
+    }
+
+    .channel-grid {
+        gap: 8px;
+    }
+
+    .channel-card {
+        padding: 16px 13px;
+        min-height: 135px;
+    }
+
+    .channel-card h3 {
+        font-size: 11px;
+    }
+
+    .contact-form {
+        padding: 24px 18px;
+    }
+
+    .form-heading h3 {
+        font-size: 16px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1/-1;
+    }
+
+    .footer-col h3 {
+        font-size: 11px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (max-width:370px) {
+
+    .quick-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-card {
+        min-height: auto;
+    }
+
+    .service-card {
+        min-height: 205px;
+    }
+}

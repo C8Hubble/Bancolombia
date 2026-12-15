@@ -1,38 +1,50 @@
 {
-    "users": [
-        {
-            "id": 1,
-            "name": "Laura Gómez",
-            "document": "1000000001",
-            "birthDate": "1998-05-14",
-            "email": "laura@correo.com",
-            "phone": "3000000000",
-            "password": "Demo1234*",
-            "role": "client",
-            "createdAt": "2026-01-10T10:00:00Z"
-        }
-    ],
-    "accounts": [
-        {
-            "id": 1,
-            "userId": 1,
-            "number": "4001234567",
-            "type": "savings",
-            "balance": 1500000,
-            "status": "active",
-            "createdAt": "2026-01-10T10:05:00Z"
-        }
-    ],
-    "transactions": [
-        {
-            "id": 1,
-            "accountId": 1,
-            "type": "deposit",
-            "amount": 500000,
-            "description": "Depósito inicial",
-            "targetAccount": null,
-            "balanceAfter": 1500000,
-            "date": "2026-01-10T10:10:00Z"
-        }
-    ]
+  "users": [
+    {
+      "id": "1",
+      "name": "Laura Gómez",
+      "document": "1000000001",
+      "birthDate": "1998-05-14",
+      "email": "laura@correo.com",
+      "phone": "3000000000",
+      "password": "1234",
+      "role": "client",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "name": "hola",
+      "document": "123456678",
+      "birthDate": "2003-07-21",
+      "email": "hola@gmail.com",
+      "phone": "1234567898",
+      "password": "1234",
+      "role": "client",
+      "createdAt": "2026-12-14T21:23:02.688Z",
+      "id": "d0F4SoP1DJo"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "number": "4001234567",
+      "type": "savings",
+      "balance": 1500000,
+      "status": "active",
+      "createdAt": "2026-01-10T10:05:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 500000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 1500000,
+      "date": "2026-01-10T10:10:00Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
