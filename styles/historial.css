@@ -1,0 +1,335 @@
+:root {
+    --bancolombia-negro: #2C2A29;
+    --bancolombia-blanco: #FFFFFF;
+    --bancolombia-amarillo: #FDDA24;
+    --bancolombia-gris: #ABA59D;
+
+    --font-principal: 'Nunito Sans', 'Open Sans', sans-serif;
+    --font-editorial: 'Lora', serif;
+}
+
+/* HISTORIAL DE MOVIMIENTOS */
+
+body {
+    font-family: var(--font-principal);
+    color: var(--bancolombia-negro);
+    background-color: #F7F7F6;
+}
+
+main {
+    min-width: 0;
+    flex: 1;
+    padding: 2rem;
+}
+
+/* Encabezado */
+
+main section:first-child {
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+main section:first-child h1 {
+    font-family: var(--font-principal);
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+main section:first-child p {
+    color: #77736E;
+    margin-bottom: 0;
+}
+
+/* Botón limpiar filtros */
+
+#btn-limpiar-filtros {
+    background-color: var(--bancolombia-blanco);
+    color: var(--bancolombia-negro);
+    border: 1px solid #E8E6E3;
+    border-radius: 2rem;
+    padding: 0.7rem 1.25rem;
+    transition: 0.2s;
+}
+
+#btn-limpiar-filtros p {
+    margin: 0;
+}
+
+#btn-limpiar-filtros:hover {
+    background-color: var(--bancolombia-amarillo);
+    border-color: var(--bancolombia-amarillo);
+}
+
+/* Filtros */
+
+main section:nth-child(2) {
+    background-color: var(--bancolombia-blanco);
+    border: 1px solid #EAE8E5;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+main section:nth-child(2) .container {
+    max-width: 100%;
+    padding: 0;
+}
+
+main section:nth-child(2) h5 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+main section:nth-child(2) select,
+main section:nth-child(2) input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #E8E6E3;
+    border-radius: 0.75rem;
+    background-color: #FAFAF9;
+    color: var(--bancolombia-negro);
+}
+
+main section:nth-child(2) select:focus,
+main section:nth-child(2) input:focus {
+    outline: none;
+    border-color: var(--bancolombia-amarillo);
+    box-shadow: 0 0 0 0.15rem rgb(253 218 36 / 20%);
+}
+
+/* Tabla de movimientos */
+
+.tabla-historial {
+    width: 100%;
+    min-width: 60rem;
+    table-layout: fixed;
+    background-color: var(--bancolombia-blanco);
+    border: 1px solid #EAE8E5;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.tabla-historial th,
+.tabla-historial td {
+    padding: 1.1rem 1rem;
+    vertical-align: middle;
+}
+
+.tabla-historial thead th {
+    background-color: #FAFAF9;
+    color: #77736E;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #EAE8E5;
+}
+
+.tabla-historial tbody td {
+    color: #77736E;
+    border-bottom: 1px solid #ECEAE8;
+}
+
+.tabla-historial tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Ancho de columnas */
+
+.tabla-historial th:nth-child(1),
+.tabla-historial td:nth-child(1) {
+    width: 30%;
+}
+
+.tabla-historial th:nth-child(2),
+.tabla-historial td:nth-child(2) {
+    width: 19%;
+}
+
+.tabla-historial th:nth-child(3),
+.tabla-historial td:nth-child(3) {
+    width: 17%;
+}
+
+.tabla-historial th:nth-child(4),
+.tabla-historial td:nth-child(4) {
+    width: 19%;
+}
+
+.tabla-historial th:nth-child(5),
+.tabla-historial td:nth-child(5) {
+    width: 15%;
+}
+
+/* Descripción */
+
+.tabla-historial td:first-child span {
+    color: var(--bancolombia-negro);
+}
+
+/* Hover de filas */
+
+.tabla-historial tbody tr:hover td {
+    background-color: #FAFAF7;
+}
+
+/* Valores monetarios */
+
+.tabla-historial td:last-child {
+    white-space: nowrap;
+}
+
+/* Sidebar */
+
+.sidebar,
+.topbar {
+    background: var(--bancolombia-blanco);
+}
+
+.sidebar {
+    padding: 16px !important;
+    border-right: 1px solid #E7E5E2;
+    font-size: 12px;
+}
+
+.portal-icon,
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+}
+
+.portal-icon {
+    border-radius: 9px;
+    background: var(--bancolombia-negro);
+    color: var(--bancolombia-amarillo);
+    font-size: 17px;
+}
+
+.avatar {
+    background: var(--bancolombia-amarillo);
+    font-weight: 800;
+}
+
+.profile {
+    border: 1px solid #E7E5E2;
+}
+
+.sidebar .nav-link {
+    width: 100%;
+    padding: 9px 10px;
+    color: var(--bancolombia-negro);
+    border: 0;
+    border-radius: 24px;
+    text-align: left;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 6px;
+}
+
+.sidebar .nav-link:hover {
+    background: #F7F6F4;
+}
+
+.sidebar .nav-link[aria-current="page"] {
+    background: var(--bancolombia-amarillo);
+    font-weight: 800;
+}
+
+.topbar {
+    min-height: 58px;
+    border-bottom: 1px solid #E9E7E4;
+}
+
+.greeting {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.workspace {
+    max-width: 1200px;
+    padding-top: 22px !important;
+}
+
+/* Paginación */
+
+.paginacion-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #ffffff;
+    border: 1px solid #eceef2;
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+#numeros-pagina {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+}
+
+.pag-btn {
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-size: 0.88rem;
+    font-weight: 600;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.65rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.pag-btn:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.pag-btn.is-active {
+    background-color: var(--bancolombia-amarillo);
+    color: #111827;
+    font-weight: 700;
+}
+
+.pag-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pag-puntos {
+    padding: 0 0.2rem;
+    color: #77736E;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 48rem) {
+
+    main {
+        padding: 1rem;
+    }
+
+    main section:first-child {
+        align-items: flex-start;
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    #btn-limpiar-filtros {
+        align-self: flex-start;
+    }
+
+    main section:nth-child(2) {
+        padding: 1rem;
+    }
+}
