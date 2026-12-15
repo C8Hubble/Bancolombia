@@ -15,12 +15,7 @@ btntogglepassword.addEventListener("click", () => {
     inputPassword.type = esPassword ? "text" : "password";
 });
 
-
-function agregarDigito(valor){
-    inputPassword.value += valor;
-}
-
-
+    
 
 // Enviar formulario
 formulario.addEventListener("submit", async (e) => {
@@ -52,17 +47,20 @@ formulario.addEventListener("submit", async (e) => {
             "sesionSucursal",
             JSON.stringify(datosUsuario)
         );
-
+        Swal.fire({
+            icon: "success",
+            title: "¡Bienvenido!",
+        });
+        
         window.location.href = "./dashboard.html";
-
     } catch (error) {
+        console.error("Error en la petición:", error);
         Swal.fire({
         icon: "error",
         title: "Error al iniciar sesión",
-        text: "No cuentas con cuenta",
+        text: "Usuario o contraseña incorrecta",
         confirmButtonText: "Entendido"
-    });
-
+        });
     } finally {
         btnSubmit.disabled = false;
     }

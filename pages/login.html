@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="">
 
 <head>
     <meta charset="UTF-8">
@@ -18,7 +18,10 @@
     </style>
     <script src="https://kit.fontawesome.com/49fd18fbe7.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+    <link
+    rel="stylesheet"
+    href="https://cloudflare.com"
+    />
 </head>
 
 <body>
@@ -61,16 +64,17 @@
             </div>
         </section>
         <!-- Panel derecho: Formulario de inicio de sesión -->
-        <section class="relative z-10 rounded-xl -mt-5 bg-(--bancolombia-blanco) ">
-            <div class="flex flex-col justify-between p-4 md:h-screen h-160 lg:m-50  lg:h-130 lg:p-2">
+        <section class="relative z-10 rounded-xl -mt-10 bg-(--bancolombia-blanco) ">
+            <div class="flex flex-col justify-between p-4 md:h-screen h-160 lg:m-30 lg:h-130 lg:p-2">
                 <div>
                     <header class="mt-4">
+                        <button class="hover:text-(--bancolombia-amarillo)"><i class="fa-solid fa-arrow-left-long"> <a href="../index.html" class="text-xs font-principal">Atras</a></i></button>
                         <h1 class="text-2xl font-bold lg:text-4xl">Te damos la bienvenida</h1>
                         <p class="text-sm text-(--bancolombia-gris) lg:text-base ">Ingresa tus datos para acceder a tu
                             Sucursal Virtual</p>
                     </header>
                     <!-- Formulario -->
-                    <form id="form-login" class="mt-6">
+                    <form id="form-login" class="mt-6 ">
                         <div class="flex flex-col mt-6">
                             <label for="usuario" class="font-bold text-xs text-(--bancolombia-negro)">Correo
                                 electronico</label>
@@ -137,7 +141,7 @@
                         <p id="mensaje-error" class="text-red-50"></p>
                         <!-- Botón de inicio de sesión -->
                         <button
-                            class="mt-10 h-12 rounded-3xl bg-(--bancolombia-amarillo) w-full hover:border hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-gris)/20 "
+                            class="mt-8 h-12 rounded-3xl bg-(--bancolombia-amarillo) w-full hover:border hover:border-(--bancolombia-amarillo) hover:bg-(--bancolombia-gris)/20 cursor-pointer"
                             type="submit">
                             Iniciar sesión
                         </button>
@@ -145,7 +149,7 @@
                 </div>
 
                 <!-- Registro -->
-                <footer class="">
+                <footer class="mt-5 text-sm">
                     <p>
                         ¿Aún no tienes cuenta?
                         <a href="./registro.html"
@@ -161,9 +165,8 @@
             inputPassword.value += valor;
         }
         function borrarUno() {
-            inputPassword.value = pantalla.value.slice(0, -1);
+            inputPassword.value = inputPassword.value.slice(0, -1);
         }
-
         function borrarTodo() {
             inputPassword.value = "";
         }

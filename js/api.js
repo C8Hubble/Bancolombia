@@ -30,6 +30,29 @@ export async function login(email, password) {
     };
 }
 
-export async function registrar(params) {
-    
+export async function registrar(nuevoUsuario) {
+    const respuestaUsuario = await fetch(`${API_URL}/users`)
+    if (!respuestaUsuario.ok) {
+        throw new Error("No se pudo conectar con el servidor");
+    }
+    const usuarios = await respuestaUsuario.json();
+    const documentoExiste = usuarios.some(
+        (u) => u.document === nuevoUsuario.document
+    );
+    if (documentoExiste) {
+        throw new Error("Este número de documento ya se encuentra registrado");
+    }
+    const respuestaRegistro = await fetch(`${API_URL}/users`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(nuevoUsuario)
+        });
+        const data = await respuestaRegistro.json();
+        
+        if (!respuestaRegistro.ok){
+            throw new Error(data.message || "Error al registrar usuario");
+        }
+        return data
 }

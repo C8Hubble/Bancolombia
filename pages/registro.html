@@ -29,7 +29,7 @@
                     alt="Fondo Bancolombia">
             </div>
             <div class="relative z-10 md:h-screen lg:h-screen flex flex-col p-8 ">
-                <div class="flex flex-1 flex-col justify-center">
+                <div class="flex flex-1 flex-col justify-center md:mt-10">
                     <span
                         class="hidden  text-(--bancolombia-amarillo) bg-(--bancolombia-gris) w-3xs text-center rounded-xl md:block md:w-48 md:text-sm lg:block">Seguridad
                         Digital Bancaria</span>
@@ -61,61 +61,67 @@
             </div>
         </section>
         <!-- Panel derecho: Formulario de inicio de sesión -->
-        <section class="relative z-10 rounded-xl -mt-5 bg-(--bancolombia-blanco) ">
-            <div class="flex flex-col justify-between p-4 w-full md:h-screen h-160 lg:m-10 lg:h-130 lg:p-2">
+        <section class="relative z-10 rounded-xl -mt-5 bg-(--bancolombia-blanco)">
+            <div class="flex flex-col justify-between p-4 w-full h-160 md:m-8 lg:m-15 lg:h-130 lg:p-2">
                 <div>
-                    <header class="mt-4">
+                    <header class="mt-3">
+                        <button class="hover:text-(--bancolombia-amarillo) lg:m-5"><i class="fa-solid fa-arrow-left-long"> <a href="../index.html" class="text-xs font-principal">Atras</a></i></button>
                         <h1 class="text-2xl font-bold lg:text-4xl">Abre tu cuenta digital</h1>
                         <p class="text-sm text-(--bancolombia-gris) lg:text-base ">Completa tus datos para activar tu
                             acceso a la Sucursal Virtual.</p>
                     </header>
                     <!-- Formulario -->
-                    <form id="form-login" class="mt-6">
-                        <div
-                            class="flex flex-col bg-(--bancolombia-gris)/10 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
-                            <label for="usuario" class="font-bold text-xs p-1 text-(--bancolombia-gris)">nombre</label>
+                    <form id="form-registro" class="mt-6">
+                        <div id="nombre"
+                            class="flex flex-col bg-(--bancolombia-gris)/10 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30 text-(--bancolombia-gris)">
+                            <label id="labelNombre" for="usuario" class="font-bold text-xs p-1 " >nombre</label>
                             <input
-                                class="text-xs text-(--bancolombia-negro) focus:outline-none p-1 rounded-xl border-(--bancolombia-gris)/20 "
-                                type="text" id="email" name="usuario" placeholder="email@gmail.com"
-                                autocomplete="username" required>
+                                class="text-xs focus:outline-none p-1 rounded-xl border-(--bancolombia-gris)/20 text-(--bancolombia-negro)"
+                                type="text" id="name" name="name" placeholder="Ingrese su nombre"
+                                autocomplete="username">
                         </div>
-                        <div class="flex flex-col lg:flex-row lg: justify-between">
-                            <div
-                                class="flex flex-col bg-(--bancolombia-gris)/10 mt-5 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
-                                <label for="usuario"
-                                    class="font-bold text-xs text-(--bancolombia-gris) p-1">Documento</label>
-                                <input
-                                    class="text-xs text-(--bancolombia-negro) focus:outline-none h-6 p-1 border-(--bancolombia-gris) "
-                                    type="text" id="email" name="usuario" placeholder="1000000000"
-                                    autocomplete="username" required>
+                        <div class="flex flex-col md:flex-row md:justify-between lg:flex-row lg:justify-between">
+                            <div>
+                                <div id="documento"
+                                    class="flex flex-col bg-(--bancolombia-gris)/10 mt-5 text-(--bancolombia-gris)  p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30 md:w-65 md:me-4 lg:w-70">
+                                    <label for="usuario"
+                                        class="font-bold text-xs p-1">Documento</label>
+                                    <input
+                                        class="text-xs text-(--bancolombia-negro) focus:outline-none h-6 p-1 border-(--bancolombia-gris) "
+                                        type="number" id="document" name="document" placeholder="Ingresa tu # de documento sin puntos y comas"
+                                        required>
+                                </div>
+                                <p id="infoDocument" class="text-red-600 text-[12px] p-2"></p>
                             </div>
-                            <div
-                                class="flex flex-col bg-(--bancolombia-gris)/10 mt-5 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
-                                <label for="" class="text-xs text-(--bancolombia-gris) p-1 font-bold">Fecha de
+                            <div id="fecha"
+                                class="flex flex-col text-(--bancolombia-gris) bg-(--bancolombia-gris)/10 mt-2 p-2 lg:h-18 lg:mt-4 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30 md:h-17 md:mt-5 lg:align-center">
+                                <label for="" class="text-xs  p-1 font-bold">Fecha de
                                     nacimiento</label>
-                                <input class="text-xs text-(--bancolombia-gris) p-1 focus:outline-none" type="date">
+                                <input class="text-xs text-(--bancolombia-gris) p-1 focus:outline-none" type="date" id="date" name="birthDate">
                             </div>
+                            <p id="infoDate" class="text-red-600 text-[12px] p-2"></p>
                         </div>
                         <div class="flex flex-col ">
-                            <div class="flex flex-col bg-(--bancolombia-gris)/10 mt-5 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
-                                <label for="usuario" class="font-bold text-xs text-(--bancolombia-gris) p-1 ">Correo electronico</label>
+                            <div id="correo" class="flex flex-col text-(--bancolombia-gris) bg-(--bancolombia-gris)/10 mt-2 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
+                                <label for="usuario" class="font-bold text-xs  p-1 ">Correo electronico</label>
                                 <input
                                     class="text-(--bancolombia-negro) focus:outline-none p-1 text-xs"
-                                    type="text" id="email" name="usuario" placeholder="email@gmail.com"
+                                    type="text" id="email" name="email" placeholder="email@gmail.com"
                                     autocomplete="username" required>
                             </div>
-                            <div class="flex flex-col bg-(--bancolombia-gris)/10 mt-5 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
-                                <label class="text-(--bancolombia-gris) font-bold text-xs p-1" for="">Teléfono</label>
-                                <input class="focus:outline-none text-xs p-1 text-(--bancolombia-negro)" type="tel" placeholder="3000000001">
+                            <div id="telefono" class="flex flex-col text-(--bancolombia-gris) bg-(--bancolombia-gris)/10 mt-5 p-2 rounded-3xl border border-(--bancolombia-gris)/20 focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30">
+                                <label class=" font-bold text-xs p-1" for="">Teléfono</label>
+                                <input class="focus:outline-none text-xs p-1 text-(--bancolombia-negro)" name="phone" type="tel" id="phone" placeholder="3000000001">
                             </div>
+                            <p id="infoPhone" class="text-red-600 text-[12px] p-2"></p>
 
                         </div>
                         <!-- Contraseña -->
-                        <div class="flex flex-col text-start bg-(--bancolombia-gris)/10 mt-5 p-2 border border-(--bancolombia-gris)/20 rounded-3xl focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30  flex justify-between text-center">
-                            <label class="font-bold text-xs p-1 text-(--bancolombia-gris)" for="password">Contraseña</label>
-                            <div class="flex">
-                                <input class=" p-2 rounded-xl w-full focus:outline-none text-xs" type="password" id="password"
-                                    name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password"
+                        <div id="contra" class="flex flex-col text-start text-(--bancolombia-gris) bg-(--bancolombia-gris)/10 mt-2 p-2 border border-(--bancolombia-gris)/20 rounded-3xl focus-within:border-(--bancolombia-amarillo) focus-within:ring-2 focus-within:ring-(--bancolombia-amarillo)/30  flex justify-between text-center">
+                            <label class="font-bold text-xs p-1 " for="password">Contraseña</label>
+                            <div  class="flex">
+                                <input class=" p-2 rounded-xl w-full focus:outline-none text-xs text-(--bancolombia-negro)" type="password" id="password"
+                                    name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" maxlength="4"
                                     required>
                                 <button type="button" id="btntogglePassword" aria-label="Mostrar contraseña">
                                     <i
@@ -134,7 +140,7 @@
                 </div>
 
                 <!-- Registro -->
-                <footer class="mt-5 text-sm">
+                <footer class="mt-10 text-sm">
                     <p>
                         ¿Ya tienes una cuenta?
                         <a href="./login.html" class="text-(--bancolombia-amarillo) hover:text-(--bancolombia-gris)">Iniciar sesión
