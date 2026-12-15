@@ -210,10 +210,12 @@ export async function createOwnTransfer({
             description,
         }),
     });
-    const data = await res.json();
-    if (!res.ok)
-        throw new Error(data.message || "No se pudo registrar la transferencia");
-    return data;
+}
+
+const data = await res.json();
+if (!res.ok)
+    throw new Error(data.message || "No se pudo registrar la transferencia");
+return data;
 export async function getTransactions() {
     const res = await fetch(`${API_URL}/transactions`);
 
