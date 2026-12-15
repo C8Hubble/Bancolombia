@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucursal Virtual — Inicio</title>
+
+    <!-- Bootstrap Grid (solo sistema de grillas, sin conflictos con Tailwind) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS + Tokens del Sistema de Diseño -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="13c3863480849d0a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FDDA24',
+        'on-primary': '#2C2A29',
+        'primary-container': '#FFF1BE',
+        'on-primary-container': '#221B00',
+        'secondary': '#2C2A29',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F5EFED',
+        'on-secondary-container': '#1D1B1A',
+        'surface': '#F7F7F7',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container-high': '#F0EFED',
+        'on-surface': '#2C2A29',
+        'on-surface-variant': '#6E6A65',
+        'outline': '#E5E5E5',
+        'outline-variant': '#CBC5BF',
+        'success': '#00875A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F9F3',
+        'on-success-container': '#005235',
+        'error': '#D93025',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCE8E6',
+        'on-error-container': '#930004',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+    <link rel="stylesheet" href="./styles/dashboard.css">
+</head>
+
+
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- BARRA LATERAL -->
+        <aside class="w-full lg:w-64 shrink-0 bg-white border-r border-outline p-gutter-md flex flex-col justify-between lg:min-h-screen">
+
+            <div>
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-gutter-md mb-gutter-xl">
+
+                    <div class="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center shrink-0"
+                         aria-hidden="true">
+                        <span class="text-primary text-xl font-bold">≋</span>
+                    </div>
+
+                    <div>
+                        <p class="font-display font-bold text-title-lg">
+                            Sucursal Virtual
+                        </p>
+                        <p class="text-body-sm text-on-surface-variant">
+                            Banco Personas
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- PERFIL DEL USUARIO -->
+                <div class="flex items-center gap-gutter-sm p-gutter-md mb-gutter-lg border border-outline rounded-xl">
+
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+                        <span class="font-bold text-label-lg">CM</span>
+                    </div>
+
+                    <div class="min-w-0">
+                        <p class="font-bold text-body-md truncate">
+                            Camila Mendoza
+                        </p>
+                        <p class="text-body-sm text-on-surface-variant">
+                            Cliente Preferencial
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <nav aria-label="Navegación principal" class="flex flex-col gap-2">
+
+                    <a href="#inicio"
+                       aria-current="page"
+                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full bg-primary text-on-primary font-bold text-body-md">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                        Inicio
+                    </a>
+
+                    <a href="#mis-cuentas"
+                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">View_List</span>
+                        Mis Cuentas
+                    </a>
+
+                    <a href="#operaciones"
+                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                        Movimientos
+                    </a>
+
+                    <a href="#historial"
+                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">history</span>
+                        Historial
+                    </a>
+
+                    <a href="#mi-perfil"
+                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+                        Mi Perfil
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- CERRAR SESIÓN -->
+            <footer class="mt-gutter-xl pt-gutter-lg border-t border-outline">
+
+                <button id="logout-btn"
+                        type="button"
+                        data-action="logout"
+                        class="w-full flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full border border-outline bg-white text-on-surface font-bold text-body-md hover:bg-surface-container-low transition-colors">
+
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    Cerrar sesión
+
+                </button>
+
+            </footer>
+
+        </aside>
+
+
+        <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+        <div class="flex-1 flex flex-col min-w-0 contenido-principal">
+
+            <!-- Barra Superior Móvil -->
+            <header class="barra-superior">
+                <div class="saludo">
+                    <h1>Hola, <span id="nombre-saludo">usuario</span></h1>
+                    <p id="fecha-actual">Fecha</p>
+                </div>
+                <p class="etiqueta-practica">Pr&aacute;ctica de interfaz</p>
+            </header>
+
+            <!-- Cuerpo del Dashboard -->
+            <main class="flex-1 px-4 py-5 lg:px-page-margin lg:py-gutter-xl">
+                <div class="container-fluid px-0 flex flex-col gap-6 lg:gap-gutter-xl max-w-[1160px] mx-auto">
+
+                    <!-- 1. Tarjeta de saldo consolidado -->
+                    <section aria-labelledby="hero-balance-label"
+                        class="relative overflow-hidden bg-secondary text-on-secondary rounded-lg p-5 lg:p-gutter-xl shadow-[0_6px_24px_rgba(44,42,41,0.12)]">
+                        <svg class="absolute right-0 top-0 h-full w-auto pointer-events-none opacity-20"
+                            viewBox="0 0 360 180" fill="none" aria-hidden="true">
+                            <path d="M120 180C175 115 245 75 360 55" stroke="#FDDA24" stroke-width="2"></path>
+                            <path d="M165 180C215 125 275 95 360 82" stroke="#FFFFFF" stroke-width="1.5"></path>
+                            <path d="M210 180C250 140 298 118 360 110" stroke="#FDDA24" stroke-width="1.5"></path>
+                            <circle cx="315" cy="36" r="22" stroke="#FDDA24" stroke-width="1.5"></circle>
+                        </svg>
+                        <div class="relative z-10 flex flex-col gap-gutter-sm">
+                            <h2 id="hero-balance-label"
+                                class="font-body text-body-sm lg:text-body-md text-on-secondary/75">Saldo total
+                                consolidado</h2>
+                            <div class="flex items-center gap-gutter-md flex-wrap">
+                                <data id="total-balance-value" value="4850000" data-balance="$ 4.850.000 COP"
+                                    class="font-display text-display-lg-mobile lg:text-display-lg text-on-secondary tabular-nums">$
+                                    4.850.000 COP</data>
+                                <button id="toggle-balance-btn" type="button" data-action="toggle-balance"
+                                    aria-controls="total-balance-value savings-balance-value checking-balance-value"
+                                    aria-label="Ocultar saldo total" aria-pressed="false"
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/10 text-on-secondary hover:bg-surface-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0">
+                                    <span id="toggle-balance-icon" class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Acciones rapidas: href y data-page quedan listos para paginas futuras. -->
+                    <section aria-labelledby="quick-actions-heading" class="flex flex-col gap-3 lg:gap-gutter-md">
+                        <h2 id="quick-actions-heading" class="font-headline text-headline-md text-on-surface">
+                            &#191;Qu&#233; deseas hacer hoy?</h2>
+                        <ul class="grid grid-cols-2 xl:grid-cols-4 gap-4 m-0 p-0 list-none">
+                            <li class="min-w-0"><a href="#operaciones" data-page="transferir"
+                                    class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
+                                        class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i
+                                            class="bi bi-send text-xl lg:text-2xl"></i></span><span><span
+                                            class="font-title text-title-md text-on-surface block">Transferir</span><span
+                                            class="font-body text-body-sm text-on-surface-variant block">A cuentas
+                                            propias o terceros</span></span></a></li>
+                            <li class="min-w-0"><a href="#depositar" data-page="depositar"
+                                    class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
+                                        class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i
+                                            class="bi bi-arrow-down-left text-xl lg:text-2xl"></i></span><span><span
+                                            class="font-title text-title-md text-on-surface block">Depositar</span><span
+                                            class="font-body text-body-sm text-on-surface-variant block">Ingresar dinero
+                                            a tu cuenta</span></span></a></li>
+                            <li class="min-w-0"><a href="#retirar" data-page="retirar"
+                                    class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
+                                        class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i
+                                            class="bi bi-cash-stack text-xl lg:text-2xl"></i></span><span><span
+                                            class="font-title text-title-md text-on-surface block">Retirar</span><span
+                                            class="font-body text-body-sm text-on-surface-variant block">Retiro de
+                                            cuenta propia</span></span></a></li>
+                            <li class="min-w-0"><a href="#historial" data-page="historial"
+                                    class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
+                                        class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i
+                                            class="bi bi-receipt text-xl lg:text-2xl"></i></span><span><span
+                                            class="font-title text-title-md text-on-surface block">Historial</span><span
+                                            class="font-body text-body-sm text-on-surface-variant block">Ver todos tus
+                                            movimientos</span></span></a></li>
+                        </ul>
+                    </section>
+
+                    <!-- 3. Cuentas: data-* deja los saldos listos para datos futuros. -->
+                    <section aria-labelledby="accounts-heading" class="flex flex-col gap-3 lg:gap-gutter-md">
+                        <h2 id="accounts-heading" class="font-headline text-headline-md text-on-surface">Tus cuentas
+                        </h2>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 m-0 p-0 list-none">
+                            <li>
+                                <article
+                                    class="h-full min-h-[108px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] flex flex-col justify-between gap-4">
+                                    <header class="flex items-center justify-between gap-gutter-sm">
+                                        <h3 class="font-title text-title-md text-on-surface tabular-nums">Cuenta de
+                                            Ahorros **** 2345</h3>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                                            Activa
+                                        </span>
+                                    </header>
+                                    <div>
+                                        <p class="font-body text-body-sm text-on-surface-variant">Saldo disponible</p>
+                                        <data id="savings-balance-value" value="3200000" data-balance="$ 3.200.000"
+                                            class="account-balance font-headline text-headline-lg text-on-surface tabular-nums block">$
+                                            3.200.000</data>
+                                    </div>
+                                </article>
+                            </li>
+                            <li>
+                                <article
+                                    class="h-full min-h-[108px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] flex flex-col justify-between gap-4">
+                                    <header class="flex items-center justify-between gap-gutter-sm">
+                                        <h3 class="font-title text-title-md text-on-surface tabular-nums">Cuenta
+                                            Corriente **** 8910</h3>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                                            Activa
+                                        </span>
+                                    </header>
+                                    <div>
+                                        <p class="font-body text-body-sm text-on-surface-variant">Saldo disponible</p>
+                                        <data id="checking-balance-value" value="1650000" data-balance="$ 1.650.000"
+                                            class="account-balance font-headline text-headline-lg text-on-surface tabular-nums block">$
+                                            1.650.000</data>
+                                    </div>
+                                </article>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- 4. Ultimos movimientos: data-* deja la lista lista para datos del servidor. -->
+                    <section aria-labelledby="recent-activity-heading" class="flex flex-col gap-3 lg:gap-gutter-md">
+                        <h2 id="recent-activity-heading" class="font-headline text-headline-md text-on-surface">
+                            &#218;ltimos 5 movimientos</h2>
+                        <ol
+                            class="m-0 p-0 list-none bg-surface-container border border-outline rounded-lg overflow-hidden shadow-[0_2px_10px_rgba(44,42,41,0.04)]">
+                            <li data-transaction-id="tx-001" data-transaction-type="income"
+                                class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-gutter-md min-w-0">
+                                    <span
+                                        class="w-10 h-10 rounded-full bg-success-container text-success flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i class="bi bi-arrow-down-left"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="font-label text-label-lg text-on-surface truncate">Transferencia
+                                            recibida</p><time datetime="2026-12-02"
+                                            class="font-body text-body-sm text-on-surface-variant tabular-nums block">02
+                                            dic 2026</time>
+                                    </div>
+                                </div>
+                                <data value="500000"
+                                    class="font-label text-label-lg text-success tabular-nums shrink-0">+$
+                                    500.000</data>
+                            </li>
+                            <li data-transaction-id="tx-002" data-transaction-type="withdrawal"
+                                class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-gutter-md min-w-0">
+                                    <span
+                                        class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i class="bi bi-cash"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="font-label text-label-lg text-on-surface truncate">Retiro cajero</p>
+                                        <time datetime="2026-12-01"
+                                            class="font-body text-body-sm text-on-surface-variant tabular-nums block">01
+                                            dic 2026</time>
+                                    </div>
+                                </div>
+                                <data value="-120000"
+                                    class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 120.000</data>
+                            </li>
+                            <li data-transaction-id="tx-003" data-transaction-type="payment"
+                                class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-gutter-md min-w-0">
+                                    <span
+                                        class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="font-label text-label-lg text-on-surface truncate">Pago PSE &mdash;
+                                            Servicios P&uacute;blicos</p><time datetime="2026-11-30"
+                                            class="font-body text-body-sm text-on-surface-variant tabular-nums block">30
+                                            nov 2026</time>
+                                    </div>
+                                </div>
+                                <data value="-185400"
+                                    class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 185.400</data>
+                            </li>
+                            <li data-transaction-id="tx-004" data-transaction-type="income"
+                                class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-gutter-md min-w-0">
+                                    <span
+                                        class="w-10 h-10 rounded-full bg-success-container text-success flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i class="bi bi-cash-stack"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="font-label text-label-lg text-on-surface truncate">Dep&oacute;sito
+                                            n&oacute;mina</p><time datetime="2026-11-28"
+                                            class="font-body text-body-sm text-on-surface-variant tabular-nums block">28
+                                            nov 2026</time>
+                                    </div>
+                                </div>
+                                <data value="2450000"
+                                    class="font-label text-label-lg text-success tabular-nums shrink-0">+$
+                                    2.450.000</data>
+                            </li>
+                            <li data-transaction-id="tx-005" data-transaction-type="purchase"
+                                class="flex items-center justify-between gap-3 px-4 py-4 lg:px-gutter-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-gutter-md min-w-0">
+                                    <span
+                                        class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0"
+                                        aria-hidden="true"><i class="bi bi-bag"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="font-label text-label-lg text-on-surface truncate">Compra tarjeta
+                                            d&eacute;bito</p><time datetime="2026-11-27"
+                                            class="font-body text-body-sm text-on-surface-variant tabular-nums block">27
+                                            nov 2026</time>
+                                    </div>
+                                </div>
+                                <data value="-94600"
+                                    class="font-label text-label-lg text-error tabular-nums shrink-0">-$ 94.600</data>
+                            </li>
+                        </ol>
+                    </section>
+
+                </div>
+            </main>
+
+            <!-- Barra de Navegación Inferior (Móvil) -->
+            <nav aria-label="Navegación móvil"
+                class="grid lg:hidden bg-surface-container border-t border-outline px-2 py-2 grid-cols-5 gap-1">
+                <a href="#inicio" aria-current="page"
+                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="#mis-cuentas"
+                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                    <span>Cuentas</span>
+                </a>
+                <a href="#operaciones"
+                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+                    <span>Operar</span>
+                </a>
+                <a href="#historial"
+                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                    <span>Historial</span>
+                </a>
+                <a href="#mi-perfil"
+                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('toggle-balance-btn');
+            const toggleIcon = document.getElementById('toggle-balance-icon');
+            const totalBalance = document.getElementById('total-balance-value');
+            const accountBalances = document.querySelectorAll('.account-balance');
+            let isBalanceHidden = false;
+
+            // Alternar visibilidad del saldo total y saldos de cuentas
+            const toggleBalances = () => {
+                isBalanceHidden = !isBalanceHidden;
+
+                toggleBtn.setAttribute('aria-pressed', String(isBalanceHidden));
+                toggleBtn.setAttribute('aria-label', isBalanceHidden ? 'Mostrar saldo total' : 'Ocultar saldo total');
+                toggleIcon.textContent = isBalanceHidden ? 'visibility_off' : 'visibility';
+
+                totalBalance.textContent = isBalanceHidden
+                    ? '$ •••••••• COP'
+                    : totalBalance.dataset.balance;
+
+                accountBalances.forEach((el) => {
+                    el.textContent = isBalanceHidden ? '$ ••••••' : el.dataset.balance;
+                });
+            };
+
+            toggleBtn?.addEventListener('click', toggleBalances);
+        });
+    </script>
+
+
+</body>
+
+</html>
