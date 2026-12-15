@@ -1,6 +1,6 @@
 import {
   getUsers,
-  getAccountsByUser,
+  getOwnedAccountsByUser,
   getAccountByNumber,
   createDeposit,
   createWithdrawal,
@@ -243,7 +243,7 @@ function applyOperation(type, resetAmount = false) {
 async function loadAccounts(showError = true) {
   if (Swal.isVisible()) return;
   try {
-    accounts = await getAccountsByUser(sessionUserId);
+    accounts = await getOwnedAccountsByUser(sessionUserId);
     renderAccounts();
   } catch (error) {
     accountSelect.innerHTML =

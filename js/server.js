@@ -64,6 +64,73 @@ async function bodyOf(request) {
 async function handleApi(request, response, url) {
   const database = await readDatabase();
   const resource = url.pathname.split("/").filter(Boolean)[0];
+  if (request.method === "POST" && resource === "users") {
+    const input = await bodyOf(request);
+    const name = String(input.name ?? "").trim();
+    const document = String(input.document ?? "").trim();
+    const birthDate = String(input.birthDate ?? "").trim();
+    const email = String(input.email ?? "").trim().toLowerCase();
+    const phone = String(input.phone ?? "").trim();
+    const password = String(input.password ?? "");
+    if (
+      !name ||
+      !document ||
+      !birthDate ||
+      !email ||
+      !phone ||
+      !/^\d{4}$/.test(password)
+    )
+      return send(response, 400, {
+        message: "Completa los datos requeridos y usa una contraseña de 4 dígitos.",
+      });
+    if (
+      database.users.some(
+        (user) =>
+          String(user.email ?? "").trim().toLowerCase() === email ||
+          String(user.document ?? "").trim() === document,
+      )
+    )
+      return send(response, 409, {
+        message: "Ya existe un usuario con ese correo o documento.",
+      });
+    const nextId =
+      Math.max(0, ...database.users.map((user) => Number(user.id) || 0)) + 1;
+    const user = {
+      id: nextId,
+      name,
+      document,
+      birthDate,
+      email,
+      phone,
+      password,
+      role: "client",
+      createdAt: new Date().toISOString(),
+    };
+    database.users.push(user);
+    await saveDatabase(database);
+    const { password: _password, ...safeUser } = user;
+    return send(response, 201, safeUser);
+  }
+  if (request.method === "POST" && resource === "login") {
+    const input = await bodyOf(request);
+    const email = String(input.email ?? "").trim().toLowerCase();
+    const password = String(input.password ?? "");
+    if (!email || !password)
+      return send(response, 400, {
+        message: "El correo y la contraseña son obligatorios.",
+      });
+    const user = database.users.find(
+      (item) =>
+        String(item.email ?? "").trim().toLowerCase() === email &&
+        String(item.password ?? "") === password,
+    );
+    if (!user)
+      return send(response, 401, {
+        message: "El correo o la contraseña no son correctos.",
+      });
+    const { password: _password, ...safeUser } = user;
+    return send(response, 200, safeUser);
+  }
   if (request.method === "GET" && resource === "users") {
     return send(
       response,
@@ -405,6 +472,7 @@ createServer(async (request, response) => {
     if (
       [
         "users",
+        "login",
         "accounts",
         "transactions",
         "deposits",

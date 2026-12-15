@@ -41,12 +41,14 @@ formulario.addEventListener("submit", async (e) => {
     try {
         btnSubmit.disabled = true;
         const datosUsuario = await login(email, password);
-        
-        // Guardar sesión
-        localStorage.setItem(
-            "sesionSucursal",
-            JSON.stringify(datosUsuario)
-        );
+        const session = {
+            ...datosUsuario,
+            id: String(datosUsuario.id),
+            userId: String(datosUsuario.id),
+        };
+        localStorage.setItem("sesionSucursal", JSON.stringify(datosUsuario));
+        localStorage.setItem("bankSession", JSON.stringify(session));
+        localStorage.setItem("bankUserId", session.userId);
         Swal.fire({
             icon: "success",
             title: "¡Bienvenido!",

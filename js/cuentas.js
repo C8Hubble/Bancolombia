@@ -1,4 +1,4 @@
-import { getAccountsByUser, getUserById } from "./api.js";
+import { getOwnedAccountsByUser, getUserById } from "./api.js";
 import {
   accountTypeName,
   accountTypeYield,
@@ -144,7 +144,7 @@ async function loadAccounts() {
 
   try {
     // Cliente y cuentas salen siempre del usuario de la sesión, nunca de los datos recibidos.
-    const [userAccounts, user] = await Promise.all([getAccountsByUser(sessionUserId), loadCustomer(sessionUserId)]);
+    const [userAccounts, user] = await Promise.all([getOwnedAccountsByUser(sessionUserId), loadCustomer(sessionUserId)]);
     accounts = userAccounts.filter(isVisible);
     customer = user;
     renderCustomer(customer);

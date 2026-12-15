@@ -2,6 +2,29 @@ import { API_URL } from "./config.js";
 
 const isOwnedBy = (userId) => (account) => String(account.userId) === String(userId);
 
+export async function login(email, password) {
+    const res = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "No se pudo iniciar sesión");
+    if (!data?.id) throw new Error("La respuesta no contiene un usuario válido");
+    return data;
+}
+
+export async function registrar(user) {
+    const res = await fetch(`${API_URL}/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(user),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "No se pudo registrar el usuario");
+    return data;
+}
+
 // Solo devuelve cuentas del usuario indicado. Sin usuario no consulta nada: pedir /accounts
 // sin filtro traería las cuentas de todos los clientes.
 export async function getUsers() {
@@ -57,7 +80,7 @@ export async function getAccounts() {
 }
 
 
-export async function getAccountsByUser(userId) {
+export async function getOwnedAccountsByUser(userId) {
     if (!userId) throw new Error("Se requiere el usuario de la sesión para consultar sus cuentas");
     const res = await fetch(`${API_URL}/accounts?userId=${encodeURIComponent(userId)}`);
     if (!res.ok) throw new Error("No se pudieron cargar las cuentas");
@@ -126,11 +149,7 @@ export async function getUserById(userId) {
     if (String(user.id) !== String(userId)) throw new Error("El cliente recibido no corresponde a la sesión");
     return user;
 }
-export async function getUsers() {
-    const res = await fetch(`${API_URL}/users`);
-    if (!res.ok) throw new Error("No se pudieron cargar los usuarios");
-    return res.json();
-}
+
 
 export async function getAccountsByUser(userId) {
     const query = userId ? `?userId=${encodeURIComponent(userId)}` : "";
@@ -210,12 +229,12 @@ export async function createOwnTransfer({
             description,
         }),
     });
+    const data = await res.json();
+    if (!res.ok)
+        throw new Error(data.message || "No se pudo registrar la transferencia");
+    return data;
 }
 
-const data = await res.json();
-if (!res.ok)
-    throw new Error(data.message || "No se pudo registrar la transferencia");
-return data;
 export async function getTransactions() {
     const res = await fetch(`${API_URL}/transactions`);
 
