@@ -9,20 +9,19 @@
 
 body {
   min-height: 100vh;
-  padding: 8px;
+  padding: 0;
   font-family: var(--font-principal);
   font-size: 13px;
   color: var(--bancolombia-negro);
-  background: #211F1E radial-gradient(#595653 1px, transparent 1px);
-  background-size: 12px 12px;
+  background: #F7F7F6;
 }
 
 body > .row {
-  min-height: calc(100vh - 16px);
-  overflow: hidden;
-  border: 1px solid #D7D4D0;
-  border-radius: 12px;
-  background: #F7F7F7;
+  min-height: 100vh;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .sidebar,
@@ -125,8 +124,6 @@ body > .row {
 }
 
 @media (max-width: 767.98px) {
-  body { padding: 0; }
-  body > .row { border-radius: 0; }
   .sidebar { min-height: auto; }
 }
 

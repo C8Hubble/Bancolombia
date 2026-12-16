@@ -19,6 +19,7 @@
       rel="stylesheet"
     />
     <link href="../styles/operaciones.css" rel="stylesheet" />
+    <link href="../styles/navegacion.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="../js/operaciones.js"></script>
   </head>
@@ -28,7 +29,7 @@
       <aside class="sidebar col-md-auto d-flex flex-column gap-3 p-3">
         <div class="d-flex align-items-center gap-2">
           <span class="portal-icon" aria-hidden="true">
-            <img src="../img/bancolombia.png" alt="Bancolombia" />
+            <img class="portal-logo" src="../img/LogoBancolombia.png" alt="" />
           </span>
           <div>
             <p class="fw-bold mb-0">Sucursal Virtual</p>
@@ -47,34 +48,33 @@
         <nav aria-label="Menú principal">
           <ul class="nav flex-wrap flex-md-column gap-1">
             <li>
-              <button id="nav-inicio" class="nav-link" type="button">
-                <i class="bi bi-house" aria-hidden="true"><a href="./dashboard.html">Inicio</a></i>
-              </button>
+              <a id="nav-inicio" class="nav-link" href="./dashboard.html">
+                <i class="bi bi-house" aria-hidden="true"></i>Inicio
+              </a>
             </li>
             <li>
-              <button id="nav-cuentas" class="nav-link" type="button">
-                <i class="bi bi-wallet2" aria-hidden="true"><a href="./mis-cuentas.html">Mis cuentas</a></i>
-              </button>
+              <a id="nav-cuentas" class="nav-link" href="./mis-cuentas.html">
+                <i class="bi bi-wallet2" aria-hidden="true"></i>Mis cuentas
+              </a>
             </li>
             <li>
               <a
                 id="nav-operaciones"
-                class="nav-link"
+                class="nav-link active"
                 href="./operaciones.html"
                 aria-current="page"
-                ><i class="bi bi-arrow-left-right" aria-hidden="true"></i
-                >Operaciones</a
+                ><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Operaciones</a
               >
             </li>
             <li>
-              <button id="nav-historial" class="nav-link" type="button">
-                <i class="bi bi-clock-history" aria-hidden="true"><a href="./historial.html">Historial</a></i>
-              </button>
+              <a id="nav-historial" class="nav-link" href="./historial.html">
+                <i class="bi bi-clock-history" aria-hidden="true"></i>Historial
+              </a>
             </li>
             <li>
-              <button id="nav-perfil" class="nav-link" type="button">
-                <i class="bi bi-person" aria-hidden="true"><a href="./mi-perfil.html">Mi perfil</a></i>
-              </button>
+              <a id="nav-perfil" class="nav-link" href="./mi-perfil.html">
+                <i class="bi bi-person" aria-hidden="true"></i>Mi perfil
+              </a>
             </li>
           </ul>
         </nav>

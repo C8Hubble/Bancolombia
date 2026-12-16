@@ -102,26 +102,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-    <link rel="stylesheet" href="./styles/dashboard.css">
+    <link rel="stylesheet" href="../styles/navegacion.css">
 </head>
 
 
 <body class="min-h-screen bg-surface text-on-surface font-body antialiased">
 
-    <div class="min-h-screen flex flex-col lg:flex-row">
+    <div class="min-h-screen flex flex-col md:flex-row">
 
         <!-- BARRA LATERAL -->
-        <aside class="w-full lg:w-64 shrink-0 bg-white border-r border-outline p-gutter-md flex flex-col justify-between lg:min-h-screen">
+        <aside class="sidebar shrink-0 flex flex-col justify-between">
 
             <div>
 
                 <!-- LOGO -->
                 <div class="flex items-center gap-gutter-md mb-gutter-xl">
 
-                    <div class="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center shrink-0"
-                         aria-hidden="true">
-                        <span class="text-primary text-xl font-bold">≋</span>
-                    </div>
+                    <span class="portal-icon" aria-hidden="true"><img class="portal-logo" src="../img/LogoBancolombia.png"
+                            alt=""></span>
 
                     <div>
                         <p class="font-display font-bold text-title-lg">
@@ -135,9 +133,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
 
                 <!-- PERFIL DEL USUARIO -->
-                <div class="flex items-center gap-gutter-sm p-gutter-md mb-gutter-lg border border-outline rounded-xl">
+                <div class="profile flex items-center gap-gutter-sm p-2 mb-gutter-lg rounded-xl">
 
-                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+                    <div class="avatar rounded-full flex items-center justify-center shrink-0">
                         <span class="font-bold text-label-lg">CM</span>
                     </div>
 
@@ -153,50 +151,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
 
                 <!-- NAVEGACIÓN -->
-                <nav aria-label="Navegación principal" class="flex flex-col gap-2">
-
-                    <a href="./dashboard.html"
-                       aria-current="page"
-                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full bg-primary text-on-primary font-bold text-body-md">
-                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
-                        Inicio
-                    </a>
-
-                    <a href="./mis-cuentas.html"
-                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
-                        <span class="material-symbols-outlined" aria-hidden="true">View_List</span>
-                        Mis Cuentas
-                    </a>
-
-                    <a href="./operaciones.html"
-                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
-                        <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
-                        Movimientos
-                    </a>
-
-                    <a href="./historial.html"
-                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
-                        <span class="material-symbols-outlined" aria-hidden="true">history</span>
-                        Historial
-                    </a>
-
-                    <a href="./mi-perfil.html"
-                       class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
-                        <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
-                        Mi Perfil
-                    </a>
-
+                <nav aria-label="Menú principal">
+                    <ul class="sidebar-nav">
+                        <li><a id="nav-inicio" class="nav-link active" href="./dashboard.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a></li>
+                        <li><a id="nav-cuentas" class="nav-link" href="./mis-cuentas.html"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>Mis cuentas</a></li>
+                        <li><a id="nav-operaciones" class="nav-link" href="./operaciones.html"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>Operaciones</a></li>
+                        <li><a id="nav-historial" class="nav-link" href="./historial.html"><span class="material-symbols-outlined" aria-hidden="true">history</span>Historial</a></li>
+                        <li><a id="nav-perfil" class="nav-link" href="./mi-perfil.html"><span class="material-symbols-outlined" aria-hidden="true">account_circle</span>Mi perfil</a></li>
+                    </ul>
                 </nav>
 
             </div>
 
             <!-- CERRAR SESIÓN -->
-            <footer class="mt-gutter-xl pt-gutter-lg border-t border-outline">
+            <footer class="mt-auto pt-3 border-top">
 
                 <button id="logout-btn"
                         type="button"
                         data-action="logout"
-                        class="w-full flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full border border-outline bg-white text-on-surface font-bold text-body-md hover:bg-surface-container-low transition-colors">
+                        class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-outline bg-white text-on-surface font-bold text-body-md hover:bg-surface-container-low transition-colors">
 
                     <span class="material-symbols-outlined" aria-hidden="true">logout</span>
                     Cerrar sesión
@@ -258,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                         <h2 id="quick-actions-heading" class="font-headline text-headline-md text-on-surface">
                             &#191;Qu&#233; deseas hacer hoy?</h2>
                         <ul class="grid grid-cols-2 xl:grid-cols-4 gap-4 m-0 p-0 list-none">
-                            <li class="min-w-0"><a href="#operaciones" data-page="transferir"
+                            <li class="min-w-0"><a href="./operaciones.html" data-page="transferir"
                                     class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
                                         class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
                                         aria-hidden="true"><i
@@ -266,7 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                                             class="font-title text-title-md text-on-surface block">Transferir</span><span
                                             class="font-body text-body-sm text-on-surface-variant block">A cuentas
                                             propias o terceros</span></span></a></li>
-                            <li class="min-w-0"><a href="#depositar" data-page="depositar"
+                            <li class="min-w-0"><a href="./operaciones.html" data-page="depositar"
                                     class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
                                         class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
                                         aria-hidden="true"><i
@@ -274,7 +247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                                             class="font-title text-title-md text-on-surface block">Depositar</span><span
                                             class="font-body text-body-sm text-on-surface-variant block">Ingresar dinero
                                             a tu cuenta</span></span></a></li>
-                            <li class="min-w-0"><a href="#retirar" data-page="retirar"
+                            <li class="min-w-0"><a href="./operaciones.html" data-page="retirar"
                                     class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
                                         class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
                                         aria-hidden="true"><i
@@ -282,7 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                                             class="font-title text-title-md text-on-surface block">Retirar</span><span
                                             class="font-body text-body-sm text-on-surface-variant block">Retiro de
                                             cuenta propia</span></span></a></li>
-                            <li class="min-w-0"><a href="#historial" data-page="historial"
+                            <li class="min-w-0"><a href="./historial.html" data-page="historial"
                                     class="h-full min-h-[120px] bg-surface-container border border-outline rounded-lg p-4 lg:p-gutter-lg shadow-[0_2px_10px_rgba(44,42,41,0.04)] hover:shadow-[0_8px_24px_rgba(44,42,41,0.08)] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all flex flex-col justify-between gap-4 lg:gap-gutter-lg"><span
                                         class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
                                         aria-hidden="true"><i
@@ -435,35 +408,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
             </main>
 
-            <!-- Barra de Navegación Inferior (Móvil) -->
-            <nav aria-label="Navegación móvil"
-                class="grid lg:hidden bg-surface-container border-t border-outline px-2 py-2 grid-cols-5 gap-1">
-                <a href="#inicio" aria-current="page"
-                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
-                    <span>Inicio</span>
-                </a>
-                <a href="#mis-cuentas"
-                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
-                    <span>Cuentas</span>
-                </a>
-                <a href="#operaciones"
-                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
-                    <span>Operar</span>
-                </a>
-                <a href="#historial"
-                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
-                    <span>Historial</span>
-                </a>
-                <a href="#mi-perfil"
-                    class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
-                    <span>Perfil</span>
-                </a>
-            </nav>
         </div>
     </div>
 
