@@ -1,0 +1,141 @@
+.sidebar {
+  box-sizing: border-box;
+  flex: 0 0 220px;
+  width: 220px;
+  min-height: 100vh;
+  padding: 16px !important;
+  border-right: 1px solid #e7e5e2;
+  background: #fff;
+  color: #2c2a29;
+  font-family: 'Nunito Sans', 'Open Sans', sans-serif;
+  font-size: 12px;
+}
+
+.sidebar .portal-icon,
+.sidebar .avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+}
+
+.sidebar .portal-icon {
+  overflow: hidden;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.sidebar .portal-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sidebar .avatar {
+  border-radius: 50%;
+  background: #fdda24;
+  font-weight: 800;
+}
+
+.sidebar .profile {
+  border: 1px solid #e7e5e2;
+}
+
+.sidebar nav {
+  width: 100%;
+}
+
+.sidebar .nav,
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 24px;
+  color: #2c2a29;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+}
+
+.sidebar .nav-link i,
+.sidebar .nav-link .material-symbols-outlined {
+  width: 20px;
+  flex: 0 0 20px;
+  margin-right: 6px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.sidebar .nav-link:hover {
+  background: #f7f6f4;
+  color: #2c2a29;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link[aria-current="page"] {
+  background: #fdda24;
+  color: #2c2a29;
+  font-weight: 800;
+}
+
+.sidebar .nav-link:focus-visible,
+.sidebar button:focus-visible {
+  outline: 2px solid #2c2a29;
+  outline-offset: 2px;
+}
+
+.page-topbar {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9e7e4;
+}
+
+.page-topbar p {
+  margin: 0;
+}
+
+.page-topbar .greeting {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    flex-basis: 100%;
+    width: 100%;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid #e7e5e2;
+  }
+
+  .sidebar .nav,
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar .nav-link {
+    width: auto;
+  }
+}

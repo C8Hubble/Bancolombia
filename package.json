@@ -1,8 +1,12 @@
 {
-  "name": "mi-json-server",
+  "name": "bancolombia-demo",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "json-server db.json --host 0.0.0.0 --port ${PORT:-3000}"
+    "dev": "node js/server.js",
+    "start": "node js/server.js",
+    "json-server": "json-server db.json --host 0.0.0.0 --port ${PORT:-3000}"
   },
   "dependencies": {
     "json-server": "^1.0.0-beta.15"

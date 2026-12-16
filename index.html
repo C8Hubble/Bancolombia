@@ -1,11 +1,455 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <meta name="description" content="Prototipo académico de landing page de servicios financieros.">
+    <title>Bancolombia | Tu mundo financiero, más cerca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        banco: {
+                            black: '#2C2A29',
+                            white: '#FFFFFF',
+                            yellow: '#FDDA24',
+                            gray: '#ABA59D',
+                            paper: '#F7F6F3',
+                            line: '#E8E5DF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito Sans', 'Open Sans', 'sans-serif'],
+                        editorial: ['Lora', 'serif']
+                    },
+                    boxShadow: {
+                        soft: '0 16px 45px rgba(44, 42, 41, .08)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="./styles/index.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-    
+<body class="font-sans text-banco-black bg-white antialiased">
+    <div class="prototype-note">
+        <span class="prototype-dot"></span>
+        Prototipo académico no oficial · No es el portal transaccional de Bancolombia
+    </div>
+
+    <header class="site-header" id="top">
+        <nav class="nav-shell" aria-label="Navegación principal">
+            <a class="brand" href="./index.html" aria-label="Bancolombia, ir al inicio">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="brand-name">Bancolombia</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="nav-links">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="./index.html">Inicio</a>
+                <a href="#accesos">Productos y servicios</a>
+                <a href="#cuentas">Tipos de cuentas</a>
+                <a href="#servicios">Transferencias</a>
+                <a href="#atencion">Puntos de atención</a>
+                <a href="#contacto">Contacto</a>
+                <div class="nav-actions">
+                    <a class="btn btn-outline btn-small" href="./pages/registro.html">Crear cuenta</a>
+                    <a class="btn btn-yellow btn-small" href="./pages/login.html">Iniciar sesión <i
+                            data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-overlay"></div>
+            <div class="hero-content page-width">
+                <div class="hero-copy reveal">
+                    <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Soluciones para cada
+                        momento</span>
+                    <h1>Tu mundo financiero,<br><em>más cerca</em> de lo que imaginas.</h1>
+                    <p>Encuentra soluciones para administrar tu dinero, realizar operaciones y alcanzar tus metas con
+                        herramientas financieras diseñadas para acompañarte.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-yellow" href="#cuentas">Conoce nuestros productos <i
+                                data-lucide="arrow-up-right"></i></a>
+                        <a class="btn btn-glass" href="#accesos">Explorar servicios</a>
+                    </div>
+                    <div class="hero-footnote"><i data-lucide="shield-check"></i> Información y herramientas para tomar
+                        mejores decisiones.</div>
+                </div>
+                <div class="hero-side-card reveal">
+                    <div class="hero-card-icon"><i data-lucide="sparkles"></i></div>
+                    <span>Tu vida, tus planes</span>
+                    <strong>Un banco que te acompaña en cada paso.</strong>
+                    <a href="#servicios">Descubre cómo <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#accesos" aria-label="Desplazarse hacia abajo"><span></span> Desliza para
+                descubrir</a>
+        </section>
+
+        <section class="quick-section section-pad" id="accesos">
+            <div class="page-width">
+                <div class="section-heading heading-row reveal">
+                    <div>
+                        <span class="eyebrow"><span class="eyebrow-line"></span> A un solo paso</span>
+                        <h2>Lo que necesitas,<br><em>más fácil.</em></h2>
+                    </div>
+                    <p>Encuentra rápidamente información sobre las operaciones y consultas más habituales.</p>
+                </div>
+                <div class="quick-grid">
+                    <article class="quick-card reveal">
+                        <div class="icon-box"><i data-lucide="arrow-left-right"></i></div>
+                        <h3>Transferencias</h3>
+                        <p>Conoce las opciones para enviar dinero.</p>
+                        <a href="./pages/dashboard.html" class="text-link">Conocer más <i data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="quick-card reveal">
+                        <div class="icon-box"><i data-lucide="file-check-2"></i></div>
+                        <h3>Certificados</h3>
+                        <p>Infórmate sobre la consulta de certificados.</p>
+                        <a href="./pages/dashboard.html" class="text-link">Ver información <i data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="quick-card reveal">
+                        <div class="icon-box"><i data-lucide="wallet"></i></div>
+                        <h3>Mis productos</h3>
+                        <p>Conoce alternativas para gestionar tus productos.</p>
+                        <a href="./pages/dashboard.html" class="text-link">Explorar <i data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="quick-card reveal">
+                        <div class="icon-box"><i data-lucide="headset"></i></div>
+                        <h3>Atención al cliente</h3>
+                        <p>Encuentra canales para resolver tus dudas.</p>
+                        <a href="#contacto" class="text-link">Pedir ayuda <i data-lucide="arrow-up-right"></i></a>
+                    </article>
+                </div>
+                <p class="demo-disclaimer"><i data-lucide="info"></i> Estos accesos son demostrativos y no ejecutan
+                    operaciones bancarias.</p>
+            </div>
+        </section>
+
+        <section class="accounts-section section-pad" id="cuentas">
+            <div class="page-width">
+                <div class="section-heading centered reveal">
+                    <span class="eyebrow"><span class="eyebrow-line"></span> Opciones para ti</span>
+                    <h2>Encuentra la cuenta <em>ideal para ti.</em></h2>
+                    <p>Cada persona administra su dinero de una manera distinta. Explora estas modalidades y consulta
+                        sus condiciones por canales oficiales.</p>
+                </div>
+                <div class="account-grid">
+                    <article class="account-card account-light reveal">
+                        <div class="account-top">
+                            <div class="icon-box"><i data-lucide="piggy-bank"></i></div><span class="account-tag">Para
+                                ahorrar y administrar</span>
+                        </div>
+                        <h3>Cuenta de<br><em>ahorros</em></h3>
+                        <p>Una alternativa para guardar y administrar tu dinero en el día a día.</p>
+                        <ul class="feature-list">
+                            <li><i data-lucide="check"></i> Recibir dinero y realizar transferencias.</li>
+                            <li><i data-lucide="check"></i> Consultar y gestionar tus recursos.</li>
+                            <li><i data-lucide="check"></i> Disponibilidad de canales digitales según el producto.</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-dark">Conocer cuenta de ahorros <i
+                                data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="account-card account-dark reveal">
+                        <div class="account-top">
+                            <div class="icon-box icon-box-yellow"><i data-lucide="landmark"></i></div><span
+                                class="account-tag">Para operaciones frecuentes</span>
+                        </div>
+                        <h3>Cuenta<br><em>corriente</em></h3>
+                        <p>Orientada a la administración de recursos y a la gestión de movimientos frecuentes.</p>
+                        <ul class="feature-list">
+                            <li><i data-lucide="check"></i> Gestionar movimientos financieros.</li>
+                            <li><i data-lucide="check"></i> Administrar recursos de forma organizada.</li>
+                            <li><i data-lucide="check"></i> Servicios asociados según condiciones del producto.</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-yellow">Conocer cuenta corriente <i
+                                data-lucide="arrow-up-right"></i></a>
+                    </article>
+                </div>
+                <p class="terms-note">La disponibilidad, requisitos, tarifas y características pueden variar. Verifica
+                    siempre las condiciones vigentes en los canales oficiales del banco.</p>
+            </div>
+        </section>
+
+        <section class="services-section section-pad" id="servicios">
+            <div class="page-width">
+                <div class="section-heading heading-row reveal">
+                    <div><span class="eyebrow"><span class="eyebrow-line"></span> A tu manera</span>
+                        <h2>Tu banco, donde<br><em>lo necesitas.</em></h2>
+                    </div>
+                    <p>Explora servicios que pueden ayudarte a gestionar tus finanzas desde distintos canales.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card service-featured reveal">
+                        <div class="service-number">01 / DIGITAL</div>
+                        <div class="service-icon"><i data-lucide="monitor-smartphone"></i></div>
+                        <h3>Banca virtual</h3>
+                        <p>Consulta información y conoce las opciones de gestión disponibles en los canales digitales.
+                        </p><a href="#preguntas" aria-label="Más información sobre banca virtual"><i
+                                data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-number">03 / ENVÍOS</div>
+                        <div class="service-icon"><i data-lucide="send"></i></div>
+                        <h3>Transferencias</h3>
+                        <p>Infórmate sobre el envío de dinero y las opciones habilitadas para ti.</p><a
+                            href="#preguntas" aria-label="Más información sobre transferencias"><i
+                                data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-number">04 / CONTROL</div>
+                        <div class="service-icon"><i data-lucide="chart-no-axes-combined"></i></div>
+                        <h3>Consulta de movimientos</h3>
+                        <p>Revisa la actividad de tus productos a través de los canales disponibles.</p><a
+                            href="#preguntas" aria-label="Más información sobre movimientos"><i
+                                data-lucide="arrow-up-right"></i></a>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-number">06 / GESTIÓN</div>
+                        <div class="service-icon"><i data-lucide="layers-3"></i></div>
+                        <h3>Administración de productos</h3>
+                        <p>Encuentra información para organizar y gestionar tus productos financieros.</p><a
+                            href="#cuentas" aria-label="Conocer productos"><i data-lucide="arrow-up-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="security-section section-pad">
+            <div class="page-width security-layout">
+                <div class="security-intro reveal"><span class="eyebrow eyebrow-light"><span
+                            class="eyebrow-line"></span> Tu seguridad importa</span>
+                    <h2>La tranquilidad también hace parte de <em>tus finanzas.</em></h2>
+                    <p>Pequeños hábitos pueden ayudarte a proteger tu información y cuidar tu dinero.</p>
+                    <div class="security-stamp"><i data-lucide="shield-check"></i><span>Protege siempre<br>tu
+                            información</span></div>
+                </div>
+                <div class="security-list">
+                    <article class="security-item reveal"><span>01</span>
+                        <div>
+                            <h3>Cuida tus claves</h3>
+                            <p>Nunca compartas contraseñas, claves ni códigos de seguridad.</p>
+                        </div><i data-lucide="lock-keyhole"></i>
+                    </article>
+                    <article class="security-item reveal"><span>02</span>
+                        <div>
+                            <h3>Verifica antes de enviar</h3>
+                            <p>Revisa cuidadosamente los datos del destinatario antes de transferir.</p>
+                        </div><i data-lucide="scan-eye"></i>
+                    </article>
+                    <article class="security-item reveal"><span>03</span>
+                        <div>
+                            <h3>Usa canales oficiales</h3>
+                            <p>Ingresa a los canales del banco escribiendo sus direcciones oficiales.</p>
+                        </div><i data-lucide="badge-check"></i>
+                    </article>
+                    <article class="security-item reveal"><span>04</span>
+                        <div>
+                            <h3>Mantén tus datos al día</h3>
+                            <p>Actualiza tu información de contacto por medios autorizados.</p>
+                        </div><i data-lucide="contact"></i>
+                    </article>
+                    <article class="security-item reveal"><span>05</span>
+                        <div>
+                            <h3>Reporta lo inusual</h3>
+                            <p>Comunícate con el banco si identificas movimientos que no reconoces.</p>
+                        </div><i data-lucide="message-square-warning"></i>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section section-pad" id="preguntas">
+            <div class="page-width faq-layout">
+                <div class="faq-intro reveal"><span class="eyebrow"><span class="eyebrow-line"></span> Estamos para
+                        ayudarte</span>
+                    <h2>Resolvemos tus <em>preguntas.</em></h2>
+                    <p>Encuentra respuestas generales a algunas dudas frecuentes. Para información específica, consulta
+                        los canales oficiales.</p><a href="#contacto" class="text-link">¿Necesitas más ayuda? <i
+                            data-lucide="arrow-up-right"></i></a>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item reveal">
+                        <summary>¿Cuál es la diferencia entre una cuenta de ahorros y una cuenta corriente?<i
+                                data-lucide="plus"></i></summary>
+                        <p>La cuenta de ahorros está orientada a guardar y administrar dinero. La cuenta corriente se
+                            enfoca en gestionar recursos y operaciones frecuentes. Sus características dependen de las
+                            condiciones de cada producto.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Cómo puedo realizar una transferencia?<i data-lucide="plus"></i></summary>
+                        <p>Consulta las opciones habilitadas en los canales digitales oficiales. Antes de confirmar,
+                            verifica el destinatario, los datos y el valor de la operación.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Cómo puedo solicitar un certificado bancario?<i data-lucide="plus"></i></summary>
+                        <p>Revisa las opciones de certificados disponibles en los canales oficiales o solicita
+                            orientación a través de los medios de atención del banco.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Qué debo hacer si olvido mi contraseña?<i data-lucide="plus"></i></summary>
+                        <p>Utiliza únicamente el proceso oficial de recuperación de acceso. No compartas códigos de
+                            verificación ni contraseñas con otras personas.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Cómo puedo abrir una cuenta?<i data-lucide="plus"></i></summary>
+                        <p>Consulta los productos disponibles, requisitos y pasos de apertura en la página oficial o en
+                            una oficina autorizada.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Dónde puedo consultar mis movimientos bancarios?<i data-lucide="plus"></i></summary>
+                        <p>Consulta tus movimientos desde los canales digitales oficiales o solicita orientación en los
+                            puntos de atención autorizados.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Qué debo hacer si detecto un movimiento desconocido?<i data-lucide="plus"></i>
+                        </summary>
+                        <p>Comunícate cuanto antes con el banco mediante un canal oficial para reportar la situación y
+                            recibir instrucciones.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>¿Cómo puedo comunicarme con el banco?<i data-lucide="plus"></i></summary>
+                        <p>Consulta los canales de contacto vigentes en el sitio oficial de Bancolombia. Verifica que
+                            estés usando medios auténticos antes de compartir información.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="attention-section section-pad" id="atencion">
+            <div class="page-width attention-panel reveal">
+                <div class="attention-copy"><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Cerca
+                        de ti</span>
+                    <h2>Estamos más<br><em>cerca de ti.</em></h2>
+                    <p>Elige el canal de atención que mejor se adapte a lo que necesitas.</p><a class="btn btn-yellow"
+                        href="#contacto">Encuentra tu oficina <i data-lucide="arrow-up-right"></i></a>
+                </div>
+                <div class="channel-grid">
+                    <div class="channel-card"><i data-lucide="building-2"></i>
+                        <h3>Sucursales físicas</h3>
+                        <p>Atención presencial y orientación.</p>
+                    </div>
+                    <div class="channel-card"><i data-lucide="banknote"></i>
+                        <h3>Cajeros automáticos</h3>
+                        <p>Operaciones disponibles en cajeros.</p>
+                    </div>
+                    <div class="channel-card"><i data-lucide="store"></i>
+                        <h3>Corresponsales</h3>
+                        <p>Consulta servicios en puntos autorizados.</p>
+                    </div>
+                    <div class="channel-card"><i data-lucide="message-circle"></i>
+                        <h3>Atención digital</h3>
+                        <p>Canales digitales de orientación.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-width location-note"><i data-lucide="map-pin"></i><span>Consulta ubicaciones,
+                    disponibilidad y horarios actualizados directamente en los canales oficiales. Este prototipo no
+                    muestra direcciones verificadas.</span></div>
+        </section>
+
+        <section class="contact-section section-pad" id="contacto">
+            <div class="page-width contact-layout">
+                <div class="contact-copy reveal"><span class="eyebrow"><span class="eyebrow-line"></span>
+                        Hablemos</span>
+                    <h2>Estamos aquí<br><em>para escucharte.</em></h2>
+                    <p>Déjanos tu consulta de demostración. No incluyas información financiera privada.</p>
+                    <div class="contact-detail"><span class="contact-icon"><i data-lucide="message-circle"></i></span>
+                        <div><strong>Canales de ayuda</strong>
+                            <p>Consulta los canales oficiales de atención en el sitio web del banco.</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail"><span class="contact-icon"><i data-lucide="shield-check"></i></span>
+                        <div><strong>Tu información, protegida</strong>
+                            <p>Este formulario es una demostración y no envía datos a Bancolombia.</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form reveal" id="contact-form" novalidate>
+                    <div class="form-heading">
+                        <h3>Cuéntanos, ¿en qué podemos ayudarte?</h3><span>Todos los campos son obligatorios.</span>
+                    </div>
+                    <label for="full-name">Nombre completo</label><input id="full-name" name="name" type="text"
+                        placeholder="Escribe tu nombre" required minlength="3">
+                    <label for="email">Correo electrónico</label><input id="email" name="email" type="email"
+                        placeholder="nombre@correo.com" required>
+                    <label for="topic">Tipo de consulta</label><select id="topic" name="topic" required>
+                        <option value="">Selecciona una opción</option>
+                        <option>Información de productos</option>
+                        <option>Canales digitales</option>
+                        <option>Atención y soporte</option>
+                        <option>Otra consulta</option>
+                    </select>
+                    <label for="message">Mensaje</label><textarea id="message" name="message" rows="4"
+                        placeholder="Escribe tu mensaje..." required minlength="10"></textarea>
+                    <p class="form-warning"><i data-lucide="alert-circle"></i> No ingreses claves, números completos de
+                        tarjetas ni códigos de seguridad.</p>
+                    <button class="btn btn-dark form-submit" type="submit">Enviar mensaje <i
+                            data-lucide="arrow-up-right"></i></button>
+                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width">
+            <div class="footer-main">
+                <div class="footer-brand-col"><a class="brand brand-footer" href="#inicio"><span class="brand-mark"
+                            aria-hidden="true"><span></span><span></span><span></span></span><span
+                            class="brand-name">Bancolombia</span></a>
+                    <p>Soluciones e información para acompañarte en tus decisiones financieras.</p><span
+                        class="footer-prototype">Prototipo académico no oficial</span>
+                </div>
+                <div class="footer-col">
+                    <h3>Explora</h3><a href="#inicio">Inicio</a><a href="#cuentas">Tipos de cuentas</a><a
+                        href="#servicios">Servicios</a><a href="#atencion">Puntos de atención</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Te ayudamos</h3><a href="#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a
+                        href="#atencion">Canales de atención</a><a href="#seguridad">Seguridad digital</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Información</h3><a href="#contacto">Privacidad</a><a href="#contacto">Términos y
+                        condiciones</a><a href="#contacto">Ayuda y soporte</a>
+                    <div class="social-links" aria-label="Redes sociales"><a
+                            href="https://www.instagram.com/bancolombia/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram oficial"><i data-lucide="instagram"></i></a><a
+                            href="https://www.facebook.com/Bancolombia/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook oficial"><i data-lucide="facebook"></i></a><a
+                            href="https://x.com/Bancolombia" target="_blank" rel="noopener noreferrer"
+                            aria-label="X oficial"><i data-lucide="twitter"></i></a><a
+                            href="https://www.youtube.com/user/Bancolombia" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube oficial"><i data-lucide="youtube"></i></a><a
+                            href="https://www.linkedin.com/company/bancolombia/" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn oficial"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Prototipo académico. Todos los derechos reservados.</p>
+                <p>Las condiciones de productos y servicios deben verificarse en los canales oficiales del banco.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Volver al inicio"><i data-lucide="arrow-up"></i></button>
+    <script src="./js/main.js"></script>
 </body>
-</html>
