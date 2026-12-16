@@ -3,26 +3,53 @@ import { API_URL } from "./config.js";
 const isOwnedBy = (userId) => (account) => String(account.userId) === String(userId);
 
 export async function login(email, password) {
-    const res = await fetch(`${API_URL}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "No se pudo iniciar sesión");
-    if (!data?.id) throw new Error("La respuesta no contiene un usuario válido");
-    return data;
+    const res = await fetch(
+        `${API_URL}/users?email=${encodeURIComponent(email)}`
+    );
+    if (!res.ok) {
+        throw new Error("No se pudo conectar con el servidor");
+    }
+    const usuarios = await res.json();
+    // Validar correo y contraseña
+    const usuarioValido = usuarios.find(
+        (u) => u.email === email && u.password === password
+    );
+    if (!usuarioValido) {
+        throw new Error("Correo o contraseña incorrectos");
+    }
+    // Retornar información del usuario
+    return {
+        id: usuarioValido.id,
+        name: usuarioValido.name,
+        email: usuarioValido.email
+    };
 }
 
-export async function registrar(user) {
-    const res = await fetch(`${API_URL}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(user),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "No se pudo registrar el usuario");
-    return data;
+export async function registrar(nuevoUsuario) {
+    const respuestaUsuario = await fetch(`${API_URL}/users`)
+    if (!respuestaUsuario.ok) {
+        throw new Error("No se pudo conectar con el servidor");
+    }
+    const usuarios = await respuestaUsuario.json();
+    const documentoExiste = usuarios.some(
+        (u) => u.document === nuevoUsuario.document
+    );
+    if (documentoExiste) {
+        throw new Error("Este número de documento ya se encuentra registrado");
+    }
+    const respuestaRegistro = await fetch(`${API_URL}/users`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(nuevoUsuario)
+        });
+        const data = await respuestaRegistro.json();
+        
+        if (!respuestaRegistro.ok){
+            throw new Error(data.message || "Error al registrar usuario");
+        }
+        return data
 }
 
 // Solo devuelve cuentas del usuario indicado. Sin usuario no consulta nada: pedir /accounts
