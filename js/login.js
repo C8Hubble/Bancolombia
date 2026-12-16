@@ -15,7 +15,7 @@ btntogglepassword.addEventListener("click", () => {
     inputPassword.type = esPassword ? "text" : "password";
 });
 
-    
+
 
 // Enviar formulario
 formulario.addEventListener("submit", async (e) => {
@@ -46,22 +46,22 @@ formulario.addEventListener("submit", async (e) => {
             id: String(datosUsuario.id),
             userId: String(datosUsuario.id),
         };
-        localStorage.setItem("sesionSucursal", JSON.stringify(datosUsuario));
+        sessionStorage.setItem("sesionSucursal", JSON.stringify(datosUsuario));
         localStorage.setItem("bankSession", JSON.stringify(session));
         localStorage.setItem("bankUserId", session.userId);
         Swal.fire({
             icon: "success",
             title: "¡Bienvenido!",
         });
-        
+
         window.location.href = "./dashboard.html";
     } catch (error) {
         console.error("Error en la petición:", error);
         Swal.fire({
-        icon: "error",
-        title: "Error al iniciar sesión",
-        text: "Usuario o contraseña incorrecta",
-        confirmButtonText: "Entendido"
+            icon: "error",
+            title: "Error al iniciar sesión",
+            text: "Usuario o contraseña incorrecta",
+            confirmButtonText: "Entendido"
         });
     } finally {
         btnSubmit.disabled = false;

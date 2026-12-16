@@ -1,8 +1,9 @@
 import {
-    getAccounts,
-    getUsers,
+    getOwnedAccountsByUser,
+    getUserById,
     getTransactions
 } from "./api.js";
+import { getSessionUserId } from "./sesion.js";
 
 
 
@@ -17,6 +18,10 @@ const fechaHasta = document.getElementById("fecha-hasta-filtro");
 const contenedorNumerosPagina = document.getElementById("numeros-pagina");
 const btnAnterior = document.getElementById("btn-pagina-anterior");
 const btnSiguiente = document.getElementById("btn-pagina-siguiente");
+const saludoUsuario = document.getElementById("saludo-usuario");
+const fechaActual = document.getElementById("fecha-actual");
+
+const userId = getSessionUserId();
 
 const FILAS_POR_PAGINA = 7;
 let paginaActual = 1;
@@ -35,43 +40,68 @@ btnLimpiarFiltros.addEventListener("click", () => {
     mostrarMovimientos(true);
 });
 
-function adaptarMovimientos(transacciones, cuentas, usuarios) {
+function actualizarEncabezado(usuario) {
+    saludoUsuario.textContent = `Hola, ${usuario.name}`;
+    const hoy = new Date();
+    const fecha = new Intl.DateTimeFormat("es-CO", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(hoy);
+    fechaActual.dateTime = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    fechaActual.textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+}
+
+function adaptarMovimientos(transacciones, cuentas, usuario) {
     return transacciones.map(transaccion => {
-        const cuenta = cuentas.find(c => c.id === transaccion.accountId);
-        const usuario = usuarios.find(u => u.id === cuenta?.userId);
+        const cuenta = cuentas.find(c =>
+            String(c.id) === String(transaccion.accountId)
+        );
+        const cuentaOrigen = cuentas.find(c =>
+            String(c.id) === String(transaccion.sourceAccountId)
+        );
+        const cuentaDestino = cuentas.find(c =>
+            String(c.id) === String(transaccion.destinationAccountId)
+        );
+        const cuentaMovimiento = cuenta || cuentaOrigen || cuentaDestino;
+        const esEntradaPropia = !cuenta && !cuentaOrigen && Boolean(cuentaDestino);
+        const tipoOriginal = transaccion.type || (esEntradaPropia ? "deposit" : "transfer");
 
         return {
             id: transaccion.id,
-            accountId: transaccion.accountId,
+            accountId: cuentaMovimiento?.id ?? transaccion.accountId,
             descripcion: transaccion.description,
             usuario: {
-                nombre: usuario?.name || "Usuario desconocido"
+                nombre: usuario.name || "Usuario desconocido"
             },
-            tipo: transaccion.type === "deposit"
+            tipo: tipoOriginal === "deposit" || esEntradaPropia
                 ? "entrada"
-                : transaccion.type === "transfer"
+                : tipoOriginal === "transfer"
                     ? "salida"
                     : "retiro",
-            etiqueta: transaccion.type === "deposit"
+            etiqueta: tipoOriginal === "deposit" || esEntradaPropia
                 ? "Depósito"
-                : transaccion.type === "transfer"
+                : tipoOriginal === "transfer"
                     ? "Transferencia enviada"
                     : "Retiro",
-            tipoOriginal: transaccion.type,
-            cuenta: cuenta
-                ? `Ahorros **** ${cuenta.number.slice(-4)}`
+            tipoOriginal,
+            cuenta: cuentaMovimiento
+                ? `Ahorros **** ${cuentaMovimiento.number.slice(-4)}`
                 : "Cuenta desconocida",
-            fecha: new Date(transaccion.date).toLocaleString("es-CO"),
-            fechaOriginal: transaccion.date,
-            valor: transaccion.type === "deposit"
-                ? transaccion.amount
-                : -transaccion.amount
+            fecha: transaccion.date
+                ? new Date(transaccion.date).toLocaleString("es-CO")
+                : "Fecha no disponible",
+            fechaOriginal: transaccion.date || "",
+            valor: tipoOriginal === "deposit" || esEntradaPropia
+                ? Math.abs(Number(transaccion.amount))
+                : -Math.abs(Number(transaccion.amount))
         };
     });
 }
 
 function cargarFiltroCuentas(cuentas) {
-    filtroCuenta.innerHTML = `<option value="">Todas las cuentas</option>`;
+    filtroCuenta.innerHTML = `<option value="">Todas mis cuentas</option>`;
     cuentas.forEach(cuenta => {
         filtroCuenta.innerHTML += `
             <option value="${cuenta.id}">
@@ -105,13 +135,21 @@ function obtenerCuentaInicial() {
 
 async function cargarDatos() {
     try {
-        const [cuentas, usuarios, transacciones] = await Promise.all([
-            getAccounts(),
-            getUsers(),
+        if (!userId) throw new Error("No se encontró una sesión de usuario activa.");
+        const [cuentas, usuario, transacciones] = await Promise.all([
+            getOwnedAccountsByUser(userId),
+            getUserById(userId),
             getTransactions()
         ]);
 
-        movimientos = adaptarMovimientos(transacciones, cuentas, usuarios);
+        actualizarEncabezado(usuario);
+        const idsCuentasUsuario = new Set(cuentas.map(cuenta => String(cuenta.id)));
+        const transaccionesUsuario = transacciones.filter(transaccion =>
+            idsCuentasUsuario.has(String(transaccion.accountId)) ||
+            idsCuentasUsuario.has(String(transaccion.sourceAccountId)) ||
+            idsCuentasUsuario.has(String(transaccion.destinationAccountId))
+        );
+        movimientos = adaptarMovimientos(transaccionesUsuario, cuentas, usuario);
         cargarFiltroCuentas(cuentas);
 
         const cuentaInicial = obtenerCuentaInicial();

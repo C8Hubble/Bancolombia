@@ -12,8 +12,10 @@ import {
 } from "./formato.js";
 import { isVisible, renderStatusTag } from "./estado-cuenta.js";
 import { clearSession, getSessionUserId } from "./sesion.js";
+import { getSessionUserId } from "./sesion.js";
 
-const sessionUserId = getSessionUserId();
+const sessionUserId = getSessionUserId(); 
+
 
 const accountList = document.querySelector("#account-list");
 const accountsMessage = document.querySelector("#accounts-status");

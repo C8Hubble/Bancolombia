@@ -2,29 +2,16 @@ import {
   getUsers,
   getOwnedAccountsByUser,
   getAccountByNumber,
+  getTransactions,
   createDeposit,
   createWithdrawal,
   createThirdPartyTransfer,
   createOwnTransfer,
 } from "./api.js";
+import { getSessionUserId } from "./sesion.js";
 
-function readSessionUserId() {
-  if (window.BANK_SESSION?.userId) return String(window.BANK_SESSION.userId);
+const sessionUserId = getSessionUserId(); 
 
-  try {
-    const storedSession = JSON.parse(localStorage.getItem("bankSession") || "null");
-    if (storedSession?.userId || storedSession?.id) {
-      return String(storedSession.userId || storedSession.id);
-    }
-  } catch {
-    localStorage.removeItem("bankSession");
-  }
-
-  // Compatibilidad temporal con la prueba manual desde DevTools.
-  return localStorage.getItem("bankUserId") || "1";
-}
-
-let sessionUserId = readSessionUserId();
 const profileName = document.querySelector("#perfil-nombre");
 const profileAvatar = document.querySelector("#perfil-avatar");
 const greeting = document.querySelector("#saludo-usuario");
@@ -243,7 +230,72 @@ function applyOperation(type, resetAmount = false) {
 async function loadAccounts(showError = true) {
   if (Swal.isVisible()) return;
   try {
-    accounts = await getOwnedAccountsByUser(sessionUserId);
+    const [ownedAccounts, transactions] = await Promise.all([
+      getOwnedAccountsByUser(sessionUserId),
+      getTransactions(),
+    ]);
+    const transactionPositions = new Map(
+      transactions.map((transaction, index) => [String(transaction.id), index]),
+    );
+    const latestTransactions = new Map();
+    transactions.forEach((transaction) => {
+      if (
+        transaction.accountId === undefined ||
+        transaction.accountId === null ||
+        !Number.isFinite(Number(transaction.balanceAfter))
+      ) return;
+      const current = latestTransactions.get(String(transaction.accountId));
+      if (
+        !current ||
+        new Date(transaction.date) > new Date(current.date) ||
+        (new Date(transaction.date).getTime() === new Date(current.date).getTime() &&
+          Number(transaction.id) > Number(current.id))
+      ) {
+        latestTransactions.set(String(transaction.accountId), transaction);
+      }
+    });
+    const balances = new Map(
+      ownedAccounts.map((account) => [String(account.id), Number(account.balance)]),
+    );
+    latestTransactions.forEach((transaction, accountId) => {
+      balances.set(accountId, Number(transaction.balanceAfter));
+    });
+    const lastKnownTransactionPositions = new Map(
+      [...latestTransactions].map(([accountId, transaction]) => [
+        accountId,
+        transactionPositions.get(String(transaction.id)),
+      ]),
+    );
+    transactions.forEach((transaction, transactionPosition) => {
+      if (
+        transaction.accountId !== undefined ||
+        Number.isFinite(Number(transaction.balanceAfter)) ||
+        transaction.sourceAccountId === undefined ||
+        transaction.destinationAccountId === undefined
+      ) return;
+      const amount = Number(transaction.amount);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+      const sourceId = String(transaction.sourceAccountId);
+      const destinationId = String(transaction.destinationAccountId);
+      const lastSourcePosition = lastKnownTransactionPositions.get(sourceId);
+      const lastDestinationPosition = lastKnownTransactionPositions.get(destinationId);
+      if (
+        balances.has(sourceId) &&
+        (lastSourcePosition === undefined || transactionPosition > lastSourcePosition)
+      ) {
+        balances.set(sourceId, balances.get(sourceId) - amount);
+      }
+      if (
+        balances.has(destinationId) &&
+        (lastDestinationPosition === undefined || transactionPosition > lastDestinationPosition)
+      ) {
+        balances.set(destinationId, balances.get(destinationId) + amount);
+      }
+    });
+    accounts = ownedAccounts.map((account) => {
+      const balance = balances.get(String(account.id));
+      return Number.isFinite(balance) ? { ...account, balance } : account;
+    });
     renderAccounts();
   } catch (error) {
     accountSelect.innerHTML =
@@ -425,45 +477,66 @@ form.addEventListener("submit", async (event) => {
   try {
     const result = isWithdrawal
       ? await createWithdrawal({
-          accountId: account.id,
-          amount,
-          description: descriptionInput.value,
-        })
+        accountId: account.id,
+        amount,
+        description: descriptionInput.value,
+      })
       : isTransfer
         ? isOwnTransfer
           ? await createOwnTransfer({
-              sourceAccountId: account.id,
-              destinationAccountId: destination.id,
-              amount,
-              description: descriptionInput.value,
-            })
-          : await createThirdPartyTransfer({
-              sourceAccountId: account.id,
-              destinationAccountNumber: destinationInput.value,
-              amount,
-              description: descriptionInput.value,
-            })
-        : await createDeposit({
-            accountId: account.id,
+            sourceAccountId: account.id,
+            destinationAccountId: destination.id,
             amount,
             description: descriptionInput.value,
-          });
-    accounts = result.accounts
-      ? accounts.map(
-          (item) =>
-            result.accounts.find((updated) => updated.id === item.id) || item,
-        )
-      : accounts.map((item) =>
-          item.id === result.account.id ? result.account : item,
-        );
+          })
+          : await createThirdPartyTransfer({
+            sourceAccount: account,
+            destinationAccount: destination,
+            amount,
+            description: descriptionInput.value,
+          })
+        : await createDeposit({
+          account,
+          amount,
+          description: descriptionInput.value,
+        });
+    const transaction = result.transaction || {
+      ...result,
+      accountId: result.accountId ?? account.id,
+      type: result.type || operationType,
+      amount: result.amount ?? amount,
+      date: result.date || new Date().toISOString(),
+      targetAccount: result.targetAccount ?? destination?.number ?? null,
+    };
+    if (result.accounts) {
+      accounts = accounts.map(
+        (item) =>
+          result.accounts.find((updated) => updated.id === item.id) || item,
+      );
+    } else if (result.account) {
+      accounts = accounts.map((item) =>
+        item.id === result.account.id ? result.account : item,
+      );
+    } else if (isOwnTransfer) {
+      accounts = accounts.map((item) => {
+        if (String(item.id) === String(account.id)) {
+          return { ...item, balance: Number(item.balance) - amount };
+        }
+        if (String(item.id) === String(destination.id)) {
+          return { ...item, balance: Number(item.balance) + amount };
+        }
+        return item;
+      });
+    } else {
+      throw new Error("El servidor guardó la operación, pero devolvió una respuesta inesperada.");
+    }
     renderAccounts();
-    const sourceBalance =
-      result.account?.balance ??
-      result.accounts?.find((item) => item.id === account.id)?.balance ??
-      0;
+    const sourceBalance = accounts.find(
+      (item) => String(item.id) === String(account.id),
+    )?.balance ?? 0;
     await Swal.fire({
       title: "Operación exitosa",
-      html: receiptHtml(result.transaction, account, destination, sourceBalance),
+      html: receiptHtml(transaction, account, destination, sourceBalance),
       icon: "success",
       timer: null,
       showConfirmButton: true,
@@ -474,6 +547,7 @@ form.addEventListener("submit", async (event) => {
       confirmButtonColor: "#2C2A29",
     });
   } catch (error) {
+    console.error("Error al procesar la operación:", error);
     await persistentAlert(
       "No fue posible completar la operación",
       error.message,
