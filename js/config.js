@@ -1,1 +1,1 @@
-export const API_URL = "https://bancolombia-production-c4c06f01.up.railway.app";
+export const API_URL = "https://bd-bancolombia-production-bbea6fcc.up.railway.app";
