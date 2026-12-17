@@ -228,10 +228,6 @@ document.addEventListener("account:closed", (event) => {
   }
 });
 
-document.querySelector("#cerrar-sesion").addEventListener("click", () => {
-  clearSession();
-  window.location.href = "../index.html";
-});
 
 renderToday();
 loadAccounts();
