@@ -72,7 +72,7 @@ function pintarDatos(usuario) {
 
 function pintarCuentaySaldo(cuentas) {
     const listaCuenta = document.querySelector('section[aria-labelledby="accounts-heading"] ul');
-    const saldoTotalE = document.getElementById('total-balance-value');
+    const saldoTotalE = document.querySelector('section[aria-labelledby="hero-balance-label"] data');
 
     listaCuenta.innerHTML = '';
     let saldoTotal = 0;
@@ -82,7 +82,8 @@ function pintarCuentaySaldo(cuentas) {
         checking: 'Cuenta Corriente'
     };
     cuentas.forEach(cuenta => {
-        saldoTotal += Number(cuenta.balance);
+        const balanceNumerico = Number(cuenta.balance) || 0;
+        saldoTotal += balanceNumerico;
         const idElementoSaldo = cuenta.type === 'saving' ? 'saving-balance-value' : 'checking-balance-value';
         const saldoFormateado = formatearCOP(cuenta.balance)
 
@@ -111,7 +112,7 @@ function pintarCuentaySaldo(cuentas) {
     });
 
     const totalFormateado = `${formatearCOP(saldoTotal)} COP`;
-    saldoTotalE.value = saldoTotal;
+    saldoTotalE.setAttribute('value', saldoTotal);
     saldoTotalE.dataset.balance = totalFormateado;
     saldoTotalE.textContent = totalFormateado;
 }

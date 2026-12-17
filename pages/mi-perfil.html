@@ -70,7 +70,7 @@
                         class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Cerrar sesión</button>
             </div>
         </aside>
-        <main class="col-12 col-md p-3 p-md-4">
+        <div class="col-12 col-md d-flex flex-column p-0">
             <header
                 class="topbar d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 px-md-4 py-2 mb-4">
                 <div>
@@ -81,191 +81,199 @@
                     <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Sesión protegida · Cifrado TLS
                 </span>
             </header>
+            <main class="col-12 col-md p-3 p-md-4">
 
-            <article>
-                <h1>Mi perfil</h1>
-                <p>Actualiza los datos de contacto y gestiona la contraseña de acceso de tu sucursal virtual</p>
-            </article>
+                <article>
+                    <h1>Mi perfil</h1>
+                    <p>Actualiza los datos de contacto y gestiona la contraseña de acceso de tu sucursal virtual</p>
+                </article>
 
-            <section class="mt-4">
-                <div class="container-fluid px-0">
-                    <div class="row g-4">
-                        <!-- Card 1: Datos personales -->
-                        <div class="col-12 col-lg-6">
-                            <article class="card perfil-card h-100">
-                                <div class="card-body p-4 d-flex flex-column">
-                                    <div
-                                        class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
-                                        <h2 class="h4 fw-bold mb-0">Datos personales</h2>
-                                        <span
-                                            class="badge rounded-pill bg-success-subtle text-success fw-semibold px-3 py-2">
-                                            Verificado
-                                        </span>
+                <section class="mt-4">
+                    <div class="container-fluid px-0">
+                        <div class="row g-4">
+                            <!-- Card 1: Datos personales -->
+                            <div class="col-12 col-lg-6">
+                                <article class="card perfil-card h-100">
+                                    <div class="card-body p-4 d-flex flex-column">
+                                        <div
+                                            class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                                            <h2 class="h4 fw-bold mb-0">Datos personales</h2>
+                                            <span
+                                                class="badge rounded-pill bg-success-subtle text-success fw-semibold px-3 py-2">
+                                                Verificado
+                                            </span>
+                                        </div>
+
+                                        <form id="form-datos-personales" class="d-flex flex-column gap-3 flex-grow-1">
+                                            <div>
+                                                <label for="nombre" class="form-label fw-bold small mb-1">Nombre</label>
+                                                <input id="nombre" type="text" class="form-control perfil-input"
+                                                    placeholder="Camila Mendoza">
+                                            </div>
+
+                                            <div>
+                                                <label for="documento"
+                                                    class="form-label fw-bold small mb-1">Documento</label>
+                                                <div class="input-group perfil-input-group">
+                                                    <input id="documento" type="text"
+                                                        class="form-control perfil-input perfil-input-locked"
+                                                        value="C.C. 1.020.784.312" readonly>
+                                                    <span class="input-group-text perfil-addon perfil-input-locked"
+                                                        aria-hidden="true">
+                                                        <i class="bi bi-lock"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label for="fecha-nacimiento"
+                                                    class="form-label fw-bold small mb-1">Fecha de
+                                                    nacimiento</label>
+                                                <input id="fecha-nacimiento" type="date"
+                                                    class="form-control perfil-input" value="1994-05-18">
+                                            </div>
+
+                                            <div>
+                                                <label for="correo" class="form-label fw-bold small mb-1">Correo</label>
+                                                <input id="correo" type="email" class="form-control perfil-input"
+                                                    placeholder="camila.mendoza@correo.co">
+                                            </div>
+
+                                            <div>
+                                                <label for="telefono"
+                                                    class="form-label fw-bold small mb-1">Teléfono</label>
+                                                <input id="telefono" type="tel" class="form-control perfil-input"
+                                                    placeholder="+57 314 582 9041">
+                                            </div>
+
+                                            <div class="pt-3 mt-auto border-top">
+                                                <button type="submit"
+                                                    class="btn btn-guardar-cambios rounded-pill fw-semibold px-4 py-2">
+                                                    Guardar cambios
+                                                </button>
+                                            </div>
+                                        </form>
                                     </div>
+                                </article>
+                            </div>
 
-                                    <form id="form-datos-personales" class="d-flex flex-column gap-3 flex-grow-1">
-                                        <div>
-                                            <label for="nombre" class="form-label fw-bold small mb-1">Nombre</label>
-                                            <input id="nombre" type="text" class="form-control perfil-input"
-                                                placeholder="Camila Mendoza">
+                            <!-- Card 2: Seguridad y contraseña -->
+                            <div class="col-12 col-lg-6">
+                                <article class="card perfil-card h-100">
+                                    <div class="card-body p-4 d-flex flex-column">
+                                        <div class="pb-3 mb-3 border-bottom">
+                                            <h2 class="h4 fw-bold mb-1">Seguridad y contraseña</h2>
+                                            <p class="text-secondary small mb-0">
+                                                Usa una contraseña de 4 números
+                                            </p>
                                         </div>
 
-                                        <div>
-                                            <label for="documento"
-                                                class="form-label fw-bold small mb-1">Documento</label>
-                                            <div class="input-group perfil-input-group">
-                                                <input id="documento" type="text"
-                                                    class="form-control perfil-input perfil-input-locked"
-                                                    value="C.C. 1.020.784.312" readonly>
-                                                <span class="input-group-text perfil-addon perfil-input-locked"
-                                                    aria-hidden="true">
-                                                    <i class="bi bi-lock"></i>
-                                                </span>
+                                        <form id="form-seguridad" class="d-flex flex-column gap-3 flex-grow-1">
+                                            <div>
+                                                <label for="contrasena-actual"
+                                                    class="form-label fw-bold small mb-1">Contraseña actual</label>
+                                                <div class="input-group perfil-input-group">
+                                                    <input id="contrasena-actual" type="password"
+                                                        class="form-control perfil-input border-end-0"
+                                                        placeholder="Ingresa tu contraseña actual">
+                                                    <button type="button" class="btn perfil-addon border-start-0"
+                                                        data-toggle-password="contrasena-actual"
+                                                        aria-label="Mostrar u ocultar contraseña actual">
+                                                        <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg"
+                                                            width="20" height="20" fill="none" viewBox="0 0 24 24"
+                                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                                        </svg>
+                                                        <svg class="icon-eye-off d-none"
+                                                            xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                            fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        <div>
-                                            <label for="fecha-nacimiento" class="form-label fw-bold small mb-1">Fecha de
-                                                nacimiento</label>
-                                            <input id="fecha-nacimiento" type="date" class="form-control perfil-input"
-                                                value="1994-05-18">
-                                        </div>
+                                            <div>
+                                                <label for="nueva-contrasena"
+                                                    class="form-label fw-bold small mb-1">Nueva
+                                                    contraseña</label>
+                                                <div class="input-group perfil-input-group">
+                                                    <input id="nueva-contrasena" type="password"
+                                                        class="form-control perfil-input border-end-0"
+                                                        placeholder="Ingresa tu nueva contraseña">
+                                                    <button type="button" class="btn perfil-addon border-start-0"
+                                                        data-toggle-password="nueva-contrasena"
+                                                        aria-label="Mostrar u ocultar nueva contraseña">
+                                                        <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg"
+                                                            width="20" height="20" fill="none" viewBox="0 0 24 24"
+                                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                                        </svg>
+                                                        <svg class="icon-eye-off d-none"
+                                                            xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                            fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
 
-                                        <div>
-                                            <label for="correo" class="form-label fw-bold small mb-1">Correo</label>
-                                            <input id="correo" type="email" class="form-control perfil-input"
-                                                placeholder="camila.mendoza@correo.co">
-                                        </div>
+                                            <div>
+                                                <label for="confirmar-contrasena"
+                                                    class="form-label fw-bold small mb-1">Confirmar contraseña</label>
+                                                <div class="input-group perfil-input-group">
+                                                    <input id="confirmar-contrasena" type="password"
+                                                        class="form-control perfil-input border-end-0"
+                                                        placeholder="Repite la nueva contraseña">
+                                                    <button type="button" class="btn perfil-addon border-start-0"
+                                                        data-toggle-password="confirmar-contrasena"
+                                                        aria-label="Mostrar u ocultar confirmación de contraseña">
+                                                        <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg"
+                                                            width="20" height="20" fill="none" viewBox="0 0 24 24"
+                                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                                        </svg>
+                                                        <svg class="icon-eye-off d-none"
+                                                            xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                            fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                                            stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
 
-                                        <div>
-                                            <label for="telefono" class="form-label fw-bold small mb-1">Teléfono</label>
-                                            <input id="telefono" type="tel" class="form-control perfil-input"
-                                                placeholder="+57 314 582 9041">
-                                        </div>
-
-                                        <div class="pt-3 mt-auto border-top">
-                                            <button type="submit"
-                                                class="btn btn-guardar-cambios rounded-pill fw-semibold px-4 py-2">
-                                                Guardar cambios
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 2: Seguridad y contraseña -->
-                        <div class="col-12 col-lg-6">
-                            <article class="card perfil-card h-100">
-                                <div class="card-body p-4 d-flex flex-column">
-                                    <div class="pb-3 mb-3 border-bottom">
-                                        <h2 class="h4 fw-bold mb-1">Seguridad y contraseña</h2>
-                                        <p class="text-secondary small mb-0">
-                                            Usa una contraseña de 4 números
-                                        </p>
+                                            <div class="pt-3 mt-auto border-top">
+                                                <button type="submit"
+                                                    class="btn btn-actualizar-contrasena rounded-pill fw-semibold px-4 py-2">
+                                                    Actualizar contraseña
+                                                </button>
+                                            </div>
+                                        </form>
                                     </div>
-
-                                    <form id="form-seguridad" class="d-flex flex-column gap-3 flex-grow-1">
-                                        <div>
-                                            <label for="contrasena-actual"
-                                                class="form-label fw-bold small mb-1">Contraseña actual</label>
-                                            <div class="input-group perfil-input-group">
-                                                <input id="contrasena-actual" type="password"
-                                                    class="form-control perfil-input border-end-0"
-                                                    placeholder="Ingresa tu contraseña actual">
-                                                <button type="button" class="btn perfil-addon border-start-0"
-                                                    data-toggle-password="contrasena-actual"
-                                                    aria-label="Mostrar u ocultar contraseña actual">
-                                                    <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20"
-                                                        height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                                        stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                                    </svg>
-                                                    <svg class="icon-eye-off d-none" xmlns="http://www.w3.org/2000/svg"
-                                                        width="20" height="20" fill="none" viewBox="0 0 24 24"
-                                                        stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label for="nueva-contrasena" class="form-label fw-bold small mb-1">Nueva
-                                                contraseña</label>
-                                            <div class="input-group perfil-input-group">
-                                                <input id="nueva-contrasena" type="password"
-                                                    class="form-control perfil-input border-end-0"
-                                                    placeholder="Ingresa tu nueva contraseña">
-                                                <button type="button" class="btn perfil-addon border-start-0"
-                                                    data-toggle-password="nueva-contrasena"
-                                                    aria-label="Mostrar u ocultar nueva contraseña">
-                                                    <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20"
-                                                        height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                                        stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                                    </svg>
-                                                    <svg class="icon-eye-off d-none" xmlns="http://www.w3.org/2000/svg"
-                                                        width="20" height="20" fill="none" viewBox="0 0 24 24"
-                                                        stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label for="confirmar-contrasena"
-                                                class="form-label fw-bold small mb-1">Confirmar contraseña</label>
-                                            <div class="input-group perfil-input-group">
-                                                <input id="confirmar-contrasena" type="password"
-                                                    class="form-control perfil-input border-end-0"
-                                                    placeholder="Repite la nueva contraseña">
-                                                <button type="button" class="btn perfil-addon border-start-0"
-                                                    data-toggle-password="confirmar-contrasena"
-                                                    aria-label="Mostrar u ocultar confirmación de contraseña">
-                                                    <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20"
-                                                        height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                                        stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                                    </svg>
-                                                    <svg class="icon-eye-off d-none" xmlns="http://www.w3.org/2000/svg"
-                                                        width="20" height="20" fill="none" viewBox="0 0 24 24"
-                                                        stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <div class="pt-3 mt-auto border-top">
-                                            <button type="submit"
-                                                class="btn btn-actualizar-contrasena rounded-pill fw-semibold px-4 py-2">
-                                                Actualizar contraseña
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </article>
+                                </article>
+                            </div>
                         </div>
                     </div>
-                </div>
+        </div>
+        </section>
+        </main>
     </div>
-    </section>
 
-    </main>
     </div>
 
 
