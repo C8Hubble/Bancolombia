@@ -8,6 +8,16 @@ const date = document.getElementById("date");
 const email = document.getElementById("email");
 const phone = document.getElementById("phone");
 const password = document.getElementById("password");
+const btntogglepassword = document.getElementById("btntogglePassword");
+const inputPassword = document.getElementById("password");
+
+
+// Mostrar u ocultar contraseña
+btntogglepassword.addEventListener("click", () => {
+    const esPassword = inputPassword.type === "password";
+    inputPassword.type = esPassword ? "text" : "password";
+});
+
 
 // Función auxiliar para cambiar los estilos del contenedor sin repetir código
 function marcarEstado(idContenedor, esValido) {

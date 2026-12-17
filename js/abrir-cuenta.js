@@ -112,7 +112,7 @@ function showResult(success, payload) {
 async function openAccount({ type, alias }) {
   const number = await generateAccountNumber(isAccountNumberTaken);
   const account = {
-    userId: Number(sessionUserId),
+    userId: /^\d+$/.test(String(sessionUserId)) ? Number(sessionUserId) : String(sessionUserId),
     number,
     type,
     balance: 0,
@@ -124,7 +124,7 @@ async function openAccount({ type, alias }) {
   if (type === "savings") account.pocketsBalance = 0;
 
   const created = await createAccount(account);
-  if (String(created?.userId) !== sessionUserId || created.number !== number) {
+  if (String(created?.userId) !== String(sessionUserId) || String(created?.number) !== String(number)) {
     throw new Error("La respuesta del servidor no corresponde a la cuenta solicitada");
   }
   return created;

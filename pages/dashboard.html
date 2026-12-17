@@ -12,96 +12,115 @@
 
     <!-- Tailwind CSS + Tokens del Sistema de Diseño -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="13c3863480849d0a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#FDDA24',
-        'on-primary': '#2C2A29',
-        'primary-container': '#FFF1BE',
-        'on-primary-container': '#221B00',
-        'secondary': '#2C2A29',
-        'on-secondary': '#FFFFFF',
-        'secondary-container': '#F5EFED',
-        'on-secondary-container': '#1D1B1A',
-        'surface': '#F7F7F7',
-        'surface-container': '#FFFFFF',
-        'surface-container-low': '#FAFAFA',
-        'surface-container-high': '#F0EFED',
-        'on-surface': '#2C2A29',
-        'on-surface-variant': '#6E6A65',
-        'outline': '#E5E5E5',
-        'outline-variant': '#CBC5BF',
-        'success': '#00875A',
-        'on-success': '#FFFFFF',
-        'success-container': '#E6F9F3',
-        'on-success-container': '#005235',
-        'error': '#D93025',
-        'on-error': '#FFFFFF',
-        'error-container': '#FCE8E6',
-        'on-error-container': '#930004',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '40px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Nunito Sans"', 'sans-serif'],
-        'label': ['"Nunito Sans"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+    <script id="tailwind-config" data-stitch-original-src="13c3863480849d0a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FDDA24',
+                        'on-primary': '#2C2A29',
+                        'primary-container': '#FFF1BE',
+                        'on-primary-container': '#221B00',
+                        'secondary': '#2C2A29',
+                        'on-secondary': '#FFFFFF',
+                        'secondary-container': '#F5EFED',
+                        'on-secondary-container': '#1D1B1A',
+                        'surface': '#F7F7F7',
+                        'surface-container': '#FFFFFF',
+                        'surface-container-low': '#FAFAFA',
+                        'surface-container-high': '#F0EFED',
+                        'on-surface': '#2C2A29',
+                        'on-surface-variant': '#6E6A65',
+                        'outline': '#E5E5E5',
+                        'outline-variant': '#CBC5BF',
+                        'success': '#00875A',
+                        'on-success': '#FFFFFF',
+                        'success-container': '#E6F9F3',
+                        'on-success-container': '#005235',
+                        'error': '#D93025',
+                        'on-error': '#FFFFFF',
+                        'error-container': '#FCE8E6',
+                        'on-error-container': '#930004',
+                    },
+                    borderRadius: {
+                        'sm': '8px',
+                        'DEFAULT': '12px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '32px',
+                    },
+                    fontFamily: {
+                        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body': ['"Nunito Sans"', 'sans-serif'],
+                        'label': ['"Nunito Sans"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '220ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
     <link rel="stylesheet" href="../styles/navegacion.css">
 </head>
 
@@ -118,8 +137,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- LOGO -->
                 <div class="flex items-center gap-gutter-md mb-gutter-xl">
 
-                    <span class="portal-icon" aria-hidden="true"><img class="portal-logo" src="../img/LogoBancolombia.png"
-                            alt=""></span>
+                    <span class="portal-icon" aria-hidden="true"><img class="portal-logo"
+                            src="../img/LogoBancolombia.png" alt=""></span>
 
                     <div>
                         <p class="font-display font-bold text-title-lg">
@@ -140,7 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </div>
 
                     <div class="min-w-0">
-                        <p class="font-bold text-body-md truncate">
+                        <p class="font-bold text-body-md truncate" id="Nombre">
                             Camila Mendoza
                         </p>
                         <p class="text-body-sm text-on-surface-variant">
@@ -153,11 +172,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- NAVEGACIÓN -->
                 <nav aria-label="Menú principal">
                     <ul class="sidebar-nav">
-                        <li><a id="nav-inicio" class="nav-link active" href="./dashboard.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a></li>
-                        <li><a id="nav-cuentas" class="nav-link" href="./mis-cuentas.html"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>Mis cuentas</a></li>
-                        <li><a id="nav-operaciones" class="nav-link" href="./operaciones.html"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>Operaciones</a></li>
-                        <li><a id="nav-historial" class="nav-link" href="./historial.html"><span class="material-symbols-outlined" aria-hidden="true">history</span>Historial</a></li>
-                        <li><a id="nav-perfil" class="nav-link" href="./mi-perfil.html"><span class="material-symbols-outlined" aria-hidden="true">account_circle</span>Mi perfil</a></li>
+                        <li><a id="nav-inicio" class="nav-link active" href="./dashboard.html" aria-current="page"><span
+                                    class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a></li>
+                        <li><a id="nav-cuentas" class="nav-link" href="./mis-cuentas.html"><span
+                                    class="material-symbols-outlined"
+                                    aria-hidden="true">account_balance_wallet</span>Mis cuentas</a></li>
+                        <li><a id="nav-operaciones" class="nav-link" href="./operaciones.html"><span
+                                    class="material-symbols-outlined"
+                                    aria-hidden="true">swap_horiz</span>Operaciones</a></li>
+                        <li><a id="nav-historial" class="nav-link" href="./historial.html"><span
+                                    class="material-symbols-outlined" aria-hidden="true">history</span>Historial</a>
+                        </li>
+                        <li><a id="nav-perfil" class="nav-link" href="./mi-perfil.html"><span
+                                    class="material-symbols-outlined" aria-hidden="true">account_circle</span>Mi
+                                perfil</a></li>
                     </ul>
                 </nav>
 
@@ -166,10 +194,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- CERRAR SESIÓN -->
             <footer class="mt-auto pt-3 border-top">
 
-                <button id="logout-btn"
-                        type="button"
-                        data-action="logout"
-                        class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-outline bg-white text-on-surface font-bold text-body-md hover:bg-surface-container-low transition-colors">
+                <button id="logout-btn" type="button" data-action="logout"
+                    class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-outline bg-white text-on-surface font-bold text-body-md hover:bg-surface-container-low transition-colors">
 
                     <span class="material-symbols-outlined" aria-hidden="true">logout</span>
                     Cerrar sesión
@@ -410,38 +436,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         </div>
     </div>
-
-    <!-- ==================== LÓGICA JS ==================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const toggleBtn = document.getElementById('toggle-balance-btn');
-            const toggleIcon = document.getElementById('toggle-balance-icon');
-            const totalBalance = document.getElementById('total-balance-value');
-            const accountBalances = document.querySelectorAll('.account-balance');
-            let isBalanceHidden = false;
-
-            // Alternar visibilidad del saldo total y saldos de cuentas
-            const toggleBalances = () => {
-                isBalanceHidden = !isBalanceHidden;
-
-                toggleBtn.setAttribute('aria-pressed', String(isBalanceHidden));
-                toggleBtn.setAttribute('aria-label', isBalanceHidden ? 'Mostrar saldo total' : 'Ocultar saldo total');
-                toggleIcon.textContent = isBalanceHidden ? 'visibility_off' : 'visibility';
-
-                totalBalance.textContent = isBalanceHidden
-                    ? '$ •••••••• COP'
-                    : totalBalance.dataset.balance;
-
-                accountBalances.forEach((el) => {
-                    el.textContent = isBalanceHidden ? '$ ••••••' : el.dataset.balance;
-                });
-            };
-
-            toggleBtn?.addEventListener('click', toggleBalances);
-        });
-    </script>
-
-
+    <script type="module" src="../js/dashboard.js"></script>
+    <script src="../js/guardian.js"></script>
 </body>
 
 </html>
