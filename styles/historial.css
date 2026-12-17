@@ -60,6 +60,10 @@ main section:first-child p {
     border-color: var(--bancolombia-amarillo);
 }
 
+#fecha-actual {
+    font-size: 0.75rem; /* 12px */
+}
+
 /* Filtros */
 
 main section:nth-child(2) {

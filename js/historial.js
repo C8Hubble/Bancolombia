@@ -20,6 +20,8 @@ const btnAnterior = document.getElementById("btn-pagina-anterior");
 const btnSiguiente = document.getElementById("btn-pagina-siguiente");
 const saludoUsuario = document.getElementById("saludo-usuario");
 const fechaActual = document.getElementById("fecha-actual");
+const historialNombre = document.getElementById("historial-nombre");
+const historialAvatar = document.getElementById("historial-avatar");
 
 const userId = getSessionUserId();
 
@@ -41,7 +43,17 @@ btnLimpiarFiltros.addEventListener("click", () => {
 });
 
 function actualizarEncabezado(usuario) {
-    saludoUsuario.textContent = `Hola, ${usuario.name}`;
+    const nombre = usuario.name?.trim() || "Usuario";
+    const iniciales = nombre
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((parte) => parte[0])
+        .join("")
+        .toUpperCase();
+
+    historialNombre.textContent = nombre;
+    historialAvatar.textContent = iniciales;
+    saludoUsuario.textContent = `Hola, ${nombre}`;
     const hoy = new Date();
     const fecha = new Intl.DateTimeFormat("es-CO", {
         weekday: "long",

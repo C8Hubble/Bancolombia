@@ -9,6 +9,8 @@ const inputCorreo = document.getElementById("correo");
 const inputTelefono = document.getElementById("telefono");
 const saludoUsuario = document.getElementById("saludo-usuario");
 const fechaActual = document.getElementById("fecha-actual");
+const perfilNombre = document.getElementById("perfil-nombre");
+const perfilAvatar = document.getElementById("perfil-avatar");
 
 const formSeguridad = document.getElementById("form-seguridad");
 const inputPasswordActual = document.getElementById("contrasena-actual");
@@ -33,7 +35,17 @@ function rellenarFormularioPerfil(user) {
 }
 
 function actualizarEncabezado(user) {
-    if (saludoUsuario) saludoUsuario.textContent = `Hola, ${user.name}`;
+    const nombre = user.name?.trim() || "Usuario";
+    const iniciales = nombre
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((parte) => parte[0])
+        .join("")
+        .toUpperCase();
+
+    if (perfilNombre) perfilNombre.textContent = nombre;
+    if (perfilAvatar) perfilAvatar.textContent = iniciales;
+    if (saludoUsuario) saludoUsuario.textContent = `Hola, ${nombre}`;
     if (!fechaActual) return;
 
     const hoy = new Date();
