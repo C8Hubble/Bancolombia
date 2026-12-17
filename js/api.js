@@ -52,6 +52,154 @@ export async function registrar(nuevoUsuario) {
     return data
 }
 
+export async function obtenerDatosUsuario(userId) {
+    try {
+        const respuesta = await fetch(`${API_URL}/accounts`);
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP: ${respuesta.status}`);
+        }
+        const todasLasCuentas = await respuesta.json();
+
+        return todasLasCuentas.filter(
+            (cuenta) => String(cuenta.userId) === String(userId)
+        );
+    } catch (error) {
+        console.error("Error en api.js al obtener datos: ", error);
+        throw error;
+    }
+}
+
+export async function obtenerMovimientosDeCuentas(accountIds, limite = 5) {
+    try {
+        if (!accountIds || accountIds.length === 0) return [];
+
+        // Construimos la query: ?accountId=1&accountId=2&_sort=-date&_limit=5
+        const params = new URLSearchParams();
+        accountIds.forEach(id => params.append('accountId', id));
+        params.append('_sort', '-date');
+        params.append('_limit', limite);
+
+        const res = await fetch(`${API_URL}/transactions?${params.toString()}`);
+        if (!res.ok) throw new Error('Error al obtener las transacciones');
+        return await res.json();
+    } catch (error) {
+        console.error('API Error (Transacciones):', error);
+        throw error;
+    }
+}
+
+export async function obtenerPerfilUsuario(userId) {
+    try {
+        const respuestaPerfil = await fetch(`${API_URL}/users/${userId}`)
+        if (!respuestaPerfil.ok) throw new Error("Usuario no encontrado");
+        return await respuestaPerfil.json();
+
+    } catch (error) {
+        console.error("Error no se pudo encontrar el perfil: ", error);
+        throw error
+    }
+}
+
+export async function buscarCuentaPorNumero(numero) {
+    // Eliminar cualquier espacio, guion, asterisco o letra que el usuario haya copiado
+    const numeroLimpio = String(numero).replace(/\D/g, '');
+    if (!numeroLimpio) return null;
+
+    try {
+        const res = await fetch(`${API_URL}/accounts`);
+        if (!res.ok) throw new Error('Error al consultar cuentas');
+
+        const todasLasCuentas = await res.json();
+
+        // Buscar coincidencia exacta del número completo
+        return todasLasCuentas.find(
+            (cuenta) => String(cuenta.number).trim() === numeroLimpio
+        ) || null;
+    } catch (error) {
+        console.error('Error validando cuenta:', error);
+        throw error;
+    }
+}
+
+// Actualizar el saldo de una cuenta en db.json
+async function actualizarSaldoCuenta(accountId, nuevoSaldo) {
+    const res = await fetch(`${API_URL}/accounts/${accountId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ balance: nuevoSaldo })
+    });
+    if (!res.ok) throw new Error('Error al actualizar el saldo de la cuenta');
+    return await res.json();
+}
+
+// Registrar una transacción en db.json
+async function registrarTransaccion(datosTransaccion) {
+    const res = await fetch(`${API_URL}/transactions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            ...datosTransaccion,
+            date: new Date().toISOString()
+        })
+    });
+    if (!res.ok) throw new Error('Error al guardar el movimiento');
+    return await res.json();
+}
+
+// Ejecutar Depósito o Retiro
+export async function ejecutarMovimientoSimple({ cuenta, tipo, monto, descripcion }) {
+    const esDeposito = tipo === 'deposit';
+    const nuevoSaldo = esDeposito
+        ? Number(cuenta.balance) + monto
+        : Number(cuenta.balance) - monto;
+
+    const cuentaActualizada = await actualizarSaldoCuenta(cuenta.id, nuevoSaldo);
+    const transaccion = await registrarTransaccion({
+        accountId: cuenta.id,
+        type: tipo,
+        amount: monto,
+        description: descripcion || (esDeposito ? 'Depósito a cuenta' : 'Retiro de cuenta'),
+        targetAccount: null,
+        balanceAfter: nuevoSaldo
+    });
+
+    return { cuentaActualizada, transaccion };
+}
+
+// Ejecutar Transferencia (Propias o Terceros)
+export async function ejecutarTransferencia({ cuentaOrigen, cuentaDestino, monto, descripcion }) {
+    const nuevoSaldoOrigen = Number(cuentaOrigen.balance) - monto;
+    const nuevoSaldoDestino = Number(cuentaDestino.balance) + monto;
+
+    // 1. Actualizar ambos saldos en paralelo
+    const [origenActualizada] = await Promise.all([
+        actualizarSaldoCuenta(cuentaOrigen.id, nuevoSaldoOrigen),
+        actualizarSaldoCuenta(cuentaDestino.id, nuevoSaldoDestino)
+    ]);
+
+    // 2. Registrar movimiento de salida (origen) y entrada (destino)
+    const [txOrigen] = await Promise.all([
+        registrarTransaccion({
+            accountId: cuentaOrigen.id,
+            type: 'transfer',
+            amount: monto,
+            description: descripcion || `Transferencia a **** ${cuentaDestino.number.slice(-4)}`,
+            targetAccount: cuentaDestino.number,
+            balanceAfter: nuevoSaldoOrigen
+        }),
+        registrarTransaccion({
+            accountId: cuentaDestino.id,
+            type: 'transfer_in',
+            amount: monto,
+            description: descripcion || `Transferencia desde **** ${cuentaOrigen.number.slice(-4)}`,
+            targetAccount: cuentaOrigen.number,
+            balanceAfter: nuevoSaldoDestino
+        })
+    ]);
+
+    return { cuentaActualizada: origenActualizada, transaccion: txOrigen };
+}
+
 // Solo devuelve cuentas del usuario indicado. Sin usuario no consulta nada: pedir /accounts
 // sin filtro traería las cuentas de todos los clientes.
 export async function getUsers() {
@@ -185,186 +333,6 @@ export async function getAccountsByUser(userId) {
     return res.json();
 }
 
-export async function getAccountByNumber(number) {
-    const res = await fetch(
-        `${API_URL}/accounts?number=${encodeURIComponent(number)}`,
-    );
-    if (!res.ok) throw new Error("No se pudo buscar la cuenta destinataria");
-    const accounts = await res.json();
-    return accounts[0] || null;
-}
-
-async function postTransaction(transaction, errorMessage) {
-    const res = await fetch(`${API_URL}/transactions`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(transaction),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || errorMessage);
-    return data;
-}
-
-async function deleteTransaction(transactionId) {
-    const res = await fetch(`${API_URL}/transactions/${encodeURIComponent(transactionId)}`, {
-        method: "DELETE",
-    });
-    if (!res.ok) throw new Error("No se pudo revertir el movimiento incompleto.");
-}
-
-export async function createDeposit({ account, amount, description }) {
-    const value = Number(amount);
-    if (!account?.id || !Number.isFinite(value) || value <= 0) {
-        throw new Error("La cuenta y un monto mayor que cero son requeridos.");
-    }
-    if (account.status !== "active") {
-        throw new Error("La cuenta no está activa.");
-    }
-    const balance = Number(account.balance);
-    if (!Number.isFinite(balance)) {
-        throw new Error("No se pudo determinar el saldo de la cuenta.");
-    }
-
-    const transaction = await postTransaction(
-        {
-            accountId: account.id,
-            type: "deposit",
-            amount: value,
-            description: description?.trim() || "Depósito a cuenta propia",
-            targetAccount: null,
-            recipientName: null,
-            balanceAfter: balance + value,
-            date: new Date().toISOString(),
-        },
-        "No se pudo registrar el depósito",
-    );
-
-    return {
-        account: { ...account, balance: transaction.balanceAfter },
-        transaction,
-    };
-}
-
-export async function createWithdrawal({ accountId, amount, description }) {
-    const res = await fetch(`${API_URL}/withdrawals`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accountId, amount, description }),
-    });
-    const data = await res.json();
-    if (!res.ok)
-        throw new Error(data.message || "No se pudo registrar el retiro");
-    return data;
-}
-
-export async function createThirdPartyTransfer({
-    sourceAccount,
-    destinationAccount,
-    amount,
-    description,
-}) {
-    const value = Number(amount);
-    if (
-        !sourceAccount?.id ||
-        !destinationAccount?.id ||
-        String(sourceAccount.id) === String(destinationAccount.id)
-    ) {
-        throw new Error("Las cuentas origen y destino no son válidas.");
-    }
-    if (String(sourceAccount.userId) === String(destinationAccount.userId)) {
-        throw new Error("La cuenta destinataria pertenece al mismo usuario.");
-    }
-    if (sourceAccount.status !== "active" || destinationAccount.status !== "active") {
-        throw new Error("Las cuentas deben estar activas.");
-    }
-    if (!Number.isFinite(value) || value <= 0) {
-        throw new Error("El monto debe ser mayor que cero.");
-    }
-
-    const sourceBalance = Number(sourceAccount.balance);
-    if (!Number.isFinite(sourceBalance) || value > sourceBalance) {
-        throw new Error("Saldo insuficiente en la cuenta origen.");
-    }
-
-    const latestDestinationTransactions = await getLatestTransactions(destinationAccount.id, 1);
-    const destinationBalance = Number(
-        latestDestinationTransactions[0]?.balanceAfter ?? destinationAccount.balance,
-    );
-    if (!Number.isFinite(destinationBalance)) {
-        throw new Error("No se pudo determinar el saldo de la cuenta destinataria.");
-    }
-
-    const date = new Date().toISOString();
-    const sourceTransaction = await postTransaction(
-        {
-            accountId: sourceAccount.id,
-            type: "transfer",
-            amount: value,
-            description: description?.trim() || "Transferencia a terceros",
-            targetAccount: destinationAccount.number,
-            recipientName: null,
-            balanceAfter: sourceBalance - value,
-            date,
-        },
-        "No se pudo registrar la transferencia",
-    );
-    let destinationTransaction;
-    try {
-        destinationTransaction = await postTransaction(
-            {
-                accountId: destinationAccount.id,
-                type: "deposit",
-                amount: value,
-                description: "Transferencia recibida",
-                targetAccount: null,
-                recipientName: null,
-                balanceAfter: destinationBalance + value,
-                date,
-            },
-            "No se pudo registrar el abono a la cuenta destinataria",
-        );
-    } catch (error) {
-        try {
-            await deleteTransaction(sourceTransaction.id);
-        } catch (rollbackError) {
-            throw new Error(
-                `${error.message} No se pudo revertir el débito registrado: ${rollbackError.message}`,
-            );
-        }
-        throw error;
-    }
-
-    return {
-        accounts: [
-            { ...sourceAccount, balance: sourceTransaction.balanceAfter },
-            { ...destinationAccount, balance: destinationTransaction.balanceAfter },
-        ],
-        transaction: sourceTransaction,
-    };
-}
-
-export async function createOwnTransfer({
-    sourceAccountId,
-    destinationAccountId,
-    amount,
-    description,
-}) {
-    const res = await fetch(`${API_URL}/transactions`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            sourceAccountId,
-            destinationAccountId,
-            amount,
-            description,
-            date: new Date().toISOString(),
-        }),
-    });
-    const data = await res.json();
-    if (!res.ok)
-        throw new Error(data.message || "No se pudo registrar la transferencia");
-    return data;
-}
 
 export async function getTransactions() {
     const res = await fetch(`${API_URL}/transactions`);
